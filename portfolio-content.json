@@ -71,7 +71,22 @@
       "variants": [
         "herald",
         "cipher",
-        "ember"
+        "ember",
+        "apex",
+        "nova"
+      ]
+    },
+    {
+      "category": "Executive Leadership",
+      "title": "Platform Recovery Governance",
+      "tagline": "Converting a core-platform stability crisis and cross-functional friction into a staged recovery framework with revenue-cycle continuity controls, embedded AI enablement, and distributed accountability.",
+      "url": "case-study-platform-recovery-governance.html",
+      "variants": [
+        "herald",
+        "cipher",
+        "ember",
+        "apex",
+        "nova"
       ]
     },
     {
