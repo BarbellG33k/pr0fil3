@@ -48,9 +48,9 @@ function recordingPdfClass(capture) {
   };
 }
 
-for (const [page, sourceSummary] of [
-  ['portfolio-apex.html', source.summary],
-  ['portfolio-nova.html', source.builderResume.summary],
+for (const [page, sourceSummary, sourceJobs] of [
+  ['portfolio-apex.html', source.summary, source.experience],
+  ['portfolio-nova.html', source.builderResume.summary, source.builderResume.experience],
 ]) {
   test(`${page} PDF preserves source resume copy and page bounds`, () => {
     const html = read(page);
@@ -86,13 +86,44 @@ for (const [page, sourceSummary] of [
     assert.ok(pdf, 'PDF generated');
     assert.deepEqual(pdf.lines.filter((line) => line.y < 0 || line.y > 801.89), []);
     const text = pdf.lines.map((line) => line.text).join('\n');
+    const pageText = [...new Set(pdf.lines.map((line) => line.page))]
+      .map((page) => pdf.lines
+        .filter((line) => line.page === page)
+        .map((line) => line.text)
+        .join(' ')
+        .replace(/\s+/g, ' '));
+    const sourceSummaryMarker = 'SOURCE-SUMMARY-EDIT-7f3a91';
+    const editedExport = structuredClone(source);
+    if (page === 'portfolio-apex.html') {
+      editedExport.summary = `Edited executive summary ${sourceSummaryMarker}`;
+    } else {
+      editedExport.builderResume.summary = `Edited builder summary ${sourceSummaryMarker}`;
+    }
+    const editedWindow = {
+      jspdf: { jsPDF: recordingPdfClass((instance) => { pdf = instance; }) },
+      RESUME_DATA: editedExport,
+      RESUME_EXPORT_DATA: editedExport,
+    };
+    const originalPdf = pdf;
+    const originalText = text;
+    const originalPageText = pageText;
+    const editedContext = { ...context, window: editedWindow };
+    vm.runInNewContext(`${pdfScript}\nwindow.__downloadPDF = downloadPDF;`, editedContext);
+    editedWindow.__downloadPDF();
+    assert.ok(pdf.lines.some((line) => line.text.includes(sourceSummaryMarker)),
+      'edited source summary reaches PDF export');
+    assert.deepEqual(pdf.lines.filter((line) => line.y < 0 || line.y > 801.89), []);
+
+    pdf = originalPdf;
     const expectedStart = sourceSummary.split('\n\n')[0].split(/\s+/).slice(0, 8).join(' ');
-    assert.ok(text.includes(expectedStart), 'source summary preserved');
-    assert.equal(text.includes('PORTFOLIO OVERRIDE MUST NOT EXPORT'), false);
-    assert.equal(text.includes('PORTFOLIO TAGLINE MUST NOT EXPORT'), false);
-    assert.equal(text.includes('PORTFOLIO BUILDER OVERRIDE MUST NOT EXPORT'), false);
-    assert.ok(text.includes('Experity'));
-    assert.ok(text.includes('HSA Bank, a division of Webster Bank, N.A.'));
+    assert.ok(originalText.includes(expectedStart), 'source summary preserved');
+    assert.equal(originalText.includes('PORTFOLIO OVERRIDE MUST NOT EXPORT'), false);
+    assert.equal(originalText.includes('PORTFOLIO TAGLINE MUST NOT EXPORT'), false);
+    assert.equal(originalText.includes('PORTFOLIO BUILDER OVERRIDE MUST NOT EXPORT'), false);
+    for (const job of sourceJobs) {
+      assert.ok(originalText.includes(job.company), `${job.company} preserved from source`);
+      assert.ok(originalPageText.some((copy) => copy.includes(job.company)), `${job.company} has page-local text`);
+    }
     assert.ok(pdf.page >= 2, 'multi-page layout exercised');
   });
 }

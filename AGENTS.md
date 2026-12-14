@@ -30,6 +30,7 @@ Practical pattern (used by `evidence-extraction-salas-2026-09-03/`):
 - `npm test` — 27 tests (evidence-ledger, resume-export, version stamping, embedded-mirror sync).
 - `npm run validate:evidence` — validates `.private/evidence-ledger.json` (needs the local file).
 - `node scripts/validate-mirrors.mjs` — standalone mirror + banned-string check (also runs in `npm test`).
-- `node scripts/slop-scan.mjs [--strict] [files...]` — word-list slop scan (report-only unless `--strict`; pre-existing owner-voice hits like `leverage` are accepted).
-- `node scripts/dup-scan.mjs [--cross] [--strict]` — near-duplication scan (within-file by default).
+- `node scripts/slop-scan.mjs [--strict] [files...]` — editorial prompt, not a quality gate; a clean scan does not prove good copy, and a hit does not require a rewrite. Never compromise precise content to satisfy the word list.
+- `node scripts/dup-scan.mjs [--cross] [--strict]` — near-duplication report for editorial review (within-file by default; review echoes in context rather than eliminating them mechanically).
+- Tests may protect rendering, accessibility, link integrity, export fidelity, and content-mirror consistency. They must not freeze prose merely to make a test pass or use arbitrary length/word criteria as a proxy for editorial quality. Content changes should prompt a test review, not an automatic rewrite of the content.
 - Portfolio pages are static HTML/JS; render-verify via `npm run dev` or `file://` (fetch failures fall back to hardcoded grids — expected locally).
