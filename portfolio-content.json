@@ -272,7 +272,9 @@
   ],
   "caseStudyGroups": [
     {
+      "id": "leaders",
       "title": "Build Leaders",
+      "description": "Grow judgment, ownership, and leadership capacity so teams can operate with autonomy and technical excellence.",
       "cards": [
         "case-study-people-first-accountability.html",
         "case-study-leadership-through-leaders.html",
@@ -282,7 +284,9 @@
       ]
     },
     {
+      "id": "organizations",
       "title": "Build Organizations",
+      "description": "Redesign ownership, operating rhythms, and delivery systems so execution improves without depending on heroics.",
       "cards": [
         "case-study-operating-model-transformation.html",
         "case-study-platform-recovery-governance.html",
@@ -291,7 +295,9 @@
       ]
     },
     {
+      "id": "platforms",
       "title": "Build Platforms",
+      "description": "Turn architecture into delivery capacity with secure, observable platforms and clear ownership of the whole system.",
       "cards": [
         "case-study-architecture-delivery-enablement.html",
         "case-study-platform-initiative.html",
@@ -300,7 +306,9 @@
       ]
     },
     {
+      "id": "what-comes-next",
       "title": "Build What Comes Next",
+      "description": "Apply governed AI-assisted delivery where it improves outcomes, with human judgment and security built in.",
       "cards": [],
       "umbrella": {
         "title": "AI Engineering Practice",

@@ -117,14 +117,21 @@ window.PortfolioContent = (function () {
 
     for (const group of groups) {
       if (!group || typeof group.title !== 'string' || !group.title.trim()) continue;
-      const section = { title: group.title, umbrella: group.umbrella, cards: [], members: [] };
+      const section = {
+        id: typeof group.id === 'string' ? group.id.trim() : '',
+        title: group.title,
+        description: group.description,
+        umbrella: group.umbrella,
+        cards: [],
+        members: [],
+      };
       sections.push(section);
       // The first path owns the URL. Within that path, an umbrella entry wins.
       assignUrls(group.umbrella?.members, section.members);
       assignUrls(group.cards, section.cards);
     }
 
-    const other = { title: 'More case studies', cards: [], members: [] };
+    const other = { id: 'more', title: 'More case studies', cards: [], members: [] };
     const seen = new Set();
     for (const card of cards) {
       if (seen.has(card.url)) continue;
@@ -133,7 +140,11 @@ window.PortfolioContent = (function () {
       entries.push(card);
     }
     sections.push(other);
-    return sections.filter((section) => section.cards.length || section.members.length);
+    return sections
+      .filter((section) => section.cards.length || section.members.length)
+      .map((section) => section === other && !section.description
+        ? { ...section, description: 'Additional case studies and frameworks.' }
+        : section);
   }
 
   function renderUmbrellaHtml(umbrella, members, variant, heading, styles) {
@@ -165,9 +176,13 @@ window.PortfolioContent = (function () {
       const umbrella = section.members.length
         ? renderUmbrellaHtml(section.umbrella, section.members, variant, subheading, styles)
         : '';
-      return '<section class="col-span-full space-y-4">'
+      const description = section.description
+        ? `<p class="max-w-3xl text-sm leading-relaxed ${styles.muted}">${esc(section.description)}</p>`
+        : '';
+      const anchor = /^[a-z0-9-]+$/.test(section.id) ? ` id="path-${section.id}"` : '';
+      return `<section${anchor} class="col-span-full space-y-4 scroll-mt-28">`
         + `<${heading} class="text-xl ${styles.heading}">${esc(section.title)}</${heading}>`
-        + cardGrid + umbrella + '</section>';
+        + description + cardGrid + umbrella + '</section>';
     }).join('');
   }
 
@@ -224,6 +239,17 @@ window.PortfolioContent = (function () {
       e.removeAttribute('data-pc-status');
     });
     hydrate();
+    restorePathAnchor();
+  }
+
+  // A direct /portfolio#path-<id> visit resolves before hydration has created
+  // the path sections. Re-apply only path anchors after the first render.
+  function restorePathAnchor() {
+    if (typeof window === 'undefined' || !window.location) return;
+    const id = window.location.hash ? window.location.hash.slice(1) : '';
+    if (!/^path-[a-z0-9-]+$/.test(id)) return;
+    const target = document.getElementById ? document.getElementById(id) : null;
+    if (target && typeof target.scrollIntoView === 'function') target.scrollIntoView();
   }
 
   function fetchLive() {

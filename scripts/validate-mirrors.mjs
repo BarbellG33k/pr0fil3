@@ -22,6 +22,9 @@ const PORTFOLIO_DATA_PAGES = [
   "portfolio-apex.html",
   "portfolio-nova.html",
 ];
+// The landing page only needs the two preview collections when its JSON fetch
+// is unavailable, not a second full copy of every card.
+const LANDING_PAGE = "index.html";
 const EMBEDDED_DATA_PAGES = [
   "resume.html",
   "resume-alt.html",
@@ -103,6 +106,17 @@ export function runChecks() {
     const emb = extractJsonBlob(f);
     if (!emb) bad(`${f}: no portfolio-data blob`);
     else if (JSON.stringify(emb) !== JSON.stringify(pc)) bad(`${f}: portfolio-data DRIFT`);
+  }
+
+  // 1b. the landing fallback contains only the preview collections it renders
+  const landing = extractJsonBlob(LANDING_PAGE);
+  if (!landing) bad(`${LANDING_PAGE}: no portfolio-data fallback`);
+  else {
+    for (const key of ["caseStudyGroups", "selectedOutcomes"])
+      if (JSON.stringify(landing[key]) !== JSON.stringify(pc[key]))
+        bad(`${LANDING_PAGE}: portfolio-data.${key} DRIFT`);
+    if (JSON.stringify(Object.keys(landing).sort()) !== JSON.stringify(["caseStudyGroups", "selectedOutcomes"]))
+      bad(`${LANDING_PAGE}: landing fallback must contain only preview collections`);
   }
 
   // 2. every EMBEDDED_DATA key deep-equals resume-content.json

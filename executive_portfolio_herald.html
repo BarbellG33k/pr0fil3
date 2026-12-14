@@ -74,6 +74,20 @@
   .btn-primary-gradient {
     background: linear-gradient(45deg, #000000 0%, #1c1b1b 100%);
   }
+  @media (max-width: 420px) {
+    #about,
+    #contact .max-w-7xl {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+    #about h1 {
+      font-size: clamp(48px, 15vw, 64px);
+      overflow-wrap: anywhere;
+    }
+    #contact h3 {
+      font-size: clamp(48px, 15vw, 64px);
+    }
+  }
 </style>
 </head>
 <body data-variant="herald" class="bg-surface text-on-surface font-body selection:bg-secondary-fixed selection:text-on-secondary-fixed">
@@ -352,7 +366,9 @@
   ],
   "caseStudyGroups": [
     {
+      "id": "leaders",
       "title": "Build Leaders",
+      "description": "Grow judgment, ownership, and leadership capacity so teams can operate with autonomy and technical excellence.",
       "cards": [
         "case-study-people-first-accountability.html",
         "case-study-leadership-through-leaders.html",
@@ -362,7 +378,9 @@
       ]
     },
     {
+      "id": "organizations",
       "title": "Build Organizations",
+      "description": "Redesign ownership, operating rhythms, and delivery systems so execution improves without depending on heroics.",
       "cards": [
         "case-study-operating-model-transformation.html",
         "case-study-platform-recovery-governance.html",
@@ -371,7 +389,9 @@
       ]
     },
     {
+      "id": "platforms",
       "title": "Build Platforms",
+      "description": "Turn architecture into delivery capacity with secure, observable platforms and clear ownership of the whole system.",
       "cards": [
         "case-study-architecture-delivery-enablement.html",
         "case-study-platform-initiative.html",
@@ -380,7 +400,9 @@
       ]
     },
     {
+      "id": "what-comes-next",
       "title": "Build What Comes Next",
+      "description": "Apply governed AI-assisted delivery where it improves outcomes, with human judgment and security built in.",
       "cards": [],
       "umbrella": {
         "title": "AI Engineering Practice",
@@ -462,6 +484,10 @@
 <p data-pc="bio" class="text-xl md:text-2xl font-headline italic text-on-surface-variant max-w-2xl leading-relaxed">
   An engineer who became an enterprise architect, then an executive leader. Two decades in, still building people, developing leaders, and pushing engineering execution to a higher standard. Decisions run on evidence over opinion and get written down. Teams own the whole system, including the parts that hurt. AI-assisted engineering is the latest arena for the same discipline: personal use before mandate, governance before scale, and leaders who stay in the work.
 </p>
+<div class="mt-10 flex flex-wrap gap-4">
+  <a class="bg-primary text-on-primary px-6 py-3 font-label text-xs uppercase tracking-widest hover:opacity-90 transition-opacity" href="#case-studies">Explore case studies</a>
+  <a class="border border-outline-variant px-6 py-3 font-label text-xs uppercase tracking-widest text-primary hover:border-secondary transition-colors" href="resume.html">View resume</a>
+</div>
 </div>
 <div class="lg:col-span-4 flex justify-end relative">
 <div class="w-full aspect-[4/5] relative overflow-hidden editorial-shadow border border-outline-variant/20">
@@ -1272,20 +1298,20 @@
 <form action="/contact" method="POST" class="space-y-8">
 <input type="hidden" name="page" value="portfolio-herald"/>
 <div>
-  <label class="block text-[10px] uppercase tracking-widest text-on-primary-container font-label mb-2">Full Name</label>
-  <input class="w-full bg-transparent border-b border-outline/30 py-3 focus:border-secondary focus:ring-0 transition-colors text-white font-headline text-lg outline-none" type="text" name="name" placeholder="Your name"/>
+  <label class="block text-[10px] uppercase tracking-widest text-on-primary-container font-label mb-2" for="contact-name">Full Name</label>
+  <input id="contact-name" class="w-full bg-transparent border-b border-outline/30 py-3 focus:border-secondary focus:ring-0 transition-colors text-white font-headline text-lg outline-none" type="text" name="name" placeholder="Your name"/>
 </div>
 <div>
-  <label class="block text-[10px] uppercase tracking-widest text-on-primary-container font-label mb-2">Email</label>
-  <input class="w-full bg-transparent border-b border-outline/30 py-3 focus:border-secondary focus:ring-0 transition-colors text-white font-headline text-lg outline-none" type="email" name="email" placeholder="your@email.com"/>
+  <label class="block text-[10px] uppercase tracking-widest text-on-primary-container font-label mb-2" for="contact-email">Email</label>
+  <input id="contact-email" class="w-full bg-transparent border-b border-outline/30 py-3 focus:border-secondary focus:ring-0 transition-colors text-white font-headline text-lg outline-none" type="email" name="email" placeholder="your@email.com"/>
 </div>
 <div>
-  <label class="block text-[10px] uppercase tracking-widest text-on-primary-container font-label mb-2">Phone</label>
-  <input class="w-full bg-transparent border-b border-outline/30 py-3 focus:border-secondary focus:ring-0 transition-colors text-white font-headline text-lg outline-none" type="tel" name="phone" placeholder="+1 (555) 000-0000"/>
+  <label class="block text-[10px] uppercase tracking-widest text-on-primary-container font-label mb-2" for="contact-phone">Phone</label>
+  <input id="contact-phone" class="w-full bg-transparent border-b border-outline/30 py-3 focus:border-secondary focus:ring-0 transition-colors text-white font-headline text-lg outline-none" type="tel" name="phone" placeholder="+1 (555) 000-0000"/>
 </div>
 <div>
-  <label class="block text-[10px] uppercase tracking-widest text-on-primary-container font-label mb-2">Subject</label>
-  <input class="w-full bg-transparent border-b border-outline/30 py-3 focus:border-secondary focus:ring-0 transition-colors text-white font-headline text-lg outline-none" type="text" name="subject"/>
+  <label class="block text-[10px] uppercase tracking-widest text-on-primary-container font-label mb-2" for="contact-subject">Subject</label>
+  <input id="contact-subject" class="w-full bg-transparent border-b border-outline/30 py-3 focus:border-secondary focus:ring-0 transition-colors text-white font-headline text-lg outline-none" type="text" name="subject"/>
 </div>
 <button class="w-full py-5 bg-secondary text-white font-label uppercase tracking-widest text-sm hover:opacity-90 transition-opacity mt-8" type="submit">
   Send Message
