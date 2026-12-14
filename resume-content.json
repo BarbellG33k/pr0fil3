@@ -1,12 +1,13 @@
 {
   "meta": {
     "name": "Guillermo Salas",
-    "title": "VP, SOFTWARE ENGINEERING / CTO",
+    "title": "Vice President, Software Engineering",
     "email": "gsalast@gmail.com",
     "phone": "+1-414-899-4450",
     "location": "Elm Grove, Wisconsin",
     "linkedin": "linkedin.com/in/guillermosalas",
-    "linkedinUrl": "https://linkedin.com/in/guillermosalas"
+    "linkedinUrl": "https://linkedin.com/in/guillermosalas",
+    "alternateTitle": "VP, SOFTWARE ENGINEERING / CTO"
   },
   "summary": "Builds engineering organizations with the confidence that comes from applying a strong yet simple discipline based on understanding the real need, designing for the people who have to operate it, and making ownership explicit enough to survive without direct oversight. Designs so that no individual is structurally required, treating a key-person dependency as a defect to engineer out rather than a strength to celebrate. It is a habit built over more than two decades, from individual contribution through technical leadership to running organizations.\n\nLeads multidisciplinary engineering organizations, working alongside matrixed product partners, and has instituted the governance an AI-augmented engineering practice needs to run safely in production. Strongest when building: new products, new markets, new business lines, understood and mapped before committing to them, with organizations built to hold up under scrutiny from regulators, boards, and eventual acquirers.\n\nDecides on evidence over opinion in architecture calls, vendor decisions and technical direction, and writes the reasoning down clearly enough that someone else can follow it without a meeting. Applies that same evidentiary gate to self-originated proposals first. Treats communication as a quality mechanism rather than announcement, on the view that a standard nobody is aware of effectively does not exist and that alignment decays without deliberate repetition.\n\nAs a people leader, starts from a people-first perspective, approachable and patient, a steady listener who lets the team own its goals and its wins. Stays curious, hungry for growth, and guided by getting it right as fundamentally more important than being right. The through-line runs from hands-on engineering to enterprise architecture, cloud modernization, and VP-level leadership, across regulated industries where mistakes reach patients, regulators, or the budget.",
   "experience": [
@@ -15,43 +16,48 @@
       "title": "Vice President, Software Engineering",
       "period": "Mar 2023 - Present",
       "tags": [
-        "AI-Augmented Engineering",
+        "C#",
+        ".NET",
+        "Java",
+        "Python",
+        "TypeScript",
+        "Node.js",
+        "React",
+        "Next.js",
+        "SQL Server",
         "AWS",
         "Kubernetes",
         "Kafka",
-        "React / Next.js",
-        "Node.js / TypeScript",
-        "Python",
-        "SQL Server",
         "CI/CD",
+        "AI-Augmented Engineering",
         "HIPAA / HL7 / FHIR"
       ],
       "bullets": [
         "## Role Progression",
         "Promoted three times in three years, advancing from Director of Product Development to Senior Director of Software Engineering to Vice President, Software Engineering.",
         "## AI-First Organizational Transformation",
-        "Championed enterprise AI adoption against initial executive resistance-instituting the organization's AI-augmented SDLC and delivering a documented 3-4x increase in meaningful code output (500K -> 1.5-2M lines) with 30%+ productivity improvement. Conceived and led the organization's first AI Hackathon, designed the AI Development Framework (Developer Directs -> AI Executes -> Developer Validates), and created the AI-Native PDLC-a 5-stage framework feeding curated context to both engineers and AI agents.",
-        "Built an AI Governance Architecture satisfying HIPAA-adjacent compliance: usage policies, security guardrails, cost governance, and audit protocols-converting ad-hoc experiments into governed, repeatable pipelines across the full SDLC. Defined the security rails with security stakeholders early in adoption, so AI surfaces and remediates previously invisible weaknesses and leaves the security posture materially stronger than before.",
-        "Scaled adoption from individual developer productivity to an agent-multiplied delivery model-multiple agents per engineer, automated LLM-based PR review against guardrails with human review reserved for what falls out, and unit-of-work cost governance keeping AI economics rational at scale.",
-        "That governance now underpins production agentic products-an AI clinical scribe, in use across 1,000+ clinics, 1,600+ providers, and 300+ practices, and an agentic patient assistant, in use across 2,000+ clinics and by 200k+ patients-embedding agentic workflows directly into the customer experience. An automated insurance-matching agent is still piloting at 100+ clinics rather than in general release.",
+        "Championed enterprise AI adoption against initial executive resistance: instituting the organization's AI-augmented SDLC and delivering a documented 3-4x increase in meaningful code output (500K -> 1.5-2M lines) with 30%+ productivity improvement. Conceived and led the organization's first AI Hackathon, designed the AI Development Framework (Developer Directs -> AI Executes -> Developer Validates), and created the AI-Native PDLC: a 5-stage framework feeding curated context to both engineers and AI agents.",
+        "Built an AI Governance Architecture satisfying HIPAA-adjacent compliance: usage policies, security guardrails, cost governance, and audit protocols: converting ad-hoc experiments into governed, repeatable pipelines across the full SDLC. Defined the security rails with security stakeholders early in adoption, so AI surfaces and remediates previously invisible weaknesses and leaves the security posture materially stronger than before.",
+        "Scaled adoption from individual developer productivity to an agent-multiplied delivery model: multiple agents per engineer, automated LLM-based PR review against guardrails with human review reserved for what falls out, and unit-of-work cost governance keeping AI economics rational at scale.",
+        "That governance now underpins production agentic products: an AI clinical scribe, in use across 1,000+ clinics, 1,600+ providers, and 300+ practices, and an agentic patient assistant, in use across 2,000+ clinics and by 200k+ patients: embedding agentic workflows directly into the customer experience. An automated insurance-matching agent is still piloting at 100+ clinics rather than in general release.",
         "## Organizational Scale & Team Operations",
         "Helped shape the engineering strategy for a board-sponsored Global Capability Center initiative-framing it as a long-term engineering capability build rather than a cost-arbitrage play, with a phased rollout, standards calibrated to market rather than lowered, and onboarding engineered for scale. Program ownership and final design authority remained outside the role.",
-        "Built and leads a direct engineering organization of 70-100 across seven teams (software engineering, quality engineering, DevOps, platform) with six direct reports and product partners matrixed alongside-inside a PE-backed, market-leading healthcare SaaS serving 5,000+ locations. Direct P&L accountability for $4.8M in strategic investments within a $23M R&D budget, delivering 35%+ efficiency improvement.",
+        "Built and leads a direct engineering organization of 70-100 across seven teams (software engineering, quality engineering, DevOps, platform) with six direct reports and product partners matrixed alongside: inside a PE-backed, market-leading healthcare SaaS serving 5,000+ locations. Direct P&L accountability for $4.8M in strategic investments within a $23M R&D budget, delivering 35%+ efficiency improvement.",
         "Helped steer the strategy for a maturing core market: rationalizing legacy investment, refocusing growth capacity on new products, new markets, and partnership-driven revenue, and standing up new business lines that redistributed the organization around them.",
-        "Established a DevOps center of excellence and consolidated DevOps leadership to convert expert-held knowledge into documented, standardized, shared practice-explicitly to eliminate single-person dependency.",
+        "Established a DevOps center of excellence and consolidated DevOps leadership to convert expert-held knowledge into documented, standardized, shared practice: explicitly to eliminate single-person dependency.",
         "## M&A Integration & Operational Transformation",
         "Led post-acquisition integration of an acquired healthcare platform engineering team, building small-shop delivery up to enterprise-grade operating standards through documented CI/CD maturity, quality gates, and compliance remediation, established methodically rather than mandated overnight. Continues to support M&A activity, including on-site walk-the-wall integration work for an India-based RCM workflow acquisition.",
-        "Converted recurring operational escalations into an executive operating-model transformation discussion-reframing isolated support conflicts as systemic ownership, escalation, key-person dependency, and product-health investment issues across Engineering, Operations, Product, and executive stakeholders.",
+        "Converted recurring operational escalations into an executive operating-model transformation discussion: reframing isolated support conflicts as systemic ownership, escalation, key-person dependency, and product-health investment issues across Engineering, Operations, Product, and executive stakeholders.",
         "## Platform Modernization & Engineering Reliability",
-        "Led a multi-year transformation of architecture from review-oriented advisory activity into an accountable technical leadership capability-clarifying boundaries between architects, Staff Engineers, managers, and delivery teams while emphasizing delivery enablement, distributed ownership, microservices and distributed-systems modernization alignment, and measurable outcomes.",
-        "Stood up the Platform Initiative-repositioning architecture from mercenary advisory into an engine of delivery: reusable components, patterns, services, cross-cutting layers, and the knowledge, documentation, and standards teams build on, delivered in part through surgical nearshore engagements.",
-        "Led engineering for a Healthcare SaaS platform serving 5,000+ urgent care providers; coached and guided the creation of the Architecture Hub (repo-based compliance scoring across security, reliability, maintainability, deployability, observability); shaped reliability strategy that eliminated critical latency failure modes and championed Jenkins -> CircleCI migration completed in one day with zero incidents. Builds the rails before accelerating-testing, safeguards, and rollback capability first-then defaults to rolling forward rather than reflexively reverting, and removes gates that have become ritual rather than protection.",
+        "Led a multi-year transformation of architecture from review-oriented advisory activity into an accountable technical leadership capability: clarifying boundaries between architects, Staff Engineers, managers, and delivery teams while emphasizing delivery enablement, distributed ownership, microservices and distributed-systems modernization alignment, and measurable outcomes. Directed the modernization of .NET and Java application stacks across engineering teams, including framework upgrades, migrations, and technology rationalization.",
+        "Stood up the Platform Initiative: repositioning architecture from mercenary advisory into an engine of delivery: reusable components, patterns, services, cross-cutting layers, and the knowledge, documentation, and standards teams build on, delivered in part through surgical nearshore engagements.",
+        "Led engineering for a Healthcare SaaS platform serving 5,000+ urgent care providers; coached and guided the creation of the Architecture Hub (repo-based compliance scoring across security, reliability, maintainability, deployability, observability); shaped reliability strategy that eliminated critical latency failure modes and championed Jenkins -> CircleCI migration completed in one day with zero incidents. Builds the rails before accelerating: testing, safeguards, and rollback capability first. Then defaults to rolling forward rather than reflexively reverting, and removes gates that have become ritual rather than protection.",
         "## Organizational Leadership & Strategic Operations",
-        "Shifted engineering culture from ticket-taking to value-delivery engineers who partner with product on the why, right-size the grain of effort, and carry accountability for outcomes-a shift funded by AI-driven efficiency gains.",
+        "Shifted engineering culture from ticket-taking to value-delivery engineers who partner with product on the why, right-size the grain of effort, and carry accountability for outcomes: a shift funded by AI-driven efficiency gains.",
         "Designed quarterly leadership onsites with a progressive maturity arc (Identity to Excellence to Focus to Growth to Recalibration to Sharpen the Standard), a deliberately paced, multi-quarter build rather than a single training event. Served as technical ambassador to PE stakeholders, backing engineering decisions with data rather than opinion, with eventual exit scrutiny in mind. Championed people-first culture under financial constraint, advocating retention cases against committee pushback with documented evidence of individual contribution, while maintaining top 10% performance outcomes.",
-        "Leads AI adoption from the front, personally evaluating and using the tooling before institutionalizing policy, and staying directly engaged with the engineering, the details, and customers rather than managing through layers and summaries. Measures adoption by an ambition test-it is working when commitments get bigger, not merely when the same work finishes faster.",
+        "Leads AI adoption from the front, personally evaluating and using the tooling before institutionalizing policy, and staying directly engaged with the engineering, the details, and customers rather than managing through layers and summaries. Measures adoption by an ambition test: it is working when commitments get bigger, not merely when the same work finishes faster.",
         "Treats AI as a magnifier of whatever an organization already is, shaping the human organization deliberately by consolidating effort onto fewer things done well, co-locating accountability and authority, and making ownership explicit, so multiplied speed compounds instead of fragmenting into local optimizations and duplicated dysfunction.",
-        "Diagnosed and intervened on a misaligned hiring chain-recruiters, job descriptions, interviewers, and engineering expectations each encoding a different standard-instituting consistent competency frameworks, structured assessment for disputed candidates, and explicit guardrails against title inflation and referral-driven hiring."
+        "Diagnosed and intervened on a misaligned hiring chain: recruiters, job descriptions, interviewers, and engineering expectations each encoding a different standard: instituting consistent competency frameworks, structured assessment for disputed candidates, and explicit guardrails against title inflation and referral-driven hiring."
       ]
     },
     {
@@ -68,7 +74,7 @@
       "bullets": [
         "Managed a team of 5 Implementation Consultants with deep Kubernetes configuration expertise and strong business acumen.",
         "Led enterprise blockchain solution design for Fortune 100 pharmaceutical customers on the GCP-hosted MediLedger platform, addressing supply chain compliance and track-and-trace regulatory requirements.",
-        "Led customer-facing solution design for multi-party contract management and negotiation workflows on the MediLedger network-a hybrid of healthcare, financial services, and contract-governance domains.",
+        "Led customer-facing solution design for multi-party contract management and negotiation workflows on the MediLedger network: a hybrid of healthcare, financial services, and contract-governance domains.",
         "Delivered customer-centric solutions by balancing technical implementation with strategic business value, ensuring alignment between technology capabilities and client objectives.",
         "Guided Implementation Consultants to combine technical configuration skill with customer-facing solution ownership, driving adoption and satisfaction across pharmaceutical supply chain deployments."
       ]
@@ -138,6 +144,7 @@
       "title": "VP, Enterprise Solutions Architect",
       "period": "May 2014 - May 2019",
       "tags": [
+        "C#",
         ".NET",
         "SQL Server",
         "AWS",
@@ -154,7 +161,7 @@
         "Enforced corporate standards across application design, development, and testing through an Architecture Review Board, and built monitoring tooling and processes to detect issues and surface improvement areas.",
         "## Enterprise Solutions Architecture",
         "Owned and governed technology adoption, enterprise integration patterns, and application design across a regulated financial services platform; partnered with the CTO on technical strategy and executive communication.",
-        "Designed and led the microservices strategy-migrating from a monolith pattern to Docker containers-and defined the data-storage strategy and implementation roadmaps.",
+        "Designed and led the microservices strategy: migrating from a monolith pattern to Docker containers. And defined the data-storage strategy and implementation roadmaps.",
         "Defined security protocols for inter-system communication and designed AWS components for prototype customer-facing web and mobile applications with scalable, distributed back-end integration.",
         "Led periodic governance and architecture board reviews and liaised with product/process owners on roadmaps and vision."
       ]
@@ -182,6 +189,7 @@
       "title": "Applications Architect",
       "period": "May 2010 - Dec 2011",
       "tags": [
+        "C#",
         ".NET",
         "ASP.NET",
         "SQL Server",
@@ -200,6 +208,7 @@
       "period": "Aug 2000 - May 2010",
       "collapsed": true,
       "tags": [
+        "C#",
         ".NET",
         "ASP.NET",
         "WCF",
@@ -211,7 +220,7 @@
         "RAIR Technologies, Software Development Manager (Jul 2009 - May 2010): Provided architectural and technical guidance for product development, introduced Scrum as the team's agile framework, and led a virtualization strategy that consolidated hardware investment and improved infrastructure responsiveness.",
         "Zywave, Manager Continuous Product Improvement (Jul 2007 - Jun 2009): Promoted from Senior Software Developer to Manager, Continuous Product Improvement in 2008. Led architecture and development for a web portal application on ASP.NET, WCF, and DotNetNuke; contributed to the organization's SOA framework; supervised a team of software engineers across multiple concurrent applications.",
         "AQS, Inc., Integration Lead Developer (Mar 2006 - Jul 2007): Led development of custom .NET Web Services integration solutions, working directly with clients to deliver custom integration interfaces into core line-of-business applications.",
-        "Markel American Insurance, Senior Software Engineer (Apr 2004 - Mar 2006): Led a development team rewriting underwriting software across the full insurance policy and claims lifecycle-policy management, billing, and claims-on an ASP.NET/SOA platform; served as SQL Server lead, DBA, and data modeler.",
+        "Markel American Insurance, Senior Software Engineer (Apr 2004 - Mar 2006): Led a development team rewriting underwriting software across the full insurance policy and claims lifecycle: policy management, billing, and claims: on an ASP.NET/SOA platform; served as SQL Server lead, DBA, and data modeler.",
         "IHS, Inc., .NET Architect / Technical Lead (May 2002 - Apr 2004): Led development and architecture for an ASP.NET application, optimized a data access layer of 100+ SQL Server stored procedures, and mentored developers on .NET architecture and object-oriented design."
       ]
     }
@@ -273,12 +282,62 @@
     {
       "category": "Cloud, Data & Delivery",
       "items": [
-        "AWS (Primary), Azure, GCP",
+        "AWS (Primary), Microsoft Azure, GCP",
         "Kubernetes & Container Platforms",
+        "Serverless (AWS Lambda)",
         "SQL Server-backed Product Workflows",
         "DevOps & CI/CD Pipeline Modernization",
         "RESTful APIs / OpenAPI / OAuth 2.0 / JWT",
+        "C#, .NET, Java",
         "React, Next.js, Node.js, TypeScript & Python (Architecture-Level Fluency)"
+      ]
+    },
+    {
+      "category": "Additional Technologies and Competencies",
+      "items": [
+        "Microsoft Azure",
+        "C#",
+        ".NET",
+        "Java",
+        "ASP.NET",
+        "WCF",
+        "Python",
+        "FastAPI",
+        "TypeScript",
+        "Node.js",
+        "React",
+        "Next.js",
+        "SQL Server",
+        "AWS",
+        "GCP",
+        "Docker",
+        "Kubernetes",
+        "Amazon ECS",
+        "Containerized and Serverless Architectures",
+        "Serverless (AWS Lambda)",
+        "Kafka",
+        "CI/CD",
+        "DevOps",
+        "Agile",
+        "Scrum",
+        "Enterprise Application Development",
+        "Systems Integration",
+        "Application Modernization",
+        "Cloud Transformation",
+        "Platform Engineering",
+        "Secure SDLC (SSDLC)",
+        "Quality Assurance and Quality Engineering",
+        "Technology Portfolio Management",
+        "Budget Management",
+        "Business Case Development",
+        "Vendor and Partner Management",
+        "Program Governance",
+        "Security and Compliance Partnership",
+        "AI-Assisted and Agentic Software Development",
+        "AI Governance",
+        "Stakeholder Management",
+        "Executive Communication",
+        "Multi-Geography Delivery"
       ]
     }
   ],
@@ -301,7 +360,7 @@
     {
       "issuer": "Microsoft",
       "items": [
-        "Azure Administrator (AZ-104)",
+        "Azure Administrator (AZ-104), 2022",
         "Azure Data Fundamentals (DP-900)",
         "Azure Fundamentals (AZ-900)"
       ]
@@ -333,18 +392,18 @@
     "title": "AI-Augmented Engineering - Practitioner & Architect Record",
     "intro": "Built Experity's AI-augmented engineering practice from zero: personally evaluating tooling, defining governance, running the organization's first AI hackathon, and designing the AI-Native PDLC framework before scaling adoption org-wide. Every policy came from firsthand practitioner experience.",
     "bullets": [
-      "AI Transformation Leadership: Championed AI adoption against initial executive resistance-built the business case, ran Experity's first-ever AI Hackathon, and drove cultural shift from skepticism to embedded practice. Delivered documented 3-4x productivity increase (500K -> 1.5-2M lines of meaningful code) with 30%+ cycle time improvement across engineering teams.",
-      "AI-Native PDLC Design: Created a 5-stage Product Development Lifecycle (Signal -> Context -> Decision -> Execution -> Memory) with an AI Workspace for Product-feeding curated context packets to both human engineers and AI coding agents. Invented the 'Cold-Read Validation' method proving artifact quality before build begins.",
-      "Governance Architecture: Designed the organization's AI adoption framework-LLM usage policies, no-auto-merge standards, code review quality gates for AI-generated output, per-team cost tracking, security guardrails, and HIPAA-adjacent audit protocols. Converted ad-hoc tool experiments into governed, repeatable, audited pipelines.",
-      "Operating Model Shift: Led transition from manual code producers to agent-augmented reviewers-establishing that the team's constraint shifted from build capacity to review quality (a fundamentally better bottleneck). Defined the Developer Directs -> AI Executes -> Developer Validates workflow with 80/20 architectural oversight model.",
-      "Agent-Multiplied Delivery: Scaled from individual developer productivity to multi-agent delivery-one engineer orchestrating multiple agents, automated LLM-based PR review against guardrails, and human review concentrated on what automated gates cannot be trusted with-reinforced by knowledge-transfer clinics and an explicit refinement loop.",
-      "AI Unit Economics: Governed the cost of AI at scale-model selection and internal benchmarking, token and fine-tuning economics, unit-of-work cost tracking for product-embedded AI, and self-hosting vs. API evaluation accounting for maintenance, control, and obsolescence risk.",
-      "Security Rails & Posture: Partnered with security stakeholders early to define the rails of AI adoption-guardrails, automated scans, and measured outputs-leveraging AI's tendency to expose previously invisible weaknesses so the security posture ended materially lower-risk than before adoption.",
-      "Production AI-Agent Products: Contributed engineering leadership and architecture to three of Experity's production AI-agent products-an AI clinical scribe (1,000+ clinics, 1,600+ providers, 300+ practices), an agentic patient assistant (2,000+ clinics, 200k+ patients), and an automated insurance-matching agent still piloting at 100+ clinics rather than in general release. Revenue-cycle-management adoption remains a forward target of 1,500+ clinics, not a current figure.",
+      "AI Transformation Leadership: Championed AI adoption against initial executive resistance: built the business case, ran Experity's first-ever AI Hackathon, and drove cultural shift from skepticism to embedded practice. Delivered documented 3-4x productivity increase (500K -> 1.5-2M lines of meaningful code) with 30%+ cycle time improvement across engineering teams.",
+      "AI-Native PDLC Design: Created a 5-stage Product Development Lifecycle (Signal -> Context -> Decision -> Execution -> Memory) with an AI Workspace for Product: feeding curated context packets to both human engineers and AI coding agents. Invented the 'Cold-Read Validation' method proving artifact quality before build begins.",
+      "Governance Architecture: Designed the organization's AI adoption framework: LLM usage policies, no-auto-merge standards, code review quality gates for AI-generated output, per-team cost tracking, security guardrails, and HIPAA-adjacent audit protocols. Converted ad-hoc tool experiments into governed, repeatable, audited pipelines.",
+      "Operating Model Shift: Led transition from manual code producers to agent-augmented reviewers: establishing that the team's constraint shifted from build capacity to review quality (a fundamentally better bottleneck). Defined the Developer Directs -> AI Executes -> Developer Validates workflow with 80/20 architectural oversight model.",
+      "Agent-Multiplied Delivery: Scaled from individual developer productivity to multi-agent delivery: one engineer orchestrating multiple agents, automated LLM-based PR review against guardrails, and human review concentrated on what automated gates cannot be trusted with: reinforced by knowledge-transfer clinics and an explicit refinement loop.",
+      "AI Unit Economics: Governed the cost of AI at scale: model selection and internal benchmarking, token and fine-tuning economics, unit-of-work cost tracking for product-embedded AI, and self-hosting vs. API evaluation accounting for maintenance, control, and obsolescence risk.",
+      "Security Rails & Posture: Partnered with security stakeholders early to define the rails of AI adoption: guardrails, automated scans, and measured outputs: leveraging AI's tendency to expose previously invisible weaknesses so the security posture ended materially lower-risk than before adoption.",
+      "Production AI-Agent Products: Contributed engineering leadership and architecture to three of Experity's production AI-agent products: an AI clinical scribe (1,000+ clinics, 1,600+ providers, 300+ practices), an agentic patient assistant (2,000+ clinics, 200k+ patients), and an automated insurance-matching agent still piloting at 100+ clinics rather than in general release. Revenue-cycle-management adoption remains a forward target of 1,500+ clinics, not a current figure.",
       "AI-Compressed Incident Response: Deployed AI-assisted runbooks and knowledge retrieval pipelines that compressed initial triage times, automated structured post-incident learning generation, and reduced on-call cognitive load across distributed teams.",
-      "Architecture Transformation: Reframed architecture from advisory review into accountable delivery enablement-coaching technical leaders toward outcome ownership while guiding the Architecture Hub vision, five-pillar assessment model, and automated governance approach across security, reliability, maintainability, deployability, and observability.",
-      "Practitioner Certification: OCI Certified - Cloud Infrastructure 2024 Generative AI Professional-hands-on credential covering prompt engineering, RAG architectures, fine-tuning, and responsible GenAI system design. Used to inform architecture decisions and lead AI enablement conversations with credibility.",
-      "Adoption Maturity: Measures AI adoption by an ambition test-it is working when the organization commits to bigger things, not merely when the same work finishes faster. Set measurable usage goals for agent workflows rather than leaving adoption to individual curiosity, and pushed for repeatable business-value systems over isolated experiments.",
+      "Architecture Transformation: Reframed architecture from advisory review into accountable delivery enablement: coaching technical leaders toward outcome ownership while guiding the Architecture Hub vision, five-pillar assessment model, and automated governance approach across security, reliability, maintainability, deployability, and observability.",
+      "Practitioner Certification: OCI Certified - Cloud Infrastructure 2024 Generative AI Professional: hands-on credential covering prompt engineering, RAG architectures, fine-tuning, and responsible GenAI system design. Used to inform architecture decisions and lead AI enablement conversations with credibility.",
+      "Adoption Maturity: Measures AI adoption by an ambition test: it is working when the organization commits to bigger things, not merely when the same work finishes faster. Set measurable usage goals for agent workflows rather than leaving adoption to individual curiosity, and pushed for repeatable business-value systems over isolated experiments.",
       "Engineering vs. Coding: Works from an explicit hierarchy separating coding as an implementation activity from software engineering as the understanding of systems, constraints, tradeoffs, and outcomes. As code production commoditizes, judgment and communication are what remain differentiating, and the engineer's role is to guide both people and the tools."
     ]
   },
@@ -353,8 +412,8 @@
       "name": "Enterprise AI Adoption & Engineering Productivity Transformation",
       "category": "AI Strategy / Org Change",
       "status": "Active - Scaled",
-      "summary": "Championed enterprise-wide AI adoption against initial executive resistance-delivering a documented 3-4x increase in meaningful code output and 30%+ productivity improvement across a ~90-person engineering organization.",
-      "narrative": "Faced with an organizational mandate to avoid AI entirely, built the business case from scratch and drove a transformation that became the defining achievement of the engineering org. Designed the AI Development Framework, created the AI-Native PDLC, ran the organization's first-ever AI Hackathon, and established the governance architecture that made AI adoption safe, auditable, and HIPAA-adjacent compliant. The core insight that shaped everything: 'The team's constraint shifted from build capacity to review quality-a fundamentally better bottleneck.'",
+      "summary": "Championed enterprise-wide AI adoption against initial executive resistance: delivering a documented 3-4x increase in meaningful code output and 30%+ productivity improvement across a ~90-person engineering organization.",
+      "narrative": "Faced with an organizational mandate to avoid AI entirely, built the business case from scratch and drove a transformation that became the defining achievement of the engineering org. Designed the AI Development Framework, created the AI-Native PDLC, ran the organization's first-ever AI Hackathon, and established the governance architecture that made AI adoption safe, auditable, and HIPAA-adjacent compliant. The core insight that shaped everything: 'The team's constraint shifted from build capacity to review quality: a fundamentally better bottleneck.'",
       "role": [
         "Ideation",
         "Sponsor",
@@ -362,7 +421,7 @@
         "Driver",
         "Enabler"
       ],
-      "roleDescription": "Conceived the vision, built the business case against institutional resistance, and designed the frameworks from scratch. The engineering teams executed within the model-Guillermo created the enabling conditions, governance, and cultural momentum that made execution possible.",
+      "roleDescription": "Conceived the vision, built the business case against institutional resistance, and designed the frameworks from scratch. The engineering teams executed within the model. Guillermo created the enabling conditions, governance, and cultural momentum that made execution possible.",
       "frameworks": [
         "Developer Directs -> AI Executes -> Developer Validates",
         "AI-Native PDLC (5-Stage)",
@@ -371,11 +430,11 @@
         "Definition-First Agentic Discipline"
       ],
       "keyDetails": [
-        "Starting point: executive mandate was to avoid AI entirely-organizational risk aversion was the initial blocker",
+        "Starting point: executive mandate was to avoid AI entirely. Organizational risk aversion was the initial blocker",
         "Meaningful code output grew from ~500K (peak, pre-AI) to ~1.5-2M lines across architectural platform work, medical imaging rewrites, and document processing improvements",
         "Embedded AI directly into customer-facing product offerings, not just internal engineering tooling",
-        "Surfaced structural gap: engineering velocity began outpacing product definition capacity-prompted redesign of the product-to-engineering handoff model",
-        "Applied 'definition-first, then iteration' discipline-evaluating cost-to-value ratios before recommending agentic approaches, avoiding trend-following",
+        "Surfaced structural gap: engineering velocity began outpacing product definition capacity: prompted redesign of the product-to-engineering handoff model",
+        "Applied 'definition-first, then iteration' discipline: evaluating cost-to-value ratios before recommending agentic approaches, avoiding trend-following",
         "Governance now underpins production AI products: an AI clinical scribe (1,000+ clinics/1,600+ providers/300+ practices) and an agentic patient assistant (2,000+ clinics/200k+ patients); an automated insurance-matching agent remains in pilot at 100+ clinics",
         "Adoption measured by an ambition test: it is working when commitments get bigger, not merely when the same work finishes faster",
         "Measurable usage goals set for agent workflows rather than leaving adoption to curiosity"
@@ -411,7 +470,7 @@
       "name": "Value Delivery Engineering - From Ticket-Takers to Value Owners",
       "category": "Engineering Culture / Operating Model",
       "status": "Active - Scaling",
-      "summary": "Shifted engineering culture from a ticket-taking delivery shop to value-delivery engineers who partner with product on the why, right-size the grain of effort, and own outcomes-with AI-driven efficiency funding the cultural lift.",
+      "summary": "Shifted engineering culture from a ticket-taking delivery shop to value-delivery engineers who partner with product on the why, right-size the grain of effort, and own outcomes: with AI-driven efficiency funding the cultural lift.",
       "narrative": "As AI lifted raw production capacity, the constraint moved from building to judgment. Reframed the engineering identity from order-takers to value-delivery engineers: partnering with product to understand objectives before scoping, keeping effort at the right grain, refusing over-engineering, and holding skin-in-the-game accountability for outcomes. The shift was made affordable by AI-driven efficiency and reinforced through team structure, messaging, and knowledge-transfer clinics.",
       "role": [
         "Driver",
@@ -427,11 +486,11 @@
         "Accountability-with-Ownership Culture"
       ],
       "keyDetails": [
-        "Starting point: a delivery culture operating largely as ticket takers-executing requests without ownership of the why",
+        "Starting point: a delivery culture operating largely as ticket takers: executing requests without ownership of the why",
         "Engineers now partner with product to understand objectives before scoping work",
         "Explicit discipline on effort grain: no over-engineering, no under-delivery",
         "Accountability and skin-in-the-game expectations set at team and individual level",
-        "AI-driven efficiency gains made the cultural shift affordable-capacity redirected to judgment work"
+        "AI-driven efficiency gains made the cultural shift affordable: capacity redirected to judgment work"
       ],
       "metricHighlights": [
         {
@@ -462,7 +521,7 @@
       "category": "AI Strategy / Delivery Model",
       "status": "Active - Scaling",
       "summary": "Scaled AI adoption from individual developer productivity to a multi-agent delivery model: engineers multiply their impact across multiple agents, with automated LLM-based PR review, guardrails, and human review reserved for what falls out.",
-      "narrative": "Individual productivity was the first wave. The second multiplies one contributor's impact across multiple agents: agentic coding, automated PR review by a set of LLMs against defined guardrails, and a human-review fallback for what the automated gates surface. Quality is built into the pipeline rather than bolted on, and the whole model runs a continuous refinement loop-learn, integrate, and ship a better version of the process.",
+      "narrative": "Individual productivity was the first wave. The second multiplies one contributor's impact across multiple agents: agentic coding, automated PR review by a set of LLMs against defined guardrails, and a human-review fallback for what the automated gates surface. Quality is built into the pipeline rather than bolted on, and the whole model runs a continuous refinement loop: learn, integrate, and ship a better version of the process.",
       "role": [
         "Sponsor",
         "Driver",
@@ -511,8 +570,8 @@
       "name": "AI Unit Economics & Cost Governance",
       "category": "AI Strategy / Financial Governance",
       "status": "Active - Scaling",
-      "summary": "Instituted cost discipline for AI at scale-model selection, token and fine-tuning economics, internal benchmarks, and unit-of-work cost control-keeping AI adoption financially rational from workstation to product.",
-      "narrative": "AI is loved by developers, executives, and stakeholders alike-and its costs can outrun its value just as quickly. Built the economic governance layer: model selection and efficiency benchmarking, token and implementation-cost tracking, fine-tuning trade-off analysis, and unit-of-work cost control for AI embedded in products. Evaluated scale paths, including self-hosting options, accounting for first- and second-order consequences-control, IP protection, maintenance burden, and obsolescence risk-before committing.",
+      "summary": "Instituted cost discipline for AI at scale: model selection, token and fine-tuning economics, internal benchmarks, and unit-of-work cost control: keeping AI adoption financially rational from workstation to product.",
+      "narrative": "AI is loved by developers, executives, and stakeholders alike. And its costs can outrun its value just as quickly. Built the economic governance layer: model selection and efficiency benchmarking, token and implementation-cost tracking, fine-tuning trade-off analysis, and unit-of-work cost control for AI embedded in products. Evaluated scale paths, including self-hosting options, accounting for first- and second-order consequences: control, IP protection, maintenance burden, and obsolescence risk: before committing.",
       "role": [
         "Driver",
         "Oversight",
@@ -526,10 +585,10 @@
         "First/Second-Order Consequence Analysis"
       ],
       "keyDetails": [
-        "Unit-of-work cost tracked for AI embedded in products-where costs can scale out of control fastest",
+        "Unit-of-work cost tracked for AI embedded in products: where costs can scale out of control fastest",
         "Model selection and efficiency benchmarking run internally rather than assumed from vendor claims",
         "Token economics and fine-tuning trade-offs evaluated per use case",
-        "Self-hosting evaluated for control, IP protection, and cost-then weighed against maintenance burden and obsolescence risk",
+        "Self-hosting evaluated for control, IP protection, and cost. Then weighed against maintenance burden and obsolescence risk",
         "Early adoption pursued deliberately: market integration through partnerships generates revenue that funds the learning curve"
       ],
       "metricHighlights": [
@@ -560,8 +619,8 @@
       "name": "Security Rails & AI Security Posture",
       "category": "Security / AI Governance",
       "status": "Active - Scaling",
-      "summary": "Defined security rails early in AI adoption-with security stakeholders at the table-and used AI's tendency to expose hidden weaknesses to drive the security posture materially lower-risk than before AI.",
-      "narrative": "AI adoption initially stalled on security fear. Rather than treating security as a blocker, security stakeholders were brought in early to define objectives and rails, with outputs measured against them. The core insight: AI exposes weaknesses that were always present but invisible-which reads as new risk but is the first honest accounting of it. Guardrails, automated scans, and LLM-based review closed the gaps, leaving the security posture materially stronger than pre-adoption.",
+      "summary": "Defined security rails early in AI adoption: with security stakeholders at the table. And used AI's tendency to expose hidden weaknesses to drive the security posture materially lower-risk than before AI.",
+      "narrative": "AI adoption initially stalled on security fear. Rather than treating security as a blocker, security stakeholders were brought in early to define objectives and rails, with outputs measured against them. The core insight: AI exposes weaknesses that were always present but invisible: which reads as new risk but is the first honest accounting of it. Guardrails, automated scans, and LLM-based review closed the gaps, leaving the security posture materially stronger than pre-adoption.",
       "role": [
         "Driver",
         "Sponsor",
@@ -577,10 +636,10 @@
       "keyDetails": [
         "Security objectives and rails defined early in the adoption process, not retrofitted",
         "Outputs measured against guardrails to provide high confidence in outcomes",
-        "AI exposes previously invisible weaknesses-the unease that follows is awareness, not new risk",
+        "AI exposes previously invisible weaknesses. The unease that follows is awareness, not new risk",
         "Net effect: security posture materially lower-risk than before AI adoption",
         "Security rails extend to AI embedded in products, not just internal tooling",
-        "Rails built before acceleration-testing, safeguards, and rollback capability precede speed",
+        "Rails built before acceleration: testing, safeguards, and rollback capability precede speed",
         "Roll-forward default for incidents where CI/CD and regression coverage exist; rollback treated as a tool, not a posture",
         "Symmetric discipline: gates that became ritual rather than protection are removed, not accumulated"
       ],
@@ -612,8 +671,8 @@
       "name": "Platform Initiative - From Mercenary Architecture to Platform Product",
       "category": "Platform Strategy / Architecture",
       "status": "Active - Scaling",
-      "summary": "Stood up the Platform Initiative-turning architecture from mercenary advisory into an engine of delivery: reusable components, patterns, services, cross-cutting layers, and the knowledge base teams build on.",
-      "narrative": "The architecture function had always been called architecture but had rarely behaved like one-mercenary, engagement to engagement. Refocused it on intentionally building the platform: reusable components and artifacts, tooling, patterns, services, and appropriate layering of cross-cutting concerns-alongside the knowledge, documentation, and standards that make reuse stick. Key senior hires anchored the practice, and surgical nearshore engagements accelerated platform delivery without boiling the ocean.",
+      "summary": "Stood up the Platform Initiative: turning architecture from mercenary advisory into an engine of delivery: reusable components, patterns, services, cross-cutting layers, and the knowledge base teams build on.",
+      "narrative": "The architecture function had always been called architecture but had rarely behaved like one: mercenary, engagement to engagement. Refocused it on intentionally building the platform: reusable components and artifacts, tooling, patterns, services, and appropriate layering of cross-cutting concerns: alongside the knowledge, documentation, and standards that make reuse stick. Key senior hires anchored the practice, and surgical nearshore engagements accelerated platform delivery without boiling the ocean.",
       "role": [
         "Sponsor",
         "Org Designer",
@@ -663,8 +722,8 @@
       "name": "Definition Pipeline - From BMAD to a Homegrown AI-Native Definition Chain",
       "category": "Process Innovation",
       "status": "Active - Scaled",
-      "summary": "Built the intake half of the AI-augmented SDLC: a definition pipeline moving an idea through refinement, PRD, TRD, plan, and tasks-BMAD-influenced, homegrown, and proven in delivery.",
-      "narrative": "AI made execution cheap, but the intake path-from idea to actionable work-remained heavy and slow. Started with BMAD as an early reference and, with the chief architect and staff engineers, evolved a homegrown pipeline: an idea is developed, refined, turned into a PRD, then into more static technical artifacts (TRDs), then a plan, then tasks. Each stage is shaped so a single engineer with an AI workspace can produce what once took a committee-and so the artifacts double as agent context downstream.",
+      "summary": "Built the intake half of the AI-augmented SDLC: a definition pipeline moving an idea through refinement, PRD, TRD, plan, and tasks: BMAD-influenced, homegrown, and proven in delivery.",
+      "narrative": "AI made execution cheap, but the intake path remained heavy and slow. It ran from idea to actionable work. Started with BMAD as an early reference and, with the chief architect and staff engineers, evolved a homegrown pipeline: an idea is developed, refined, turned into a PRD, then into more static technical artifacts (TRDs), then a plan, then tasks. Each stage is shaped so a single engineer with an AI workspace can produce what once took a committee. And so the artifacts double as agent context downstream.",
       "role": [
         "Ideation",
         "Creative Force",
@@ -680,10 +739,10 @@
       ],
       "keyDetails": [
         "Problem: intake/definition was the heavy, slow half of the delivery cycle",
-        "BMAD evaluated early as a reference model-adapted rather than adopted wholesale",
+        "BMAD evaluated early as a reference model: adapted rather than adopted wholesale",
         "Homegrown pipeline: idea -> refined idea -> PRD -> TRD -> plan -> tasks",
         "Designed so individual contributors with AI workspaces can drive definition end to end",
-        "Technical artifacts (TRDs) kept deliberately static and precise-they feed agents downstream",
+        "Technical artifacts (TRDs) kept deliberately static and precise. They feed agents downstream",
         "Evolved iteratively through chief architect and staff/principal engineer partnership"
       ],
       "metricHighlights": [
@@ -762,7 +821,7 @@
       "name": "DevOps Center of Excellence",
       "category": "Organizational Design",
       "status": "Active - Establishing",
-      "summary": "Established a DevOps center of excellence and consolidated DevOps leadership to convert expert-held knowledge into documented, standardized, shared practice-explicitly to eliminate single-person dependency.",
+      "summary": "Established a DevOps center of excellence and consolidated DevOps leadership to convert expert-held knowledge into documented, standardized, shared practice: explicitly to eliminate single-person dependency.",
       "narrative": "Critical operational knowledge had concentrated in a small number of individuals, making delivery quietly dependent on specific people. Rather than treating that as a staffing problem, it was treated as a design defect: a center of excellence was stood up with defined responsibilities, standards, and governance, and DevOps leadership was consolidated so the practice had a single accountable structure. The change was framed deliberately as capability building rather than a reporting-line rearrangement, and was restated in a company-facing organizational-change forum so the intent was understood rather than inferred. Incident-rate, knowledge-transfer, and staffing outcomes were not measured.",
       "role": [
         "Established",
@@ -808,7 +867,7 @@
       "name": "Hiring Chain Alignment",
       "category": "Organizational Design",
       "status": "Active - Intervening",
-      "summary": "Diagnosed and intervened on a misaligned hiring chain-recruiters, job descriptions, interviewers, and engineering expectations each encoding a different standard-instituting consistent competency frameworks and guardrails against title inflation and referral-driven hiring.",
+      "summary": "Diagnosed and intervened on a misaligned hiring chain: recruiters, job descriptions, interviewers, and engineering expectations each encoding a different standard: instituting consistent competency frameworks and guardrails against title inflation and referral-driven hiring.",
       "narrative": "Hiring quality was inconsistent, and the diagnosis was that each link of the chain encoded a different standard: recruiters screened against one bar, job descriptions described another, interviewers applied a third, and engineering expected a fourth. The intervention named the disconnect explicitly and aligned the chain on shared competency frameworks, required structured multi-signal assessment where a candidate was contested rather than letting the loudest opinion decide, and set explicit guardrails against title inflation and referral-driven hiring. The bar was held against both cost pressure and personal-connection pressure. Quality-of-hire, pass-rate, and time-to-fill outcomes were not measured.",
       "role": [
         "Diagnosed",
@@ -872,7 +931,7 @@
         "Guardrails over Gatekeeping"
       ],
       "keyDetails": [
-        "Core philosophy: architecture exists to help teams deliver business value faster, safer, and more consistently-not to produce diagrams or centralize authority",
+        "Core philosophy: architecture exists to help teams deliver business value faster, safer, and more consistently: not to produce diagrams or centralize authority",
         "Clarified operating boundaries between Architects, Staff Engineers, Engineering Managers, and delivery teams to reduce ownership ambiguity",
         "Coached technical leaders to move beyond critique toward solution creation, cross-functional alignment, and measurable outcome ownership",
         "Modernization framing rejected false choices between legacy preservation and total rewrite; advocated incremental, business-aligned, measurable modernization",
@@ -907,8 +966,8 @@
       "name": "Integration Platform Transformation - Manual to Self-Service",
       "category": "Platform Strategy / Org Redesign",
       "status": "Active - Transforming",
-      "summary": "Identified and drove a strategic restructuring of the integration function-consolidating a 17,000+ pipeline operations team under platform engineering to eliminate overhead, close skills gaps, and shift from maintenance to transformation.",
-      "narrative": "Identified a structural misalignment: the integration team maintained 17,000+ active pipelines with strong operational reliability but no strategic growth trajectory, and communication overhead between integration and platform development was creating organizational drag. Applied a waste-elimination methodology to surface transformation opportunities and designed a consolidation that repositioned the team as future integration leaders-not a maintenance function. Framed the change as 'evolution, not disruption,' preserving tribal knowledge while opening the path to API and MCP integration capabilities.",
+      "summary": "Identified and drove a strategic restructuring of the integration function: consolidating a 17,000+ pipeline operations team under platform engineering to eliminate overhead, close skills gaps, and shift from maintenance to transformation.",
+      "narrative": "Identified a structural misalignment: the integration team maintained 17,000+ active pipelines with strong operational reliability but no strategic growth trajectory, and communication overhead between integration and platform development was creating organizational drag. Applied a waste-elimination methodology to surface transformation opportunities and designed a consolidation that repositioned the team as future integration leaders: not a maintenance function. Framed the change as 'evolution, not disruption,' preserving tribal knowledge while opening the path to API and MCP integration capabilities.",
       "role": [
         "Ideation",
         "Driver",
@@ -927,7 +986,7 @@
         "Scale: 17,000+ active integration pipelines with strong reliability track record but no strategic growth path",
         "Consolidation eliminated communication hops between integration and platform development, reducing decision latency",
         "Skills gap identified: missing solution architect expertise, API integration capabilities, and customer-facing decision-tree mindset",
-        "Change management framing: 'evolution, not disruption'-emphasizing tribal knowledge value and positioning the team as future integration leaders",
+        "Change management framing: 'evolution, not disruption': emphasizing tribal knowledge value and positioning the team as future integration leaders",
         "MCP (Model Context Protocol) integration capabilities identified as a key growth area for the consolidated team",
         "Future engineering capacity planning identified to supplement API/MCP capability gaps within the transformation window"
       ],
@@ -959,7 +1018,7 @@
       "category": "Process Innovation",
       "status": "Pilot - Proving",
       "summary": "Created a 5-stage PDLC (Signal -> Context -> Decision -> Execution -> Memory) redesigning how Product and Engineering collaborate when AI agents make build cycles cheaper than product definition.",
-      "narrative": "Surfaced and addressed a structural insight that changed how the organization thinks about product-to-engineering handoff: when AI makes implementation cheap, the bottleneck shifts to product clarity. Designed a complete Product Development Lifecycle treating AI agents as first-class participants-feeding curated context packets to both engineers and AI coding agents. Facilitated a 2-day structured onsite to prove the model, inventing the 'Cold-Read Validation' method to prove artifact quality before build begins.",
+      "narrative": "Surfaced and addressed a structural insight that changed how the organization thinks about product-to-engineering handoff: when AI makes implementation cheap, the bottleneck shifts to product clarity. Designed a complete Product Development Lifecycle treating AI agents as first-class participants: feeding curated context packets to both engineers and AI coding agents. Facilitated a 2-day structured onsite to prove the model, inventing the 'Cold-Read Validation' method to prove artifact quality before build begins.",
       "role": [
         "Ideation",
         "Creative Force",
@@ -975,10 +1034,10 @@
         "Context-as-Input Model"
       ],
       "keyDetails": [
-        "Core insight: 'Implementation has gotten cheap. The product process is not as compressible.'-reframing the organization's true constraint",
+        "Core insight: 'Implementation has gotten cheap. The product process is not as compressible.' Reframing the organization's true constraint",
         "5-stage pipeline defines how product documentation becomes AI agent context, not just human specification",
         "Cold-Read Validation method: prove artifact quality before build begins, independent of the author",
-        "69% Day 1 readiness score achieved in the structured proving onsite-validated the framework's practicality",
+        "69% Day 1 readiness score achieved in the structured proving onsite: validated the framework's practicality",
         "Surfaces organizational need to redesign the product-to-engineering handoff at a structural level"
       ],
       "metricHighlights": [
@@ -1008,8 +1067,8 @@
       "name": "Asynchronous Messaging Platform - Performance Remediation",
       "category": "Engineering Operations / Reliability",
       "status": "Completed",
-      "summary": "Led the diagnosis and resolution of a critical performance degradation in a high-volume async messaging platform-reducing clinical workflow message latency failures from 6% to 0% and structured an executive communication campaign framing the outcome as a model for engineering problem-solving.",
-      "narrative": "A clinical workflow messaging platform was delivering 6% of messages outside the acceptable latency window-a reliability gap with direct patient care implications. Led the diagnostic framing and directed the resolution strategy (channel separation + polling configuration), achieving 0% failure rate within 24 hours of the root cause fix. Personally designed the structured communication narrative for the CTO organization and product stakeholders-framing the fix as a teaching moment on proactive engineering, not just incident closure. Executed while simultaneously managing org restructuring, cross-functional transformation work, and a team role-fit assessment.",
+      "summary": "Led the diagnosis and resolution of a critical performance degradation in a high-volume async messaging platform: reducing clinical workflow message latency failures from 6% to 0% and structured an executive communication campaign framing the outcome as a model for engineering problem-solving.",
+      "narrative": "A clinical workflow messaging platform was delivering 6% of messages outside the acceptable latency window: a reliability gap with direct patient care implications. Led the diagnostic framing and directed the resolution strategy (channel separation + polling configuration), achieving 0% failure rate within 24 hours of the root cause fix. Personally designed the structured communication narrative for the CTO organization and product stakeholders: framing the fix as a teaching moment on proactive engineering, not just incident closure. Executed while simultaneously managing org restructuring, cross-functional transformation work, and a team role-fit assessment.",
       "role": [
         "Supervisor",
         "Oversight",
@@ -1028,7 +1087,7 @@
         "Channel separation change immediately reduced failure rate to 2%; polling configuration update brought it to 0% within 24 hours",
         "100% of messages delivered under one minute post-fix; two-thirds under one minute consistently",
         "Communication strategy: designed structured narrative (problem -> solution -> results) broadcast to CTO organization and product teams",
-        "Framed the fix as a teaching moment on proactive engineering problem-solving-not just incident closure",
+        "Framed the fix as a teaching moment on proactive engineering problem-solving: not just incident closure",
         "Executed while simultaneously managing org restructuring, cross-functional transformation work, and a team role-fit assessment"
       ],
       "metricHighlights": [
@@ -1059,7 +1118,7 @@
       "category": "Executive Leadership / Org Design",
       "status": "Completed - Executive Alignment",
       "summary": "Transformed recurring production escalations and cross-functional friction into an executive operating-model discussion focused on ownership clarity, sustainable support models, escalation paths, key-person risk, and product-health investment.",
-      "narrative": "Recognized that a pattern of recurring escalations, operational requests, and stakeholder friction was not an incident-management problem-it was an operating-model problem. Reframed the conversation away from individuals and isolated events toward the system producing those outcomes: unclear ownership boundaries, accumulated operational responsibilities, missing support capabilities, key-person dependency, and engineering capacity erosion. Coached engineering leadership to distinguish product-health accountability from business-operations backstop behavior, then influenced executive stakeholders toward a documented model for ownership, escalation, support responsibilities, and operational-noise reduction.",
+      "narrative": "Recognized that a pattern of recurring escalations, operational requests, and stakeholder friction was not an incident-management problem. It was an operating-model problem. Reframed the conversation away from individuals and isolated events toward the system producing those outcomes: unclear ownership boundaries, accumulated operational responsibilities, missing support capabilities, key-person dependency, and engineering capacity erosion. Coached engineering leadership to distinguish product-health accountability from business-operations backstop behavior, then influenced executive stakeholders toward a documented model for ownership, escalation, support responsibilities, and operational-noise reduction.",
       "role": [
         "Executive Influence",
         "Coach",
@@ -1113,8 +1172,8 @@
       "name": "M&A Integration & Team Operationalization",
       "category": "Post-Acquisition Leadership",
       "status": "Completed",
-      "summary": "Led post-acquisition integration of an acquired healthcare platform engineering team-transforming small-shop operations into enterprise-grade delivery with CI/CD maturity, quality gates, compliance remediation, and cultural alignment.",
-      "narrative": "Absorbed a small-shop healthcare platform engineering team into the enterprise delivery organization following acquisition-establishing CI/CD maturity, quality gates, and compliance frameworks from near-zero. Directed audit remediation and cultural alignment work that enabled the team to operate at enterprise standards while maintaining product continuity throughout the integration period. Built the organizational bridge between startup delivery norms and enterprise operating standards without losing the team's product knowledge or pace.",
+      "summary": "Led post-acquisition integration of an acquired healthcare platform engineering team: transforming small-shop operations into enterprise-grade delivery with CI/CD maturity, quality gates, compliance remediation, and cultural alignment.",
+      "narrative": "Absorbed a small-shop healthcare platform engineering team into the enterprise delivery organization following acquisition: establishing CI/CD maturity, quality gates, and compliance frameworks from near-zero. Directed audit remediation and cultural alignment work that enabled the team to operate at enterprise standards while maintaining product continuity throughout the integration period. Built the organizational bridge between startup delivery norms and enterprise operating standards without losing the team's product knowledge or pace.",
       "role": [
         "Oversight",
         "Driver",
@@ -1130,10 +1189,10 @@
       ],
       "keyDetails": [
         "Team absorbed under direct leadership with full accountability for delivery outcomes and continuity",
-        "CI/CD pipelines, quality gates, and compliance frameworks established from near-zero-not inherited",
-        "Compliance audit remediation completed-bringing the team to regulated delivery standards required for the platform",
+        "CI/CD pipelines, quality gates, and compliance frameworks established from near-zero: not inherited",
+        "Compliance audit remediation completed: bringing the team to regulated delivery standards required for the platform",
         "Product continuity maintained throughout the integration period despite significant operational change",
-        "Cultural alignment bridged small-shop engineering norms to enterprise operating standards-no talent loss",
+        "Cultural alignment bridged small-shop engineering norms to enterprise operating standards: no talent loss",
         "Ongoing M&A support includes on-site walk-the-wall integration work for an India-based RCM workflow acquisition (2026)"
       ],
       "metricHighlights": [
@@ -1164,17 +1223,17 @@
     {
       "name": "AI Development Framework",
       "tagline": "Developer Directs -> AI Executes -> Developer Validates",
-      "description": "The operating model that shifted the engineering organization from manual code production to agent-augmented review. Engineers provide context, intent, and architectural direction; AI agents generate first-draft code, PR descriptions, test cases, and documentation; engineers validate, refine, and own the output. The bottleneck moves from build capacity to review quality-a fundamentally better constraint. Four core principles: Provide Blueprints, Iterate in Cycles, Delegate Systematics, Shift Your Skills. Underpinned by a stated hierarchy: coding is an implementation activity, while software engineering is the understanding of systems, constraints, tradeoffs, and outcomes. As code production commoditizes, judgment, understanding, and communication remain the differentiators, and the engineer's job becomes guiding both people and tools.",
+      "description": "The operating model that shifted the engineering organization from manual code production to agent-augmented review. Engineers provide context, intent, and architectural direction; AI agents generate first-draft code, PR descriptions, test cases, and documentation; engineers validate, refine, and own the output. The bottleneck moves from build capacity to review quality: a fundamentally better constraint. Four core principles: Provide Blueprints, Iterate in Cycles, Delegate Systematics, Shift Your Skills. Underpinned by a stated hierarchy: coding is an implementation activity, while software engineering is the understanding of systems, constraints, tradeoffs, and outcomes. As code production commoditizes, judgment, understanding, and communication remain the differentiators, and the engineer's job becomes guiding both people and tools.",
       "icon": "neurology",
-      "origin": "Designed from practitioner experience-personally evaluated AI tooling before institutionalizing as governance policy. Documented as an interactive infographic with data visualizations showing the 80/20 oversight shift.",
+      "origin": "Designed from practitioner experience. Personally evaluated AI tooling before institutionalizing as governance policy. Documented as an interactive infographic with data visualizations showing the 80/20 oversight shift.",
       "caseStudyUrl": "case-study-ai-development-framework.html"
     },
     {
       "name": "Definition Pipeline (BMAD Lineage)",
       "tagline": "Idea -> Refinement -> PRD -> TRD -> Plan -> Tasks",
-      "description": "The intake half of the AI-augmented SDLC. Started from BMAD-an agentic lifecycle where specialized agents handle Analyst, PM, Architect, Scrum Master, Developer, and QA phases-and adapted rather than adopted wholesale into a homegrown definition chain: an idea is developed, refined, turned into a PRD, then static technical artifacts (TRDs), then a plan, then tasks. Context engineering ensures each stage produces artifacts that serve both human reviewers and downstream agents.",
+      "description": "The intake half of the AI-augmented SDLC. Started from BMAD: an agentic lifecycle where specialized agents handle Analyst, PM, Architect, Scrum Master, Developer, and QA phases. And adapted rather than adopted wholesale into a homegrown definition chain: an idea is developed, refined, turned into a PRD, then static technical artifacts (TRDs), then a plan, then tasks. Context engineering ensures each stage produces artifacts that serve both human reviewers and downstream agents.",
       "icon": "schema",
-      "origin": "BMAD evaluated as an early reference model, then evolved with the chief architect and staff engineers into the organization's own pipeline-proven on real delivery, refined through team feedback.",
+      "origin": "BMAD evaluated as an early reference model, then evolved with the chief architect and staff engineers into the organization's own pipeline: proven on real delivery, refined through team feedback.",
       "caseStudyUrl": "case-study-definition-pipeline.html"
     },
     {
@@ -1182,13 +1241,13 @@
       "tagline": "Architect -> Direct -> Validate -> Repeat",
       "description": "A high-speed iterative workflow designed for the organization's first-ever AI Hackathon. Positions the developer as Architect and the AI as Apprentice. Each cycle: provide a precise small task from the blueprint, AI generates the output, developer validates and approves before the next cycle begins. Emphasizes that the developer's value shifts from typing speed to clarity of architectural thinking.",
       "icon": "cycle",
-      "origin": "Created for and deployed during the first AI Hackathon-a cultural transformation event conceived and led to shift the organization from AI skepticism to embedded practice.",
+      "origin": "Created for and deployed during the first AI Hackathon: a cultural transformation event conceived and led to shift the organization from AI skepticism to embedded practice.",
       "caseStudyUrl": "case-study-advr-cycle.html"
     },
     {
       "name": "AI-Native Product Development Lifecycle",
       "tagline": "Signal -> Context -> Decision -> Execution -> Memory",
-      "description": "A 5-stage PDLC that treats AI agents as first-class participants alongside human engineers. Each stage produces curated context packets consumed by both humans and AI coding agents. Addresses the structural insight that AI has made implementation cheap-shifting the true organizational constraint to product definition quality. Includes the Cold-Read Validation method proving artifact quality before build begins.",
+      "description": "A 5-stage PDLC that treats AI agents as first-class participants alongside human engineers. Each stage produces curated context packets consumed by both humans and AI coding agents. Addresses the structural insight that AI has made implementation cheap: shifting the true organizational constraint to product definition quality. Includes the Cold-Read Validation method proving artifact quality before build begins.",
       "icon": "account_tree",
       "origin": "Created and piloted through a structured 2-day onsite proving session with the product and engineering teams. 69% Day 1 readiness score validated the framework's practicality.",
       "caseStudyUrl": "case-study-ai-native-pdlc.html"
@@ -1204,9 +1263,9 @@
     {
       "name": "Security Design & IP Protection Framework",
       "tagline": "Tiered Access - Context Boundaries - Audit Protocols",
-      "description": "A structured approach to securing AI-augmented engineering workflows in regulated environments. Defines tiered contractor security models, establishes context boundaries for AI tooling (what data AI agents can and cannot access), and implements audit protocols satisfying HIPAA-adjacent compliance requirements. Security rails are defined with security stakeholders early, and AI's tendency to expose previously invisible weaknesses is treated as the first honest accounting of risk-so the posture ends materially lower-risk than before adoption.",
+      "description": "A structured approach to securing AI-augmented engineering workflows in regulated environments. Defines tiered contractor security models, establishes context boundaries for AI tooling (what data AI agents can and cannot access), and implements audit protocols satisfying HIPAA-adjacent compliance requirements. Security rails are defined with security stakeholders early, and AI's tendency to expose previously invisible weaknesses is treated as the first honest accounting of risk. So the posture ends materially lower-risk than before adoption.",
       "icon": "shield",
-      "origin": "Designed to address the organizational risk concerns that initially blocked AI adoption-turning security from a blocker into an enabler through governance architecture.",
+      "origin": "Designed to address the organizational risk concerns that initially blocked AI adoption: turning security from a blocker into an enabler through governance architecture.",
       "caseStudyUrl": "case-study-security-rails-ai-security-posture.html"
     },
     {
@@ -1220,7 +1279,7 @@
     {
       "name": "Leadership Maturation Arc",
       "tagline": "Identity -> Excellence -> Focus -> Growth -> Recalibration -> Sharpen",
-      "description": "A deliberate multi-quarter progression designed for an engineering leadership team. Each quarter's theme builds intentionally on the last-producing artifacts, operating models, and shared language that compound over time. The arc treats leadership development as a designed system, not a series of disconnected offsite events.",
+      "description": "A deliberate multi-quarter progression designed for an engineering leadership team. Each quarter's theme builds intentionally on the last: producing artifacts, operating models, and shared language that compound over time. The arc treats leadership development as a designed system, not a series of disconnected offsite events.",
       "icon": "trending_up",
       "origin": "Designed and facilitated across six consecutive quarterly leadership onsites, each building on the artifacts of the last.",
       "caseStudyUrl": "case-study-leadership-maturation-arc.html"
@@ -1228,7 +1287,7 @@
     {
       "name": "Agentic Architecture Discipline",
       "tagline": "Definition-First, Then Iteration",
-      "description": "Before recommending any agentic approach, evaluate the cost-to-value ratio against the specific use case. Avoid architectural trend-following. The principle: definition precedes iteration. Surfaces the insight that the real bottleneck in AI-augmented engineering is often product definition quality-not build capacity-and ensures AI investments deliver genuine leverage rather than novelty.",
+      "description": "Before recommending any agentic approach, evaluate the cost-to-value ratio against the specific use case. Avoid architectural trend-following. The principle: definition precedes iteration. Surfaces the insight that the real bottleneck in AI-augmented engineering is often product definition quality: not build capacity. And ensures AI investments deliver genuine leverage rather than novelty.",
       "icon": "rule",
       "origin": "Developed through practitioner evaluation of AI tooling patterns; applied across integration and product transformation initiatives.",
       "caseStudyUrl": "case-study-agentic-architecture-discipline.html"
@@ -1238,13 +1297,13 @@
       "tagline": "Why Before What - Right Grain - Skin in the Game",
       "description": "The cultural operating model that converts ticket-takers into value-delivery engineers. Engineers partner with product to understand objectives before scoping, keep effort at the right grain (no over-engineering, no under-delivery), and carry accountability for outcomes. AI-driven efficiency funds the shift: freed capacity goes to judgment, partnership, and ownership.",
       "icon": "handshake",
-      "origin": "Developed as AI lifted raw production capacity and the constraint moved from building to judgment-structured through team design, messaging, and knowledge-transfer clinics.",
+      "origin": "Developed as AI lifted raw production capacity and the constraint moved from building to judgment: structured through team design, messaging, and knowledge-transfer clinics.",
       "caseStudyUrl": "case-study-value-delivery-engineering.html"
     },
     {
       "name": "Agent-Multiplied Delivery Model",
       "tagline": "One Engineer - Many Agents - Guardrailed Review",
-      "description": "The delivery model that multiplies one contributor's impact across multiple agents: agentic coding, automated LLM-based PR review against guardrails, and human review concentrated on what the automated gates surface. Quality is built into the pipeline, and the whole model runs an explicit refinement loop-learn, integrate, ship a better version of the process.",
+      "description": "The delivery model that multiplies one contributor's impact across multiple agents: agentic coding, automated LLM-based PR review against guardrails, and human review concentrated on what the automated gates surface. Quality is built into the pipeline, and the whole model runs an explicit refinement loop: learn, integrate, ship a better version of the process.",
       "icon": "smart_toy",
       "origin": "Evolved from individual developer productivity (Copilot-era) through chief architect and staff/principal engineer partnership into the organization's standard delivery practice.",
       "caseStudyUrl": "case-study-agent-multiplied-delivery.html"
@@ -1252,15 +1311,15 @@
     {
       "name": "AI Unit Economics Framework",
       "tagline": "Model Selection - Token Economics - Unit-of-Work Cost",
-      "description": "Cost governance for AI at scale: model selection and internal benchmarking, token and fine-tuning economics, unit-of-work cost tracking for product-embedded AI, and scale-path evaluation (including self-hosting) that accounts for first- and second-order consequences-control, IP protection, maintenance burden, and obsolescence risk.",
+      "description": "Cost governance for AI at scale: model selection and internal benchmarking, token and fine-tuning economics, unit-of-work cost tracking for product-embedded AI, and scale-path evaluation (including self-hosting) that accounts for first- and second-order consequences: control, IP protection, maintenance burden, and obsolescence risk.",
       "icon": "paid",
-      "origin": "Built on the observation that AI costs can outrun AI value without discipline-practitioner evaluation of models and platforms turned into an organizational decision framework.",
+      "origin": "Built on the observation that AI costs can outrun AI value without discipline. Practitioner evaluation of models and platforms turned into an organizational decision framework.",
       "caseStudyUrl": "case-study-ai-unit-economics.html"
     },
     {
       "name": "Platform Initiative",
       "tagline": "Reusable Components - Patterns - Knowledge - Standards",
-      "description": "Architecture repositioned from mercenary advisory into an engine of delivery: reusable components, artifacts, tooling, patterns, services, and appropriate layering of cross-cutting concerns-alongside the knowledge, documentation, and standards that make reuse stick. Progression is deliberately rational: no boiling the ocean.",
+      "description": "Architecture repositioned from mercenary advisory into an engine of delivery: reusable components, artifacts, tooling, patterns, services, and appropriate layering of cross-cutting concerns: alongside the knowledge, documentation, and standards that make reuse stick. Progression is deliberately rational: no boiling the ocean.",
       "icon": "deployed_code",
       "origin": "Stood up by repositioning the architecture function, anchoring it with senior technical hires, and directing surgical nearshore engagements against specific platform objectives.",
       "caseStudyUrl": "case-study-platform-initiative.html"
@@ -1268,7 +1327,7 @@
     {
       "name": "Say-Do Operating System",
       "tagline": "Big Rocks -> Committed Dates -> Say-Do Ratio",
-      "description": "A lightweight initiative-tracking cadence for leadership work: a small set of big rocks, meaningful start and committed dates, and a say-do ratio that tests whether leaders select worthy initiatives, protect focus, surface blockers, and carry commitments to completion. Positioned as a team tool for shared accountability and support, not a private status report. Paired with a standing evidentiary gate: a proposal is not ready when it is persuasive, only when it is evidenced-problem, friction, benefits, risks, mitigation, and return-with logs and demonstrated steps expected before an escalation, and the same standard applied upward and to the leader's own initiatives.",
+      "description": "A lightweight initiative-tracking cadence for leadership work: a small set of big rocks, meaningful start and committed dates, and a say-do ratio that tests whether leaders select worthy initiatives, protect focus, surface blockers, and carry commitments to completion. Positioned as a team tool for shared accountability and support, not a private status report. Paired with a standing evidentiary gate: a proposal is not ready when it is persuasive, only when it is evidenced: problem, friction, benefits, risks, mitigation, and return: with logs and demonstrated steps expected before an escalation, and the same standard applied upward and to the leader's own initiatives.",
       "icon": "fact_check",
       "origin": "Built from the engineering leadership team's weekly operating cadence: planned, active, paused, and blocked work made visible, aging work questioned, low-conviction items removed."
     },
@@ -1289,21 +1348,21 @@
     {
       "name": "Engineering Operating Model",
       "tagline": "Exploration - Improvement - Industrialization",
-      "description": "One operating model with three delivery modes matched to the type of work: exploration validates fast and light, improvement tightens feedback loops on what already works, and industrialization scales what is proven with real rigor. Underneath all three sit WIP limits, small batches, dependency reduction as a design goal, SLO-driven prioritization, and DORA-grounded delivery. Architecture acts as a force multiplier-paved roads, reference implementations, decision records-and AI governance is built into the model rather than bolted on.",
+      "description": "One operating model with three delivery modes matched to the type of work: exploration validates fast and light, improvement tightens feedback loops on what already works, and industrialization scales what is proven with real rigor. Underneath all three sit WIP limits, small batches, dependency reduction as a design goal, SLO-driven prioritization, and DORA-grounded delivery. Architecture acts as a force multiplier: paved roads, reference implementations, decision records. And AI governance is built into the model rather than bolted on.",
       "icon": "workflow",
       "origin": "Designed and directed within the engineering leadership team. Organization-wide implementation and measured gains are not yet confirmed."
     },
     {
       "name": "Staff Engineer / TSAL Model",
       "tagline": "One accountable technical leader - defined ramp - explicit boundaries",
-      "description": "A defined role, not a title bump: hands-on, single-accountable technical leadership spanning architecture and delivery, with explicit scope boundaries-product partnership, technical roadmap, cross-functional coordination, contractor leadership, PR quality, standards, and mentorship-and a ramp plan built into onboarding rather than assumed. Applied with the same shape in two separate product areas. The philosophy underneath: senior technical roles multiply the organization; they do not absorb whatever breaks.",
+      "description": "A defined role, not a title bump: hands-on, single-accountable technical leadership spanning architecture and delivery, with explicit scope boundaries: product partnership, technical roadmap, cross-functional coordination, contractor leadership, PR quality, standards, and mentorship. And a ramp plan built into onboarding rather than assumed. Applied with the same shape in two separate product areas. The philosophy underneath: senior technical roles multiply the organization; they do not absorb whatever breaks.",
       "icon": "assignment_ind",
       "origin": "Applied consistently in two separate product areas. Organization-wide standardization is not confirmed."
     },
     {
       "name": "Nine-Pillar Well-Architected Framework",
       "tagline": "Nine pillars for a regulated healthcare platform",
-      "description": "A Well-Architected standard built for the healthcare context instead of a generic cloud checklist: security with HIPAA as a design input, reliability by design, performance against real usage, operations as part of architecture, cost at design time, maintainability for the team that inherits the code, testability as a design property, scalability before growth forces it, and extensibility from the start. Designed as a shared vocabulary for technical decisions and to plug into self-service assessment-application-level grading, risk scoring, required artifacts-so architecture visibility scales without a central bottleneck.",
+      "description": "A Well-Architected standard built for the healthcare context instead of a generic cloud checklist: security with HIPAA as a design input, reliability by design, performance against real usage, operations as part of architecture, cost at design time, maintainability for the team that inherits the code, testability as a design property, scalability before growth forces it, and extensibility from the start. Designed as a shared vocabulary for technical decisions and to plug into self-service assessment: application-level grading, risk scoring, required artifacts. So architecture visibility scales without a central bottleneck.",
       "icon": "domain_verification",
       "origin": "Designed and directed with the architecture team, developed with engineering-wide input. Final pillar definitions and production rollout were named as next steps."
     },
@@ -1317,7 +1376,7 @@
   ],
   "builderResume": {
     "headline": "Software Engineering Practitioner & Architect - Concept to Production, Now With AI-Agent Leverage",
-    "summary": "An engineer who never stopped writing, architecting, and shipping systems while taking on progressively larger scope, from deep technical execution to distributed, AI-agent-assisted platform architecture. Moves the full distance from concept through architecture, implementation, deployment, and operation, in regulated, high-stakes environments where mistakes carry real consequences. That hands-on depth, built over more than a decade of lead-developer and architect roles, is what makes the leadership judgment that follows it trustworthy: building the team, the operating cadence, and the technical-lead structure a system needs once it has traction. Holds coding as an implementation activity and engineering as the understanding of systems, constraints, and tradeoffs-so as code production commoditizes, the judgment is what remains worth paying for. Runs delivery on rails built before acceleration, with a roll-forward default once CI/CD and regression coverage are real. AI-agent-assisted engineering is the newest expression of that same pattern, a development method whose value depends on pairing agent execution with human architecture and validation.",
+    "summary": "An engineer who never stopped writing, architecting, and shipping systems while taking on progressively larger scope, from deep technical execution to distributed, AI-agent-assisted platform architecture. Moves the full distance from concept through architecture, implementation, deployment, and operation, in regulated, high-stakes environments where mistakes carry real consequences. That hands-on depth, built over more than a decade of lead-developer and architect roles, is what makes the leadership judgment that follows it trustworthy: building the team, the operating cadence, and the technical-lead structure a system needs once it has traction. Holds coding as an implementation activity and engineering as the understanding of systems, constraints, and tradeoffs. So as code production commoditizes, the judgment is what remains worth paying for. Runs delivery on rails built before acceleration, with a roll-forward default once CI/CD and regression coverage are real. AI-agent-assisted engineering is the newest expression of that same pattern, a development method whose value depends on pairing agent execution with human architecture and validation.",
     "experience": [
       {
         "company": "Experity",
@@ -1337,11 +1396,11 @@
           "## Role Progression",
           "Three promotions in three years, advancing from Director of Product Development to Senior Director of Software Engineering to VP, Software Engineering.",
           "## AI-Agent Engineering Practice",
-          "Personally evaluated and piloted AI coding and agent tooling (Claude Code-class agents, GitHub Copilot, AWS Bedrock) at the workflow level before writing the governance policy that followed-usage rules, no-auto-merge standards, PR quality gates for AI-generated output, and audit protocols aligned to HIPAA-adjacent compliance.",
+          "Personally evaluated and piloted AI coding and agent tooling (Claude Code-class agents, GitHub Copilot, AWS Bedrock) at the workflow level before writing the governance policy that followed: usage rules, no-auto-merge standards, PR quality gates for AI-generated output, and audit protocols aligned to HIPAA-adjacent compliance.",
           "Designed and ran a guardrailed, two-day agentic-coding hackathon (greenfield-only scope, individual repos, private AWS sandbox) and built the companion Architecture-Design-Vision-Requirements (ADVR) framework requiring system/component/data/deployment/security architecture, user journeys, API contracts, and functional/nonfunctional requirements before any team wrote code.",
           "Personally architected two healthcare proof-of-concept reference solutions to anchor the hackathon: a Medication Adherence Tracker (React PWA, serverless Node.js on AWS Lambda/DynamoDB, Redis session state) and an AI-Powered Symptom Journal (Next.js frontend, Python FastAPI backend, AWS Comprehend, Kafka processing queues, ECS deployment).",
           "Co-created a nine-pillar, Experity-specific Well-Architected Framework (security, reliability, performance, operations, cost, maintainability, testability, scalability, extensibility) and directed the design of a self-service architecture-assessment portal.",
-          "Established a single-accountable technical-lead model for an agentic patient-assistant product-hands-on ownership across frontend, backend, AWS infrastructure, DevOps, and production-grade agentic patterns in a PHI-sensitive context.",
+          "Established a single-accountable technical-lead model for an agentic patient-assistant product: hands-on ownership across frontend, backend, AWS infrastructure, DevOps, and production-grade agentic patterns in a PHI-sensitive context.",
           "Contributed engineering leadership and architecture to three of Experity's production AI-agent products: an AI clinical scribe (1,000+ clinics, 1,600+ providers, 300+ practices), an agentic patient assistant (2,000+ clinics, 200k+ patients), and an automated insurance-matching agent still piloting at 100+ clinics.",
           "Directed the architecture behind a Core EMR platform-recovery plan: sequencing multi-region resilience, scoping a bounded offshore workstream for REST-API migration and a .NET 9 upgrade, and setting architectural guardrails for revenue-cycle workflows.",
           "Diagnosed and directed remediation of a clinical-workflow async-messaging latency defect (channel separation plus polling-configuration correction), internally reported as reducing message-latency failures from roughly 6% to 0% within about 24 hours of the root-cause fix.",
@@ -1362,7 +1421,7 @@
         "bullets": [
           "Managed a team of 5 Implementation Consultants with deep Kubernetes configuration expertise and strong business acumen.",
           "Led enterprise blockchain solution design for Fortune 100 pharmaceutical customers on the GCP-hosted MediLedger platform, addressing supply chain compliance and track-and-trace regulatory requirements.",
-          "Led customer-facing solution design for multi-party contract management and negotiation workflows on the MediLedger network-a hybrid of healthcare, financial services, and contract-governance domains.",
+          "Led customer-facing solution design for multi-party contract management and negotiation workflows on the MediLedger network: a hybrid of healthcare, financial services, and contract-governance domains.",
           "Delivered customer-centric solutions by balancing technical implementation with strategic business value, ensuring alignment between technology capabilities and client objectives.",
           "Guided Implementation Consultants to combine technical configuration skill with customer-facing solution ownership, driving adoption and satisfaction across pharmaceutical supply chain deployments."
         ]
@@ -1418,6 +1477,7 @@
         "title": "VP, Enterprise Solutions Architect",
         "period": "May 2014 - May 2019",
         "tags": [
+          "C#",
           ".NET",
           "SQL Server",
           "AWS",
@@ -1437,13 +1497,13 @@
     "technicalPractice": {
       "foundation": "2000-2016: C#, .NET, ASP.NET, WCF, SOA, DotNetNuke, SQL Server (DBA, data modeling, stored-procedure optimization), Windows-based enterprise application development. Hands-on WPF development earlier in his career; WPF remains part of the stack he leads today, though he has had no direct hands-on work with it in the last decade.",
       "cloudEvolution": "2016-2022: AWS and Azure architecture, Docker and Kubernetes (container deployment and microservices migration off a monolith pattern), ETL and data migration to Azure SQL, event-driven design, distributed scalable patterns, systems integration, GCP (via the Chronicled/MediLedger platform).",
-      "currentPractice": "Experity, 2023-present: AWS-native architecture (Lambda, DynamoDB, ECS, Bedrock), Kubernetes, Kafka and Debezium-based event streaming, Redis, React/Next.js, TypeScript, Node.js and Python/FastAPI, RESTful API design, GitHub Actions CI/CD, healthcare-context constraints (HIPAA/HL7/FHIR-aware design), and AI-agent-assisted engineering as a working method-using coding agents for first-draft implementation while retaining human architecture, PR-quality gates, and validation ownership."
+      "currentPractice": "Experity, 2023-present: AWS-native architecture (Lambda, DynamoDB, ECS, Bedrock), Kubernetes, Kafka and Debezium-based event streaming, Redis, React/Next.js, TypeScript, Node.js and Python/FastAPI, RESTful API design, GitHub Actions CI/CD, healthcare-context constraints (HIPAA/HL7/FHIR-aware design), and AI-agent-assisted engineering as a working method: using coding agents for first-draft implementation while retaining human architecture, PR-quality gates, and validation ownership."
     },
     "skills": {
       "current": [
         "OCI Certified - Cloud Infrastructure 2024 Generative AI Professional (Oracle)",
         "OCI Foundations 2021 Associate (Oracle)",
-        "Azure Administrator (AZ-104), Azure Data Fundamentals (DP-900), Azure Fundamentals (AZ-900) (Microsoft)",
+        "Azure Administrator (AZ-104), 2022, Azure Data Fundamentals (DP-900), Azure Fundamentals (AZ-900) (Microsoft)",
         "IBM Cloud-Native and Multicloud Applications (IBM)"
       ],
       "historicalLegacy": [
