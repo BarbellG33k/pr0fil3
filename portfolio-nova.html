@@ -90,6 +90,15 @@
         .btn-primary-gradient {
             background: linear-gradient(45deg, #000000 0%, #1c1b1b 100%);
         }
+        @media (max-width: 420px) {
+            #hero-name {
+                font-size: clamp(48px, 15vw, 64px);
+                overflow-wrap: anywhere;
+            }
+            #contact h3 {
+                font-size: clamp(48px, 15vw, 64px);
+            }
+        }
     </style>
 </head>
 <body class="bg-surface text-on-surface font-body selection:bg-secondary-fixed selection:text-on-secondary-fixed">
@@ -368,7 +377,9 @@
   ],
   "caseStudyGroups": [
     {
+      "id": "leaders",
       "title": "Build Leaders",
+      "description": "Grow judgment, ownership, and leadership capacity so teams can operate with autonomy and technical excellence.",
       "cards": [
         "case-study-people-first-accountability.html",
         "case-study-leadership-through-leaders.html",
@@ -378,7 +389,9 @@
       ]
     },
     {
+      "id": "organizations",
       "title": "Build Organizations",
+      "description": "Redesign ownership, operating rhythms, and delivery systems so execution improves without depending on heroics.",
       "cards": [
         "case-study-operating-model-transformation.html",
         "case-study-platform-recovery-governance.html",
@@ -387,7 +400,9 @@
       ]
     },
     {
+      "id": "platforms",
       "title": "Build Platforms",
+      "description": "Turn architecture into delivery capacity with secure, observable platforms and clear ownership of the whole system.",
       "cards": [
         "case-study-architecture-delivery-enablement.html",
         "case-study-platform-initiative.html",
@@ -396,7 +411,9 @@
       ]
     },
     {
+      "id": "what-comes-next",
       "title": "Build What Comes Next",
+      "description": "Apply governed AI-assisted delivery where it improves outcomes, with human judgment and security built in.",
       "cards": [],
       "umbrella": {
         "title": "AI Engineering Practice",
@@ -450,6 +467,7 @@
 <a class="font-headline text-base tracking-tight whitespace-nowrap text-[#775a19] font-semibold transition-colors duration-500" href="#about">About</a>
 <a class="font-headline text-base tracking-tight whitespace-nowrap text-[#1a1c1c] opacity-70 hover:text-[#775a19] transition-colors duration-500" href="#experience">Experience</a>
 <a class="font-headline text-base tracking-tight whitespace-nowrap text-[#1a1c1c] opacity-70 hover:text-[#775a19] transition-colors duration-500" href="#skills">Skills</a>
+<a class="font-headline text-base tracking-tight whitespace-nowrap text-[#1a1c1c] opacity-70 hover:text-[#775a19] transition-colors duration-500" href="#case-studies">Case Studies</a>
 <a class="font-headline text-base tracking-tight whitespace-nowrap text-[#1a1c1c] opacity-70 hover:text-[#775a19] transition-colors duration-500" href="#contact">Contact</a>
 </div>
 <div class="flex items-center gap-4 shrink-0"><button data-nav-toggle hidden type="button" aria-label="Open navigation menu" class="font-label text-xs uppercase tracking-widest text-[#775a19] hover:text-[#000000] transition-colors whitespace-nowrap">Menu</button><button id="download-cv-btn" class="bg-primary text-on-primary px-3 sm:px-5 py-2 font-label text-xs uppercase tracking-widest hover:opacity-90 transition-opacity btn-primary-gradient whitespace-nowrap shrink-0" onclick="downloadPDF()"><span class="hidden sm:inline">Download </span>PDF</button></div>
@@ -469,6 +487,10 @@
                         EVP Software Engineering / CTO at the intersection of scalable architecture and transformative AI strategy.
                     </p>
 <p id="hero-detail" class="text-base md:text-lg font-body text-on-surface-variant/90 max-w-2xl leading-relaxed mt-6"></p>
+<div class="mt-10 flex flex-wrap gap-4">
+<a class="bg-primary text-on-primary px-6 py-3 font-label text-xs uppercase tracking-widest hover:opacity-90 transition-opacity" href="#case-studies">Explore case studies</a>
+<a class="border border-outline-variant px-6 py-3 font-label text-xs uppercase tracking-widest text-primary hover:border-secondary transition-colors" href="resume.html">View resume</a>
+</div>
 </div>
 <div class="lg:col-span-4 flex justify-end relative">
 <div class="w-full aspect-[4/5] bg-surface-container-low relative overflow-hidden group">
@@ -529,7 +551,7 @@
 <!-- CTA Section -->
 <section class="py-40 bg-primary-container text-on-primary overflow-hidden relative" id="contact">
 <div class="absolute right-0 top-0 w-1/3 h-full opacity-10 pointer-events-none">
-<img class="w-full h-full object-cover" data-alt="Modern minimalist office interior with floor-to-ceiling windows and soft evening light, blurry background" src="/Guillermo_Profile_Pic.png"/>
+<img alt="" class="w-full h-full object-cover" data-alt="Modern minimalist office interior with floor-to-ceiling windows and soft evening light, blurry background" src="/Guillermo_Profile_Pic.png"/>
 </div>
 <div class="max-w-7xl mx-auto px-8 relative z-10">
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
@@ -543,13 +565,13 @@
 <div class="w-12 h-12 rounded-full border border-outline/30 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-all">
 <span class="material-symbols-outlined" data-icon="mail">mail</span>
 </div>
-<span id="contact-email" class="text-xl font-headline text-surface-variant">gsalast@gmail.com</span>
+<span id="contact-email-display" class="text-xl font-headline text-surface-variant">gsalast@gmail.com</span>
 </div>
 <div class="flex items-center gap-6 group">
 <div class="w-12 h-12 rounded-full border border-outline/30 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-all">
 <span class="material-symbols-outlined" data-icon="location_on">location_on</span>
 </div>
-<span id="contact-location" class="text-xl font-headline text-surface-variant">Elm Grove, Wisconsin</span>
+<span id="contact-location-display" class="text-xl font-headline text-surface-variant">Elm Grove, Wisconsin</span>
 </div>
 </div>
 </div>
@@ -559,20 +581,20 @@
 <form action="/contact" method="POST" class="space-y-8">
 <input type="hidden" name="page" value="portfolio-nova"/>
 <div>
-<label class="block text-[10px] uppercase tracking-widest text-on-primary-container font-label mb-2">Full Name</label>
-<input class="w-full bg-transparent border-b border-outline/30 py-3 focus:border-secondary focus:ring-0 transition-colors text-white font-headline text-lg outline-none" type="text" name="name" placeholder="Your name"/>
+<label class="block text-[10px] uppercase tracking-widest text-on-primary-container font-label mb-2" for="contact-name">Full Name</label>
+<input id="contact-name" class="w-full bg-transparent border-b border-outline/30 py-3 focus:border-secondary focus:ring-0 transition-colors text-white font-headline text-lg outline-none" type="text" name="name" placeholder="Your name"/>
 </div>
 <div>
-<label class="block text-[10px] uppercase tracking-widest text-on-primary-container font-label mb-2">Email</label>
-<input class="w-full bg-transparent border-b border-outline/30 py-3 focus:border-secondary focus:ring-0 transition-colors text-white font-headline text-lg outline-none" type="email" name="email" placeholder="your@email.com"/>
+<label class="block text-[10px] uppercase tracking-widest text-on-primary-container font-label mb-2" for="contact-email">Email</label>
+<input id="contact-email" class="w-full bg-transparent border-b border-outline/30 py-3 focus:border-secondary focus:ring-0 transition-colors text-white font-headline text-lg outline-none" type="email" name="email" placeholder="your@email.com"/>
 </div>
 <div>
-<label class="block text-[10px] uppercase tracking-widest text-on-primary-container font-label mb-2">Phone</label>
-<input class="w-full bg-transparent border-b border-outline/30 py-3 focus:border-secondary focus:ring-0 transition-colors text-white font-headline text-lg outline-none" type="tel" name="phone" placeholder="+1 (555) 000-0000"/>
+<label class="block text-[10px] uppercase tracking-widest text-on-primary-container font-label mb-2" for="contact-phone">Phone</label>
+<input id="contact-phone" class="w-full bg-transparent border-b border-outline/30 py-3 focus:border-secondary focus:ring-0 transition-colors text-white font-headline text-lg outline-none" type="tel" name="phone" placeholder="+1 (555) 000-0000"/>
 </div>
 <div>
-<label class="block text-[10px] uppercase tracking-widest text-on-primary-container font-label mb-2">Subject</label>
-<input class="w-full bg-transparent border-b border-outline/30 py-3 focus:border-secondary focus:ring-0 transition-colors text-white font-headline text-lg outline-none" type="text" name="subject"/>
+<label class="block text-[10px] uppercase tracking-widest text-on-primary-container font-label mb-2" for="contact-subject">Subject</label>
+<input id="contact-subject" class="w-full bg-transparent border-b border-outline/30 py-3 focus:border-secondary focus:ring-0 transition-colors text-white font-headline text-lg outline-none" type="text" name="subject"/>
 </div>
 <button class="w-full py-5 bg-secondary text-white font-label uppercase tracking-widest text-sm hover:opacity-90 transition-opacity mt-8" type="submit">
                                     Send Message
@@ -1165,6 +1187,9 @@
       }
       if (data) {
         window.RESUME_DATA = data;
+        // Keep an immutable source snapshot before applying portfolio-owned
+        // hero copy so the PDF export still represents the resume itself.
+        window.RESUME_EXPORT_DATA = JSON.parse(JSON.stringify(data));
         // Portfolio-owned copy (bio, tagline, case-study cards) lives in
         // portfolio-content.json. Override builderResume's headline + summary
         // so the hero matches the rest of the portfolio family. The original
@@ -1216,20 +1241,28 @@
       const summaryEl = document.getElementById('hero-summary');
       const detailEl = document.getElementById('hero-detail');
 
+      const tagline = window.PORTFOLIO_DATA && window.PORTFOLIO_DATA.hero
+        ? window.PORTFOLIO_DATA.hero.tagline : '';
+
       if (builder && builder.headline) {
         if (summaryEl) summaryEl.innerText = builder.headline;
         if (detailEl && builder.summary) detailEl.innerText = builder.summary;
         return;
       }
 
-      if (summaryEl && data.summary) {
-        // Extract the first sentence or first chunk
-        const firstSentence = data.summary.split('.')[0] + '.';
-        // Check if there is a meta title we can use or just use the first sentence
-        if (data.meta && data.meta.title) {
-            summaryEl.innerText = `${data.meta.title} - ${firstSentence}`;
+      if (summaryEl && (tagline || data.summary)) {
+        if (tagline) {
+          summaryEl.innerText = tagline;
+          if (detailEl && data.summary) detailEl.innerText = data.summary;
         } else {
-            summaryEl.innerText = firstSentence;
+          // Extract the first sentence or first chunk
+          const firstSentence = data.summary.split('.')[0] + '.';
+          // Check if there is a meta title we can use or just use the first sentence
+          if (data.meta && data.meta.title) {
+              summaryEl.innerText = `${data.meta.title} - ${firstSentence}`;
+          } else {
+              summaryEl.innerText = firstSentence;
+          }
         }
       }
     }
@@ -1357,8 +1390,8 @@ ${tagsHTML}
 
     function renderContact(metaData) {
       if (!metaData) return;
-      const emailEl = document.getElementById('contact-email');
-      const locationEl = document.getElementById('contact-location');
+      const emailEl = document.getElementById('contact-email-display');
+      const locationEl = document.getElementById('contact-location-display');
       const footerLinksEl = document.getElementById('footer-links');
 
       if (emailEl && metaData.email) emailEl.innerText = metaData.email;
@@ -1368,7 +1401,8 @@ ${tagsHTML}
           footerLinksEl.innerHTML = `
 <a class="font-sans text-sm uppercase tracking-widest text-[#1a1c1c] opacity-60 hover:opacity-100 hover:text-[#775a19] transition-opacity" href="${metaData.linkedinUrl || '#'}" target="_blank">LinkedIn</a>
 <a class="font-sans text-sm uppercase tracking-widest text-[#1a1c1c] opacity-60 hover:opacity-100 hover:text-[#775a19] transition-opacity" href="mailto:${metaData.email || '#'}">Email</a>
-<a class="font-sans text-sm uppercase tracking-widest text-[#1a1c1c] opacity-60 hover:opacity-100 hover:text-[#775a19] transition-opacity cursor-pointer" onclick="downloadPDF()">Download CV</a>
+<a class="font-sans text-sm uppercase tracking-widest text-[#1a1c1c] opacity-60 hover:opacity-100 hover:text-[#775a19] transition-opacity" href="resume.html">View Resume</a>
+<button type="button" class="font-sans text-sm uppercase tracking-widest text-[#1a1c1c] opacity-60 hover:opacity-100 hover:text-[#775a19] transition-opacity cursor-pointer bg-transparent border-0 p-0" onclick="downloadPDF()">Download CV</button>
           `;
       }
     }
@@ -1391,7 +1425,7 @@ ${tagsHTML}
         alert("Resume data not loaded yet.");
         return;
       }
-      const d = window.RESUME_DATA;
+      const d = window.RESUME_EXPORT_DATA || window.RESUME_DATA;
       const b = d.builderResume || null;
       const btn = document.getElementById('download-cv-btn');
       const originalText = btn ? btn.innerText : 'Download PDF';
@@ -1460,14 +1494,22 @@ ${tagsHTML}
           }
 
           doc.setFont('times', 'bold'); doc.setFontSize(13); tc(INK);
-          doc.text(job.company, BODY_X, y + 10);
+          const companyLines = doc.splitTextToSize(job.company, BODY_W - 110);
           doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); tc(INKM);
           doc.text(job.period, PW - MR, y + 10, { align: 'right' });
-          y += 15;
+          doc.setFont('times', 'bold'); doc.setFontSize(13); tc(INK);
+          companyLines.forEach((line, lineIndex) => {
+            doc.text(line, BODY_X, y + 10 + lineIndex * 15);
+          });
+          y += Math.max(15, companyLines.length * 15);
 
           doc.setFont('helvetica', 'bold'); doc.setFontSize(7.5); tc(ACC);
-          doc.text(job.title.toUpperCase(), BODY_X, y + 7);
-          y += 13;
+          const titleLines = doc.splitTextToSize(job.title.toUpperCase(), BODY_W);
+          need(titleLines.length * 10 + 10);
+          titleLines.forEach((line, lineIndex) => {
+            doc.text(line, BODY_X, y + 7 + lineIndex * 10);
+          });
+          y += titleLines.length * 10 + 3;
 
           doc.setFont('helvetica', 'normal'); doc.setFontSize(9); tc(INKL);
           job.bullets.forEach(b => {
@@ -1495,13 +1537,14 @@ ${tagsHTML}
           need(20);
           doc.setFont('helvetica', 'bold'); doc.setFontSize(7.5); tc(INKM);
           const catLines = doc.splitTextToSize(sg.category.toUpperCase(), CAT_COL);
-          catLines.forEach((cl, ci) => { doc.text(cl, BODY_X, y + 8 + ci * 10); });
-
           doc.setFont('helvetica', 'normal'); doc.setFontSize(9); tc(INKL);
           const itemLines = doc.splitTextToSize(sg.items.join('  -  '), BODY_W - CAT_COL - 6);
-          itemLines.forEach((il, ii) => { doc.text(il, BODY_X + CAT_COL + 6, y + 8 + ii * 12); });
+          const blockHeight = Math.max(catLines.length * 10, itemLines.length * 12) + 6;
+          need(blockHeight);
 
-          y += Math.max(catLines.length * 10, itemLines.length * 12) + 6;
+          catLines.forEach((cl, ci) => { doc.text(cl, BODY_X, y + 8 + ci * 10); });
+          itemLines.forEach((il, ii) => { doc.text(il, BODY_X + CAT_COL + 6, y + 8 + ii * 12); });
+          y += blockHeight;
         });
 
         // EDUCATION
@@ -1559,7 +1602,9 @@ ${tagsHTML}
           need(30); y += 4; lbl('AI Practice');
           if (ai.intro) {
             doc.setFont('helvetica', 'italic'); doc.setFontSize(9); tc(INKL);
-            doc.splitTextToSize(ai.intro, BODY_W).forEach(line => {
+            const introLines = doc.splitTextToSize(ai.intro, BODY_W);
+            need(introLines.length * 13 + 6);
+            introLines.forEach(line => {
               doc.text(line, BODY_X, y + 9); y += 13;
             });
             y += 6;

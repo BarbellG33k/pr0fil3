@@ -25,10 +25,11 @@ const FIXTURE = {
   summary: 'Portfolio summary',
   caseStudyCards: [LEADERS, ORGANIZATIONS, PLATFORMS, AI_FRAMEWORK, AI_LIFECYCLE, AI_DELIVERY, LEADERSHIP_PRACTICE, UNASSIGNED],
   caseStudyGroups: [
-    { title: 'Build Leaders', cards: [LEADERSHIP_PRACTICE.url, LEADERS.url, LEADERS.url, UNKNOWN_URL] },
-    { title: 'Build Organizations', cards: [ORGANIZATIONS.url, LEADERS.url] },
-    { title: 'Build Platforms', cards: [PLATFORMS.url] },
+    { id: 'leaders', title: 'Build Leaders', cards: [LEADERSHIP_PRACTICE.url, LEADERS.url, LEADERS.url, UNKNOWN_URL] },
+    { id: 'organizations', title: 'Build Organizations', cards: [ORGANIZATIONS.url, LEADERS.url] },
+    { id: 'platforms', title: 'Build Platforms', cards: [PLATFORMS.url] },
     {
+      id: 'what-comes-next',
       title: 'Build What Comes Next',
       cards: [AI_DELIVERY.url, AI_FRAMEWORK.url],
       umbrella: {
@@ -85,6 +86,8 @@ test('renders configured paths and registry order with unique, complete coverage
     [...html.matchAll(/<h3[^>]*>([^<]+)<\/h3>/g)].map((match) => match[1]),
     ['Build Leaders', 'Build Organizations', 'Build Platforms', 'Build What Comes Next', 'More case studies'],
   );
+  assert.match(html, /^<section id="path-leaders"/);
+  assert.match(html, /<section id="path-more"/);
   assert.deepEqual(cardLinks(html), [
     LEADERS.url, LEADERSHIP_PRACTICE.url, ORGANIZATIONS.url, PLATFORMS.url,
     AI_DELIVERY.url, AI_FRAMEWORK.url, AI_LIFECYCLE.url, UNASSIGNED.url,

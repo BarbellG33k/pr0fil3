@@ -338,7 +338,9 @@
   ],
   "caseStudyGroups": [
     {
+      "id": "leaders",
       "title": "Build Leaders",
+      "description": "Grow judgment, ownership, and leadership capacity so teams can operate with autonomy and technical excellence.",
       "cards": [
         "case-study-people-first-accountability.html",
         "case-study-leadership-through-leaders.html",
@@ -348,7 +350,9 @@
       ]
     },
     {
+      "id": "organizations",
       "title": "Build Organizations",
+      "description": "Redesign ownership, operating rhythms, and delivery systems so execution improves without depending on heroics.",
       "cards": [
         "case-study-operating-model-transformation.html",
         "case-study-platform-recovery-governance.html",
@@ -357,7 +361,9 @@
       ]
     },
     {
+      "id": "platforms",
       "title": "Build Platforms",
+      "description": "Turn architecture into delivery capacity with secure, observable platforms and clear ownership of the whole system.",
       "cards": [
         "case-study-architecture-delivery-enablement.html",
         "case-study-platform-initiative.html",
@@ -366,7 +372,9 @@
       ]
     },
     {
+      "id": "what-comes-next",
       "title": "Build What Comes Next",
+      "description": "Apply governed AI-assisted delivery where it improves outcomes, with human judgment and security built in.",
       "cards": [],
       "umbrella": {
         "title": "AI Engineering Practice",
@@ -422,6 +430,7 @@
                 <a class="text-xs font-mono uppercase tracking-widest text-dashboard-muted hover:text-dashboard-accent transition-colors" href="#about">Overview</a>
                 <a class="text-xs font-mono uppercase tracking-widest text-dashboard-muted hover:text-dashboard-accent transition-colors" href="#experience">Timeline</a>
                 <a class="text-xs font-mono uppercase tracking-widest text-dashboard-muted hover:text-dashboard-accent transition-colors" href="#skills">Metrics</a>
+                <a class="text-xs font-mono uppercase tracking-widest text-dashboard-muted hover:text-dashboard-accent transition-colors" href="#case-studies">Case Studies</a>
                 <a class="text-xs font-mono uppercase tracking-widest text-dashboard-muted hover:text-dashboard-accent transition-colors" href="#credentials">Credentials</a>
                 <a class="text-xs font-mono uppercase tracking-widest text-dashboard-muted hover:text-dashboard-accent transition-colors" href="#contact">Terminal</a>
             </div>
@@ -520,20 +529,20 @@
                     <form action="/contact" method="POST" class="space-y-6">
                         <input type="hidden" name="page" value="portfolio-apex"/>
                         <div>
-                            <label class="block text-[10px] uppercase tracking-widest text-dashboard-muted font-mono mb-2">Full_Name</label>
-                            <input class="w-full bg-dashboard-bg/50 border border-dashboard-border p-3 focus:border-dashboard-accent focus:ring-0 transition-colors text-white font-mono text-sm outline-none" placeholder="GUEST_USER" type="text" name="name"/>
+                            <label class="block text-[10px] uppercase tracking-widest text-dashboard-muted font-mono mb-2" for="contact-name">Full_Name</label>
+                            <input id="contact-name" class="w-full bg-dashboard-bg/50 border border-dashboard-border p-3 focus:border-dashboard-accent focus:ring-0 transition-colors text-white font-mono text-sm outline-none" placeholder="GUEST_USER" type="text" name="name"/>
                         </div>
                         <div>
-                            <label class="block text-[10px] uppercase tracking-widest text-dashboard-muted font-mono mb-2">Email_Address</label>
-                            <input class="w-full bg-dashboard-bg/50 border border-dashboard-border p-3 focus:border-dashboard-accent focus:ring-0 transition-colors text-white font-mono text-sm outline-none" placeholder="user@domain.com" type="email" name="email"/>
+                            <label class="block text-[10px] uppercase tracking-widest text-dashboard-muted font-mono mb-2" for="contact-email">Email_Address</label>
+                            <input id="contact-email" class="w-full bg-dashboard-bg/50 border border-dashboard-border p-3 focus:border-dashboard-accent focus:ring-0 transition-colors text-white font-mono text-sm outline-none" placeholder="user@domain.com" type="email" name="email"/>
                         </div>
                         <div>
-                            <label class="block text-[10px] uppercase tracking-widest text-dashboard-muted font-mono mb-2">Phone_Number</label>
-                            <input class="w-full bg-dashboard-bg/50 border border-dashboard-border p-3 focus:border-dashboard-accent focus:ring-0 transition-colors text-white font-mono text-sm outline-none" placeholder="+1_555_000_0000" type="tel" name="phone"/>
+                            <label class="block text-[10px] uppercase tracking-widest text-dashboard-muted font-mono mb-2" for="contact-phone">Phone_Number</label>
+                            <input id="contact-phone" class="w-full bg-dashboard-bg/50 border border-dashboard-border p-3 focus:border-dashboard-accent focus:ring-0 transition-colors text-white font-mono text-sm outline-none" placeholder="+1_555_000_0000" type="tel" name="phone"/>
                         </div>
                         <div>
-                            <label class="block text-[10px] uppercase tracking-widest text-dashboard-muted font-mono mb-2">Subject_Line</label>
-                            <input class="w-full bg-dashboard-bg/50 border border-dashboard-border p-3 focus:border-dashboard-accent focus:ring-0 transition-colors text-white font-mono text-sm outline-none" placeholder="INQUIRY_01" type="text" name="subject"/>
+                            <label class="block text-[10px] uppercase tracking-widest text-dashboard-muted font-mono mb-2" for="contact-subject">Subject_Line</label>
+                            <input id="contact-subject" class="w-full bg-dashboard-bg/50 border border-dashboard-border p-3 focus:border-dashboard-accent focus:ring-0 transition-colors text-white font-mono text-sm outline-none" placeholder="INQUIRY_01" type="text" name="subject"/>
                         </div>
                         <button class="w-full py-4 bg-dashboard-accent text-dashboard-bg font-bold uppercase tracking-[0.2em] text-xs hover:bg-white transition-colors mt-4" type="submit">
                             Push_Message
@@ -1013,6 +1022,9 @@
                 data = EMBEDDED_DATA;
             }
             window.RESUME_DATA = data;
+            // Export must remain the source resume even though the portfolio
+            // hero below is allowed to use shared portfolio copy.
+            window.RESUME_EXPORT_DATA = JSON.parse(JSON.stringify(data));
             // Portfolio-owned copy (bio, tagline, case-study cards) lives in
             // portfolio-content.json. Override resume-content.json's top-level
             // summary so the hero matches the rest of the portfolio family.
@@ -1025,14 +1037,22 @@
         }
 
         function renderHero(meta, summary) {
+            const portfolio = window.PORTFOLIO_DATA || {};
+            const tagline = portfolio.hero && portfolio.hero.tagline;
+            const portfolioSummary = portfolio.summary || summary;
             document.getElementById('hero-content').innerHTML = `
                 <span class="text-dashboard-accent font-mono text-xs tracking-[0.3em] uppercase mb-4 block">${meta.title}</span>
                 <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-6 text-white">
                     ${meta.name}
                 </h1>
+                ${tagline ? `<p class="text-2xl md:text-3xl font-bold text-white mb-4 max-w-2xl leading-tight">${tagline}</p>` : ''}
                 <p class="text-xl md:text-2xl text-dashboard-muted max-w-2xl leading-relaxed font-light">
-                    ${summary}
+                    ${portfolioSummary}
                 </p>
+                <div class="mt-8 flex flex-wrap gap-3">
+                    <a class="bg-dashboard-accent text-dashboard-bg px-5 py-3 font-mono text-xs uppercase tracking-widest hover:bg-white transition-colors" href="#case-studies">Explore case studies</a>
+                    <a class="border border-dashboard-border text-dashboard-muted px-5 py-3 font-mono text-xs uppercase tracking-widest hover:border-dashboard-accent hover:text-dashboard-accent transition-colors" href="resume.html">View resume</a>
+                </div>
             `;
 
             document.getElementById('hero-image-container').innerHTML = `
@@ -1133,7 +1153,8 @@
             document.getElementById('footer-links').innerHTML = `
                 <a class="font-mono text-[10px] uppercase tracking-widest text-dashboard-muted hover:text-dashboard-accent transition-colors" href="${meta.linkedinUrl}" target="_blank">LinkedIn</a>
                 <a class="font-mono text-[10px] uppercase tracking-widest text-dashboard-muted hover:text-dashboard-accent transition-colors" href="mailto:${meta.email}">Email</a>
-                <button onclick="downloadPDF()" class="font-mono text-[10px] uppercase tracking-widest text-dashboard-muted hover:text-dashboard-accent transition-colors cursor-pointer bg-transparent border-none p-0 m-0">Download_CV</button>
+                <a class="font-mono text-[10px] uppercase tracking-widest text-dashboard-muted hover:text-dashboard-accent transition-colors" href="resume.html">View_Resume</a>
+                <button type="button" onclick="downloadPDF()" class="font-mono text-[10px] uppercase tracking-widest text-dashboard-muted hover:text-dashboard-accent transition-colors cursor-pointer bg-transparent border-0 p-0 m-0">Download_CV</button>
             `;
         }
 
@@ -1178,7 +1199,7 @@
 
         function downloadPDF() {
           if (!window.RESUME_DATA) return;
-          const d = window.RESUME_DATA;
+          const d = window.RESUME_EXPORT_DATA || window.RESUME_DATA;
 
           try {
             const { jsPDF } = window.jspdf;
@@ -1242,14 +1263,22 @@
               }
 
               doc.setFont('times', 'bold'); doc.setFontSize(13); tc(INK);
-              doc.text(job.company, BODY_X, y + 10);
+              const companyLines = doc.splitTextToSize(job.company, BODY_W - 110);
               doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); tc(INKM);
               doc.text(job.period, PW - MR, y + 10, { align: 'right' });
-              y += 15;
+              doc.setFont('times', 'bold'); doc.setFontSize(13); tc(INK);
+              companyLines.forEach((line, lineIndex) => {
+                doc.text(line, BODY_X, y + 10 + lineIndex * 15);
+              });
+              y += Math.max(15, companyLines.length * 15);
 
               doc.setFont('helvetica', 'bold'); doc.setFontSize(7.5); tc(ACC);
-              doc.text(job.title.toUpperCase(), BODY_X, y + 7);
-              y += 13;
+              const titleLines = doc.splitTextToSize(job.title.toUpperCase(), BODY_W);
+              need(titleLines.length * 10 + 10);
+              titleLines.forEach((line, lineIndex) => {
+                doc.text(line, BODY_X, y + 7 + lineIndex * 10);
+              });
+              y += titleLines.length * 10 + 3;
 
               doc.setFont('helvetica', 'normal'); doc.setFontSize(9); tc(INKL);
               job.bullets.forEach(b => {
@@ -1277,13 +1306,14 @@
               need(20);
               doc.setFont('helvetica', 'bold'); doc.setFontSize(7.5); tc(INKM);
               const catLines = doc.splitTextToSize(sg.category.toUpperCase(), CAT_COL);
-              catLines.forEach((cl, ci) => { doc.text(cl, BODY_X, y + 8 + ci * 10); });
-
               doc.setFont('helvetica', 'normal'); doc.setFontSize(9); tc(INKL);
               const itemLines = doc.splitTextToSize(sg.items.join('  -  '), BODY_W - CAT_COL - 6);
-              itemLines.forEach((il, ii) => { doc.text(il, BODY_X + CAT_COL + 6, y + 8 + ii * 12); });
+              const blockHeight = Math.max(catLines.length * 10, itemLines.length * 12) + 6;
+              need(blockHeight);
 
-              y += Math.max(catLines.length * 10, itemLines.length * 12) + 6;
+              catLines.forEach((cl, ci) => { doc.text(cl, BODY_X, y + 8 + ci * 10); });
+              itemLines.forEach((il, ii) => { doc.text(il, BODY_X + CAT_COL + 6, y + 8 + ii * 12); });
+              y += blockHeight;
             });
 
             // EDUCATION
@@ -1321,7 +1351,9 @@
               need(30); y += 4; lbl('AI Practice');
               if (ai.intro) {
                 doc.setFont('helvetica', 'italic'); doc.setFontSize(9); tc(INKL);
-                doc.splitTextToSize(ai.intro, BODY_W).forEach(line => {
+                const introLines = doc.splitTextToSize(ai.intro, BODY_W);
+                need(introLines.length * 13 + 6);
+                introLines.forEach(line => {
                   doc.text(line, BODY_X, y + 9); y += 13;
                 });
                 y += 6;

@@ -3,328 +3,708 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guillermo Salas - Technical Executive</title>
+    <meta name="description" content="Guillermo Salas builds leaders, engineering organizations, platforms, and governed AI-assisted delivery. Explore the executive portfolio and case studies.">
+    <title>Guillermo Salas - Engineering Leadership Portfolio</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <style>
+        :root {
+            --ink: #18211f;
+            --paper: #f4f1e8;
+            --paper-deep: #e8e3d7;
+            --muted: #5f6762;
+            --line: #c9c4b8;
+            --accent: #a34a2a;
+            --accent-dark: #7f351d;
+            --night: #14231f;
+            --mint: #c7ddd3;
+            --white: #fffdf8;
+        }
+
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            font-family: 'Roboto', sans-serif;
-            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
-            color: #e5e5e5;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'Manrope', sans-serif;
+            line-height: 1.6;
             min-height: 100vh;
-            display: flex;
-            padding: 40px 20px;
         }
 
-        /* margin: auto centers the card when it fits the viewport, and
-           collapses to 0 when the card is taller/wider than the viewport -
-           unlike align-items/justify-content: center, it never pushes
-           overflow above the fold where it can't be scrolled to. */
-        .container {
-            max-width: 640px;
-            width: 100%;
-            margin: auto;
+        a {
+            color: inherit;
         }
 
-        .card {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            padding: 60px 40px;
-            text-align: center;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            transition: all 0.3s ease;
+        a:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 4px;
         }
 
-        .card:hover {
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+        .skip-link {
+            background: var(--ink);
+            color: var(--white);
+            left: 16px;
+            padding: 10px 16px;
+            position: fixed;
+            top: -100px;
+            z-index: 100;
         }
 
-        .moniker {
-            font-size: 14px;
-            font-weight: 500;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: #00d4ff;
-            margin-bottom: 20px;
-            opacity: 0.9;
+        .skip-link:focus {
+            top: 16px;
         }
 
-        .title {
-            font-size: 48px;
-            font-weight: 700;
-            margin-bottom: 10px;
-            background: linear-gradient(135deg, #00d4ff, #00aaff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+        .shell {
+            margin: 0 auto;
+            max-width: 1240px;
+            padding: 0 32px;
         }
 
-        .subtitle {
-            font-size: 16px;
-            font-weight: 400;
-            color: #888888;
-            margin-bottom: 40px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            display: flex;
+        .site-header {
             align-items: center;
-            justify-content: center;
-            gap: 10px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            justify-content: space-between;
+            min-height: 78px;
         }
 
-        .github-icon {
-            width: 18px;
-            height: 18px;
-            display: inline-block;
-        }
-
-        .divider {
-            width: 60px;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, #00d4ff, transparent);
-            margin: 30px auto;
-        }
-
-        .description {
-            font-size: 14px;
-            line-height: 1.8;
-            color: #a0a0a0;
-            margin-bottom: 40px;
-            font-weight: 300;
-            /* The identity statement runs several paragraphs, which is
-               unreadable centered - the heading block above stays centered. */
-            text-align: left;
-        }
-
-        .description p + p {
-            margin-top: 16px;
-        }
-
-        .resume-link {
-            display: inline-block;
-            background: linear-gradient(135deg, #00d4ff, #0099ff);
-            color: #1a1a1a;
-            padding: 16px 48px;
-            border-radius: 8px;
-            text-decoration: none;
+        .wordmark {
+            font-family: 'Newsreader', serif;
+            font-size: 22px;
             font-weight: 600;
-            font-size: 16px;
-            letter-spacing: 0.5px;
-            transition: all 0.3s ease;
-            border: 2px solid transparent;
-            cursor: pointer;
-            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+            letter-spacing: -0.02em;
+            text-decoration: none;
         }
 
-        .resume-link:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.4);
-            background: linear-gradient(135deg, #00aaff, #0077ff);
+        .header-links {
+            align-items: center;
+            display: flex;
+            gap: 26px;
         }
 
-        .resume-link:active {
-            transform: translateY(0);
+        .header-links a {
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
         }
 
-        .portfolio-section {
-            margin-top: 36px;
-            padding-top: 30px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        .header-links a:hover {
+            color: var(--accent-dark);
         }
 
-        .portfolio-label {
-            font-size: 11px;
-            font-weight: 500;
-            letter-spacing: 2px;
+        .hero {
+            display: grid;
+            gap: 56px;
+            grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.7fr);
+            padding: 76px 0 64px;
+        }
+
+        .eyebrow {
+            color: var(--accent-dark);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            margin-bottom: 24px;
             text-transform: uppercase;
-            color: #666;
-            margin-bottom: 14px;
         }
 
-        .portfolio-links {
+        h1,
+        h2,
+        h3 {
+            font-family: 'Newsreader', serif;
+            font-weight: 500;
+        }
+
+        h1 {
+            font-size: clamp(58px, 8vw, 104px);
+            letter-spacing: -0.055em;
+            line-height: 0.89;
+            max-width: 850px;
+        }
+
+        .hero-copy {
+            margin-top: 34px;
+            max-width: 690px;
+        }
+
+        .hero-copy .lead {
+            font-family: 'Newsreader', serif;
+            font-size: clamp(25px, 2.5vw, 34px);
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+
+        .hero-copy p:last-child {
+            color: var(--muted);
+            font-size: 16px;
+            max-width: 620px;
+        }
+
+        .hero-aside {
+            align-self: end;
+            border-top: 1px solid var(--ink);
+            padding-top: 20px;
+        }
+
+        .hero-actions {
+            margin-top: 30px;
+        }
+
+        .hero-aside p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .hero-aside strong {
+            color: var(--ink);
+            display: block;
+            font-family: 'Newsreader', serif;
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .button {
+            border: 1px solid var(--ink);
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 14px 20px;
+            text-decoration: none;
+            transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+        }
+
+        .primary-cta {
+            background: var(--ink);
+            color: var(--white);
+        }
+
+        .primary-cta:hover {
+            background: var(--accent-dark);
+            border-color: var(--accent-dark);
+        }
+
+        .secondary-cta {
+            background: transparent;
+            color: var(--ink);
+        }
+
+        .secondary-cta:hover {
+            background: var(--paper-deep);
+        }
+
+        .proof-strip {
+            background: var(--night);
+            color: var(--white);
+            padding: 36px 0;
+        }
+
+        .proof-strip .eyebrow {
+            color: #f0c5a9;
+            margin-bottom: 20px;
+        }
+
+        .proof-grid {
+            display: grid;
+            gap: 28px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .proof-item {
+            border-left: 1px solid rgba(255, 255, 255, 0.24);
+            padding-left: 22px;
+        }
+
+        .proof-value {
+            color: var(--mint);
+            display: block;
+            font-family: 'Newsreader', serif;
+            font-size: 32px;
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
+
+        .proof-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .proof-context,
+        .proof-timeframe {
+            color: #b9c5bf;
+            display: block;
+            font-size: 11px;
+            line-height: 1.55;
+        }
+
+        .paths-section {
+            padding: 88px 0;
+        }
+
+        .section-heading {
+            align-items: end;
+            display: grid;
+            gap: 28px;
+            grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+            margin-bottom: 42px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(40px, 5vw, 64px);
+            letter-spacing: -0.035em;
+            line-height: 1;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 15px;
+            max-width: 460px;
+        }
+
+        .path-list {
+            border-top: 1px solid var(--ink);
+        }
+
+        .path-card {
+            border-bottom: 1px solid var(--line);
+            display: grid;
+            gap: 24px;
+            grid-template-columns: minmax(180px, 0.55fr) minmax(0, 1fr) auto;
+            padding: 30px 0;
+            text-decoration: none;
+            transition: background 160ms ease, padding 160ms ease;
+        }
+
+        .path-card:hover {
+            background: var(--paper-deep);
+            padding-left: 18px;
+            padding-right: 18px;
+        }
+
+        .path-card h3 {
+            font-size: 31px;
+            letter-spacing: -0.025em;
+            line-height: 1.1;
+        }
+
+        .path-card p {
+            color: var(--muted);
+            font-size: 14px;
+            max-width: 640px;
+        }
+
+        .path-arrow {
+            align-self: center;
+            color: var(--accent-dark);
+            font-size: 24px;
+        }
+
+        .resume-section {
+            border-top: 1px solid var(--line);
+            display: grid;
+            gap: 36px;
+            grid-template-columns: minmax(0, 1fr) auto;
+            padding: 64px 0 76px;
+        }
+
+        .resume-section h2 {
+            font-size: clamp(36px, 4vw, 54px);
+            letter-spacing: -0.035em;
+            line-height: 1.05;
+            margin-bottom: 16px;
+        }
+
+        .resume-section p {
+            color: var(--muted);
+            font-size: 15px;
+            max-width: 650px;
+        }
+
+        .resume-actions {
+            align-content: center;
             display: flex;
             flex-direction: column;
             gap: 10px;
+            min-width: 220px;
         }
 
-        .portfolio-link {
-            display: block;
-            color: #00d4ff;
-            padding: 11px 24px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 400;
-            font-size: 13px;
-            letter-spacing: 1px;
-            transition: all 0.3s ease;
-            border: 1px solid rgba(0, 212, 255, 0.25);
+        .resume-actions .button {
+            text-align: center;
         }
 
-        .portfolio-link:hover {
-            background: rgba(0, 212, 255, 0.08);
-            border-color: rgba(0, 212, 255, 0.5);
-            transform: translateY(-1px);
-        }
-
-        .footer {
-            margin-top: 50px;
-            padding-top: 30px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        .site-footer {
+            border-top: 1px solid var(--line);
+            color: var(--muted);
             font-size: 12px;
-            color: #707070;
-            font-weight: 300;
+            padding: 28px 0 40px;
         }
 
-        .footer a {
-            color: #00d4ff;
+        .footer-row {
+            align-items: center;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px 28px;
+            justify-content: space-between;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .footer-links a {
             text-decoration: none;
-            transition: color 0.3s ease;
         }
 
-        .footer a:hover {
-            color: #00aaff;
+        .footer-links a:hover {
+            color: var(--accent-dark);
         }
 
-        @media (max-width: 600px) {
-            .card {
-                padding: 40px 25px;
-            }
-
-            .title {
-                font-size: 36px;
-            }
-
-            .subtitle {
-                font-size: 18px;
-            }
-
-            .description {
-                font-size: 13px;
-            }
-
-            .resume-link {
-                padding: 14px 40px;
-                font-size: 14px;
-            }
-        }
-
-        /* Wide viewports have plenty of room in the side margins - use it
-           instead of running the description into a tall single column.
-           Splitting the prose into two columns cuts page height roughly in
-           half without stretching a line past a comfortable reading width. */
-        @media (min-width: 900px) {
-            .container {
-                max-width: 980px;
-            }
-
-            .card {
-                padding: 72px 64px;
-            }
-
-            .description {
-                column-count: 2;
-                column-gap: 56px;
-            }
-
-            .description p {
-                break-inside: avoid;
-            }
-        }
-
-        /* Build version badge - see readme.md "Versioning" section.
-           The value is resolved at runtime from /api/version (served by
-           worker.js), with the CI-stamped data-static attribute as a fallback.
-           The badge stays hidden unless one of those yielded a real value. Do
-           not hand-edit the placeholder token in the div below, and do not
-           commit this file if you ran `npm run stamp-version` locally to
-           preview it - undo the stamped value before committing (see
-           readme.md). */
         .build-version-badge {
-            position: fixed;
             bottom: 8px;
-            right: 10px;
-            font-size: 10px;
+            color: rgba(24, 33, 31, 0.45);
             font-family: monospace;
-            color: rgba(255, 255, 255, 0.35);
+            font-size: 10px;
             letter-spacing: 0.02em;
             pointer-events: none;
-            z-index: 1000;
+            position: fixed;
+            right: 10px;
             user-select: none;
+            z-index: 1000;
+        }
+
+        @media (max-width: 800px) {
+            .shell {
+                padding: 0 22px;
+            }
+
+            .hero,
+            .section-heading,
+            .resume-section {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                gap: 36px;
+                padding-top: 48px;
+            }
+
+            .proof-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .path-card {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .path-arrow {
+                display: none;
+            }
+
+            .resume-actions {
+                min-width: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .site-header {
+                align-items: flex-start;
+                gap: 16px;
+                padding: 20px 0;
+            }
+
+            .header-links {
+                gap: 14px;
+            }
+
+            .header-links a:first-child {
+                display: none;
+            }
+
+            h1 {
+                font-size: 54px;
+            }
+
+            .hero-copy .lead {
+                font-size: 25px;
+            }
+
+            .paths-section {
+                padding: 64px 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .button,
+            .path-card {
+                transition: none;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="card">
-            <div class="moniker">Technical Executive</div>
-            <h1 class="title">Guillermo Salas</h1>
-            <h2 class="subtitle">
-                <svg class="github-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M12 0C5.373 0 0 5.373 0 12c0 5.303 3.438 9.8 8.205 11.385.6.113.82-.261.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.605-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.627-5.373-12-12-12z"/>
-                </svg>
-                @BarbellG33k
-            </h2>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header shell">
+        <a class="wordmark" href="index.html">Guillermo Salas</a>
+        <nav class="header-links" aria-label="Primary navigation">
+            <a href="#portfolio-paths">Portfolio paths</a>
+            <a href="/portfolio">Executive portfolio</a>
+            <a href="resume.html">Resume</a>
+        </nav>
+    </header>
 
-            <div class="divider"></div>
-
-            <div class="description">
-                <p>
-                    I began as a software engineer, transitioned into enterprise architecture, and have led engineering organizations ever since, staying anchored and connected to the work at every level for more than two decades.
-                </p>
-                <p>
-                    I build secure, scalable distributed platforms using modern technology whenever it serves the problem, because I stay in perpetual growth mode myself. I do not expect engineers to clone my exact style or cadence, but I carry the technical standard forward. I coach and mentor to build that mindset across teams, because a genuine pursuit of engineering excellence is contagious when lived in practice.
-                </p>
-                <p>
-                    Being connected and embedded has led me to observe that technical failures are almost always organizational design flaws. I bring forth an instinctive, earned judgment from that multi-decade experience. I recognize what a system will demand in operational overhead before it reaches production traffic. Just as quickly, I notice when critical domain knowledge has slowly, and through the fallacy of knowledge, concentrated into a handful of contributors, creating fragility and dependencies that I, as a leader, now factor into the model as key risk.
-                </p>
-                <p>
-                    I intentionally avoid building teams that rely on raw headcount as proxy for value creation; I develop leaders who understand their mandate and can operate with genuine autonomy. I expect technical decisions to be reasoned through on evidence, written down plainly, and made accessible enough that teams move forward without waiting for permission or an explanatory meeting.
-                </p>
-                <p>
-                    When navigating shifts like the emergence of AI and related tooling, I look past the eager adoption and enthusiasm, define and provide operational boundaries, and judge it on demonstrated value, on consistent, repeatable, understandable implementation, and on security posture rather than on industry momentum. Every standard I hold was built under the pressure of regulated environments, where mistakes have immediate, tangible consequences.
-                </p>
-            </div>
-
-            <a href="resume.html" class="resume-link">View Full Resume</a>
-
-            <div class="portfolio-section">
-                <div class="portfolio-links">
-                    <a id="portfolio-link" href="/portfolio" class="portfolio-link">Executive Portfolio</a>
-                    <a href="resume-alt.html" class="portfolio-link">Alternative Resume</a>
+    <main id="main-content">
+        <section class="hero shell" aria-labelledby="hero-title">
+            <div>
+                <p class="eyebrow">VP Software Engineering / Engineering leadership</p>
+                <h1 id="hero-title">Build leaders.<br>Build what lasts.</h1>
+                <div class="hero-copy">
+                    <p class="lead">I turn complex systems into clear ownership, capable teams, and platforms that can keep evolving.</p>
+                    <p>Explore the decisions, operating mechanisms, and case studies behind two decades of engineering leadership, from organization design and platform modernization to governed AI-assisted delivery.</p>
+                </div>
+                <div class="actions hero-actions">
+                    <a id="portfolio-link" class="button primary-cta" href="/portfolio">Explore the executive portfolio</a>
+                    <a class="button secondary-cta" href="resume.html">View resume</a>
                 </div>
             </div>
+            <aside class="hero-aside" aria-label="Start exploring">
+                <strong>Start with the work.</strong>
+                <p>Follow four portfolio paths, then open the case studies that match the leadership challenge you care about.</p>
+            </aside>
+        </section>
 
-            <div class="footer">
-                <p>
-                    <a href="https://www.linkedin.com/in/guillermosalas/" target="_blank">LinkedIn</a>
-                    &nbsp;-&nbsp;
-                    <a href="mailto:gsalast@gmail.com">Email</a>
-                    &nbsp;-&nbsp;
-                    <a href="tel:+14148994450">+1-414-899-4450</a>
-                </p>
+        <section class="proof-strip" id="selected-outcomes" aria-labelledby="outcomes-title">
+            <div class="shell">
+                <h2 id="outcomes-title" class="eyebrow">Selected outcomes</h2>
+                <div class="proof-grid" data-outcomes-preview>
+                    <noscript>
+                        <p>Selected outcomes are available in the executive portfolio.</p>
+                    </noscript>
+                </div>
+            </div>
+        </section>
+
+        <section class="paths-section shell" id="portfolio-paths" aria-labelledby="paths-title">
+            <div class="section-heading">
+                <h2 id="paths-title">Choose the leadership problem you want to explore.</h2>
+                <p>Each path connects the portfolio’s case studies to a different kind of engineering leadership work. Start broad, then go deep.</p>
+            </div>
+            <div class="path-list" data-path-list>
+                <noscript>
+                    <a class="path-card" href="/portfolio">
+                        <h3>Open the executive portfolio</h3>
+                        <p>Explore leadership case studies, frameworks, and selected outcomes.</p>
+                    </a>
+                </noscript>
+            </div>
+        </section>
+
+        <section class="resume-section shell" aria-labelledby="resume-title">
+            <div>
+                <h2 id="resume-title">Need the career record?</h2>
+                <p>The resume keeps the full role history, credentials, technical range, and export options. It stays one click away without replacing the portfolio’s deeper leadership evidence.</p>
+            </div>
+            <div class="resume-actions">
+                <a class="button secondary-cta" href="resume.html">View full resume</a>
+                <a class="button secondary-cta" href="resume-alt.html">Alternative resume</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer shell">
+        <div class="footer-row">
+            <span>Guillermo Salas - Engineering leadership and architecture</span>
+            <div class="footer-links">
+                <a href="https://www.linkedin.com/in/guillermosalas/" target="_blank" rel="noreferrer">LinkedIn</a>
+                <a href="mailto:gsalast@gmail.com">Email</a>
+                <a href="tel:+14148994450">+1-414-899-4450</a>
             </div>
         </div>
-    </div>
+    </footer>
+
     <div class="build-version-badge" id="build-version" data-static="BUILD_VERSION_PLACEHOLDER">BUILD_VERSION_PLACEHOLDER</div>
+    <script type="application/json" id="portfolio-data">
+{
+  "caseStudyGroups": [
+    {
+      "id": "leaders",
+      "title": "Build Leaders",
+      "description": "Grow judgment, ownership, and leadership capacity so teams can operate with autonomy and technical excellence.",
+      "cards": [
+        "case-study-people-first-accountability.html",
+        "case-study-leadership-through-leaders.html",
+        "case-study-leadership-maturation-arc.html",
+        "case-study-gcc-capability-not-cost.html",
+        "case-study-hiring-alignment-intervention.html"
+      ]
+    },
+    {
+      "id": "organizations",
+      "title": "Build Organizations",
+      "description": "Redesign ownership, operating rhythms, and delivery systems so execution improves without depending on heroics.",
+      "cards": [
+        "case-study-operating-model-transformation.html",
+        "case-study-platform-recovery-governance.html",
+        "case-study-devops-center-of-excellence.html",
+        "case-study-value-delivery-engineering.html"
+      ]
+    },
+    {
+      "id": "platforms",
+      "title": "Build Platforms",
+      "description": "Turn architecture into delivery capacity with secure, observable platforms and clear ownership of the whole system.",
+      "cards": [
+        "case-study-architecture-delivery-enablement.html",
+        "case-study-platform-initiative.html",
+        "case-study-owning-the-whole-system.html",
+        "case-study-security-rails-ai-security-posture.html"
+      ]
+    },
+    {
+      "id": "what-comes-next",
+      "title": "Build What Comes Next",
+      "description": "Apply governed AI-assisted delivery where it improves outcomes, with human judgment and security built in.",
+      "cards": [],
+      "umbrella": {
+        "title": "AI Engineering Practice",
+        "tagline": "Frameworks and operating disciplines for governed AI-assisted delivery, presented as deeper proof.",
+        "members": [
+          "case-study-ai-development-framework.html",
+          "case-study-ai-native-pdlc.html",
+          "case-study-advr-cycle.html",
+          "case-study-agentic-architecture-discipline.html",
+          "case-study-agent-multiplied-delivery.html",
+          "case-study-definition-pipeline.html",
+          "case-study-ai-unit-economics.html"
+        ]
+      }
+    }
+  ],
+  "selectedOutcomes": [
+    {
+      "value": "43% YoY",
+      "label": "Support-incident rework reduction",
+      "timeframe": "Year over year in an earlier application-development leadership role",
+      "context": "Established an integrated intake, definition, alignment, and assignment process at a regulated financial-services organization."
+    },
+    {
+      "value": "2,000+ clinics",
+      "label": "200k+ patients using an agentic patient assistant",
+      "timeframe": "Current-role production adoption",
+      "context": "Contributed engineering leadership and architecture to a patient-facing agentic workflow in production healthcare use."
+    },
+    {
+      "value": "1,000+ clinics",
+      "label": "1,600+ providers using an AI clinical scribe across 300+ practices",
+      "timeframe": "Current-role production adoption",
+      "context": "Contributed engineering leadership and delivery governance to a production clinical documentation product."
+    }
+  ]
+}</script>
     <script>
-      // Fix portfolio link for local file:// access (Worker handles /portfolio in production)
       (function() {
-        if (window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-          var variants = ['executive_portfolio_herald.html', 'executive_portfolio_cipher.html', 'executive_portfolio_ember.html'];
-          var link = document.getElementById('portfolio-link');
-          if (link) {
-            link.href = variants[Math.floor(Math.random() * variants.length)];
+        var local = window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+        var variants = ['executive_portfolio_herald.html', 'executive_portfolio_cipher.html', 'executive_portfolio_ember.html'];
+        var localPortfolio = local ? variants[Math.floor(Math.random() * variants.length)] : null;
+
+        function portfolioHref(fragment) {
+          var anchor = fragment ? '#path-' + fragment : '';
+          return (localPortfolio || '/portfolio') + anchor;
+        }
+
+        window.PortfolioLinks = { href: portfolioHref };
+        document.querySelectorAll('a[href^="/portfolio"]').forEach(function(link) {
+          if (!link.hasAttribute('data-path-link')) link.href = portfolioHref('');
+        });
+      })();
+
+      (function() {
+        function esc(value) {
+          return String(value == null ? '' : value)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function validData(data) {
+          return data && Array.isArray(data.caseStudyGroups) && data.caseStudyGroups.length
+            && Array.isArray(data.selectedOutcomes) && data.selectedOutcomes.length;
+        }
+
+        function pathHref(group) {
+          var id = typeof group.id === 'string' ? group.id.trim() : '';
+          return window.PortfolioLinks ? window.PortfolioLinks.href(id) : '/portfolio' + (id ? '#path-' + id : '');
+        }
+
+        function renderContent(data) {
+          var paths = document.querySelector('[data-path-list]');
+          var outcomes = document.querySelector('[data-outcomes-preview]');
+          if (paths) {
+            paths.innerHTML = data.caseStudyGroups.map(function(group) {
+              return '<a class="path-card" href="' + esc(pathHref(group)) + '">'
+                + '<div><h3>' + esc(group.title) + '</h3></div>'
+                + '<p>' + esc(group.description || '') + '</p>'
+                + '<span class="path-arrow" aria-hidden="true">&#8599;</span>'
+                + '</a>';
+            }).join('');
+          }
+          if (outcomes) {
+            outcomes.innerHTML = data.selectedOutcomes.map(function(item) {
+              return '<article class="proof-item">'
+                + '<span class="proof-value">' + esc(item.value) + '</span>'
+                + '<span class="proof-label">' + esc(item.label) + '</span>'
+                + '<span class="proof-timeframe">' + esc(item.timeframe) + '</span>'
+                + '<span class="proof-context">' + esc(item.context || '') + '</span>'
+                + '</article>';
+            }).join('');
           }
         }
+
+        function readEmbedded() {
+          var el = document.getElementById('portfolio-data');
+          if (!el) return null;
+          try {
+            return JSON.parse(el.textContent);
+          } catch (e) {
+            return null;
+          }
+        }
+
+        fetch('portfolio-content.json', { credentials: 'same-origin' })
+          .then(function(response) { return response.ok ? response.json() : null; })
+          .then(function(data) {
+            var embedded = readEmbedded();
+            renderContent(validData(data) ? data : (validData(embedded) ? embedded : { caseStudyGroups: [], selectedOutcomes: [] }));
+          })
+          .catch(function() {
+            var embedded = readEmbedded();
+            if (validData(embedded)) renderContent(embedded);
+          });
       })();
 
       // Build version badge - see readme.md "Versioning" section.
