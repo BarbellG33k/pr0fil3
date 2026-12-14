@@ -1,12 +1,13 @@
 {
   "meta": {
     "name": "Guillermo Salas",
-    "title": "VP, SOFTWARE ENGINEERING / CTO",
+    "title": "Vice President, Software Engineering",
     "email": "gsalast@gmail.com",
     "phone": "+1-414-899-4450",
     "location": "Elm Grove, Wisconsin",
     "linkedin": "linkedin.com/in/guillermosalas",
-    "linkedinUrl": "https://linkedin.com/in/guillermosalas"
+    "linkedinUrl": "https://linkedin.com/in/guillermosalas",
+    "alternateTitle": "VP, SOFTWARE ENGINEERING / CTO"
   },
   "summary": "Builds engineering organizations with the confidence that comes from applying a strong yet simple discipline based on understanding the real need, designing for the people who have to operate it, and making ownership explicit enough to survive without direct oversight. Designs so that no individual is structurally required, treating a key-person dependency as a defect to engineer out rather than a strength to celebrate. It is a habit built over more than two decades, from individual contribution through technical leadership to running organizations.\n\nLeads multidisciplinary engineering organizations, working alongside matrixed product partners, and has instituted the governance an AI-augmented engineering practice needs to run safely in production. Strongest when building: new products, new markets, new business lines, understood and mapped before committing to them, with organizations built to hold up under scrutiny from regulators, boards, and eventual acquirers.\n\nDecides on evidence over opinion in architecture calls, vendor decisions and technical direction, and writes the reasoning down clearly enough that someone else can follow it without a meeting. Applies that same evidentiary gate to self-originated proposals first. Treats communication as a quality mechanism rather than announcement, on the view that a standard nobody is aware of effectively does not exist and that alignment decays without deliberate repetition.\n\nAs a people leader, starts from a people-first perspective, approachable and patient, a steady listener who lets the team own its goals and its wins. Stays curious, hungry for growth, and guided by getting it right as fundamentally more important than being right. The through-line runs from hands-on engineering to enterprise architecture, cloud modernization, and VP-level leadership, across regulated industries where mistakes reach patients, regulators, or the budget.",
   "experience": [
@@ -138,6 +139,7 @@
       "title": "VP, Enterprise Solutions Architect",
       "period": "May 2014 - May 2019",
       "tags": [
+        "C#",
         ".NET",
         "SQL Server",
         "AWS",
@@ -182,6 +184,7 @@
       "title": "Applications Architect",
       "period": "May 2010 - Dec 2011",
       "tags": [
+        "C#",
         ".NET",
         "ASP.NET",
         "SQL Server",
@@ -200,6 +203,7 @@
       "period": "Aug 2000 - May 2010",
       "collapsed": true,
       "tags": [
+        "C#",
         ".NET",
         "ASP.NET",
         "WCF",
@@ -273,12 +277,61 @@
     {
       "category": "Cloud, Data & Delivery",
       "items": [
-        "AWS (Primary), Azure, GCP",
+        "AWS (Primary), Microsoft Azure, GCP",
         "Kubernetes & Container Platforms",
+        "Serverless (AWS Lambda)",
         "SQL Server-backed Product Workflows",
         "DevOps & CI/CD Pipeline Modernization",
         "RESTful APIs / OpenAPI / OAuth 2.0 / JWT",
+        "C#, .NET",
         "React, Next.js, Node.js, TypeScript & Python (Architecture-Level Fluency)"
+      ]
+    },
+    {
+      "category": "Additional Technologies and Competencies",
+      "items": [
+        "Microsoft Azure",
+        "C#",
+        ".NET",
+        "ASP.NET",
+        "WCF",
+        "Python",
+        "FastAPI",
+        "TypeScript",
+        "Node.js",
+        "React",
+        "Next.js",
+        "SQL Server",
+        "AWS",
+        "GCP",
+        "Docker",
+        "Kubernetes",
+        "Amazon ECS",
+        "Containerized and Serverless Architectures",
+        "Serverless (AWS Lambda)",
+        "Kafka",
+        "CI/CD",
+        "DevOps",
+        "Agile",
+        "Scrum",
+        "Enterprise Application Development",
+        "Systems Integration",
+        "Application Modernization",
+        "Cloud Transformation",
+        "Platform Engineering",
+        "Secure SDLC (SSDLC)",
+        "Quality Assurance and Quality Engineering",
+        "Technology Portfolio Management",
+        "Budget Management",
+        "Business Case Development",
+        "Vendor and Partner Management",
+        "Program Governance",
+        "Security and Compliance Partnership",
+        "AI-Assisted and Agentic Software Development",
+        "AI Governance",
+        "Stakeholder Management",
+        "Executive Communication",
+        "Multi-Geography Delivery"
       ]
     }
   ],
@@ -1418,6 +1471,7 @@
         "title": "VP, Enterprise Solutions Architect",
         "period": "May 2014 - May 2019",
         "tags": [
+          "C#",
           ".NET",
           "SQL Server",
           "AWS",
