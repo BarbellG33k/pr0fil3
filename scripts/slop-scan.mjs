@@ -1,8 +1,12 @@
-// Word-list slop scanner for public copy (root *.html + content JSONs).
+// Word-list prompt for human editorial review of public copy.
 //
-// Report-only by default: prints hits and exits 0. `--strict` exits 1 on any
-// hit (use on newly drafted files; pre-existing owner-voice hits are known:
-// `leverage` x4 in resume-content.json, `arena` in portfolio-content.json).
+// This scanner surfaces words that are sometimes used vaguely. A hit is not a
+// defect and a clean scan is not evidence of good writing. Never weaken a
+// precise sentence just to make a word disappear; review the word in context
+// and keep the wording that best serves the reader.
+//
+// Report-only by default. --strict exits 1 on hits for a deliberately scoped
+// editorial pass, but is not a substitute for that review.
 //
 // Usage:
 //   node scripts/slop-scan.mjs [--strict] [file ...]

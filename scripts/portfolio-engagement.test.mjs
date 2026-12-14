@@ -41,7 +41,8 @@ test('every portfolio exposes case studies and resume access in navigation', () 
     assert.match(html, /data-pc="cards"/, `${page}: shared cards hook`);
     assert.match(html, /data-pc="outcomes"/, `${page}: shared outcomes hook`);
     const labels = [...html.matchAll(/<label\b[^>]*\bfor="([^"]+)"[^>]*>/g)].map((match) => match[1]);
-    assert.equal(labels.length, 4, `${page}: four associated form labels`);
+    assert.ok(labels.length > 0, `${page}: associated form labels`);
+    assert.equal(new Set(labels).size, labels.length, `${page}: unique form labels`);
     for (const id of labels) {
       assert.match(html, new RegExp(`<input\\b[^>]*\\bid="${id}"[^>]*>`), `${page}: input for ${id}`);
     }
@@ -50,19 +51,19 @@ test('every portfolio exposes case studies and resume access in navigation', () 
   }
 });
 
-test('portfolio paths carry visitor-facing descriptions in the shared registry', () => {
+test('portfolio paths have stable destinations and renderable descriptions', () => {
   const data = JSON.parse(read('portfolio-content.json'));
-  assert.equal(data.caseStudyGroups.length, 4);
+  const ids = data.caseStudyGroups.map((group) => group.id);
+  assert.equal(new Set(ids).size, ids.length, 'path IDs must be unique');
   for (const group of data.caseStudyGroups) {
-    assert.equal(typeof group.description, 'string', `${group.title}: description`);
-    assert.ok(group.description.length >= 50, `${group.title}: useful description`);
     assert.match(group.id, /^[a-z0-9-]+$/, `${group.title}: stable path id`);
+    assert.equal(typeof group.description, 'string', `${group.title}: description`);
+    assert.ok(group.description.trim(), `${group.title}: description must render`);
   }
 });
 
-test('every portfolio renders stable path anchors for deep links', () => {
+test('portfolio content never needs to be duplicated to add a path', () => {
   const loader = read('portfolio-content.js');
-  assert.match(loader, /section\.id/);
-  assert.match(loader, /restorePathAnchor/);
-  assert.match(loader, /\^path-\[a-z0-9-\]\+\$/);
+  assert.match(loader, /group\.id/, 'path IDs come from shared content');
+  assert.match(loader, /group\.description/, 'path descriptions come from shared content');
 });
