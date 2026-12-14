@@ -354,7 +354,7 @@
     {
       "issuer": "Microsoft",
       "items": [
-        "Azure Administrator (AZ-104)",
+        "Azure Administrator (AZ-104), 2022",
         "Azure Data Fundamentals (DP-900)",
         "Azure Fundamentals (AZ-900)"
       ]
@@ -1497,7 +1497,7 @@
       "current": [
         "OCI Certified - Cloud Infrastructure 2024 Generative AI Professional (Oracle)",
         "OCI Foundations 2021 Associate (Oracle)",
-        "Azure Administrator (AZ-104), Azure Data Fundamentals (DP-900), Azure Fundamentals (AZ-900) (Microsoft)",
+        "Azure Administrator (AZ-104), 2022, Azure Data Fundamentals (DP-900), Azure Fundamentals (AZ-900) (Microsoft)",
         "IBM Cloud-Native and Multicloud Applications (IBM)"
       ],
       "historicalLegacy": [
