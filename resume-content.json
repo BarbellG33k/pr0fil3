@@ -925,7 +925,7 @@
         "Guardrails over Gatekeeping"
       ],
       "keyDetails": [
-        "Core philosophy: architecture exists to help teams deliver business value faster, safer, and more consistently-not to produce diagrams or centralize authority",
+        "Core philosophy: architecture exists to help teams deliver business value faster, safer, and more consistently: not to produce diagrams or centralize authority",
         "Clarified operating boundaries between Architects, Staff Engineers, Engineering Managers, and delivery teams to reduce ownership ambiguity",
         "Coached technical leaders to move beyond critique toward solution creation, cross-functional alignment, and measurable outcome ownership",
         "Modernization framing rejected false choices between legacy preservation and total rewrite; advocated incremental, business-aligned, measurable modernization",
