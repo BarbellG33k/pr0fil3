@@ -6,9 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Guillermo Salas - Resume</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link id="gfonts-link"
-    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap"
-    rel="stylesheet" />
+  <link id="gfonts-link" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="resume-export.js"></script>
   <style>
@@ -1138,6 +1136,44 @@
     }
 
     /* -- print -- */
+    /* ATS preview and browser print follow the document's reading order. */
+    [data-theme="ats"] {
+      --body-font: Arial, Helvetica, sans-serif;
+      --ink: #191919;
+    }
+
+    [data-theme="ats"] #resume {
+      font-size: 14px;
+      line-height: 1.45;
+      box-shadow: none;
+    }
+
+    #resume .ats-headline { font-size: 1.2em; font-weight: bold; }
+    #resume .ats-contact { font-size: 0.9em; overflow-wrap: anywhere; }
+    .ats-contact a { color: inherit; }
+
+    .ats-section { margin-top: 1.25em; }
+    .ats-section h2 {
+      font-size: 1.1em;
+      border-bottom: 1px solid #999;
+      padding-bottom: 0.2em;
+      margin-bottom: 0.45em;
+    }
+
+    .ats-section h3 { font-size: 1.1em; }
+    .ats-section h4 { font-size: 1em; margin-top: 0.6em; }
+    .ats-section p + p, .ats-section article + article { margin-top: 0.75em; }
+    .ats-section ul { margin: 0.35em 0; padding-left: 1.2em; }
+    .ats-section li { margin-bottom: 0.2em; }
+    .ats-section .technologies { font-size: 0.95em; }
+    .ats-section .role, .ats-section h2, .ats-section h4 { break-after: avoid; }
+    .ats-section .role, .ats-section li, .ats-section p { break-inside: avoid; }
+    .ats-section .technologies { break-before: avoid; }
+
+    @media print {
+      [data-theme="ats"] #resume { font-size: 10pt; line-height: 1.27; }
+    }
+
     @page {
       size: A4;
       margin: 14mm 12mm;
@@ -1184,6 +1220,7 @@
     <span id="toolbar-title">Guillermo Salas - Resume</span>
     <div class="toolbar-right">
       <select id="theme-select" class="theme-select" onchange="applyTheme(this.value)">
+        <option value="ats">ATS</option>
         <option value="ledger">Ledger</option>
         <option value="carbon">Carbon Edge</option>
         <option value="executive">Executive Edge</option>
@@ -1211,11 +1248,11 @@
   </div>
 
   <nav id="section-nav" aria-label="Resume sections">
-    <a href="#section-summary">Profile</a>
+    <a href="#section-summary">Summary</a>
     <a href="#section-experience">Experience</a>
     <a href="#section-skills">Skills</a>
     <a href="#section-education">Education</a>
-    <a href="#section-certifications">Certs</a>
+    <a href="#section-certifications">Certifications</a>
     <a href="#section-ai">AI Practice</a>
   </nav>
 
@@ -1229,6 +1266,7 @@
     // -- Theme system --------------------------------------------------------------
 
     const THEMES = {
+      ats: { name: 'ATS', attr: 'ats' },
       carbon: {
         name: 'Carbon Edge',
         attr: 'carbon',
@@ -1267,15 +1305,17 @@
       }
     };
 
-    let currentTheme = 'ledger';
+    let currentTheme = 'ats';
 
     function applyTheme(key) {
       if (!THEMES[key]) return;
       currentTheme = key;
       const t = THEMES[key];
       document.documentElement.setAttribute('data-theme', t.attr);
-      document.getElementById('gfonts-link').href = t.fonts;
-      localStorage.setItem('resume-theme', key);
+      const fonts = document.getElementById('gfonts-link');
+      if (t.fonts) fonts.href = t.fonts;
+      else fonts.removeAttribute('href');
+      localStorage.setItem('executive-resume-theme', key);
       const sel = document.getElementById('theme-select');
       if (sel) sel.value = key;
       // Ledger is a structural layout (date rail, tag lines), not just a
@@ -1338,8 +1378,68 @@
       initSectionNav();
     }
 
+    function renderATS(r) {
+      const section = (id, label, body) => `
+        <section class="ats-section" id="section-${id}">
+          <h2>${label}</h2>
+          ${body}
+        </section>`;
+      const technologies = tags => tags?.length
+        ? `<p class="technologies">Technologies: ${tags.join(', ')}</p>` : '';
+      const list = items => `<ul>${items.map(item => `<li>${item}</li>`).join('')}</ul>`;
+      const jobs = r.jobs.map((job, index) => {
+        const firstEarly = job.careerStage === 'early' && r.jobs[index - 1]?.careerStage !== 'early';
+        const intro = firstEarly ? `
+          <div class="role">
+            <h3>${r.earlyCareer.company}</h3>
+            <div>${r.earlyCareer.title}</div>
+            <div>${r.earlyCareer.period}</div>
+          </div>` : '';
+        const groups = [];
+        for (const text of job.bullets) {
+          if (text.startsWith('##')) {
+            groups.push({ heading: text.slice(2).trim(), items: [] });
+          } else {
+            if (!groups.length) groups.push({ items: [] });
+            groups.at(-1).items.push(text);
+          }
+        }
+        return `
+          <article>
+            ${intro}
+            <div class="role">
+              <h3>${job.company}</h3>
+              <strong>${job.title}</strong>
+              <div>${job.period}</div>
+            </div>
+            ${groups.map(g => (g.heading ? `<h4>${g.heading}</h4>` : '') + list(g.items)).join('')}
+            ${technologies(job.tags)}
+          </article>`;
+      }).join('');
+      const skills = r.skills.map(group =>
+        `<h4>${group.category}</h4><p>${group.items.join(', ')}</p>`).join('');
+      const certs = r.certGroups.flatMap(g => g.items.map(item => `${item} - ${g.label}`));
+      const contact = r.contact.slice();
+      contact[3] = `<a href="${r.linkedinUrl}">${contact[3]}</a>`;
+      return `
+        <h1>${r.name}</h1>
+        <p class="ats-headline">${r.headline}</p>
+        <p class="ats-contact">${contact.join(' | ')}</p>
+        ${section('summary', 'SUMMARY', r.summary.split(/\n\n+/).map(p => `<p>${p}</p>`).join(''))}
+        ${section('experience', 'EXPERIENCE', jobs + technologies(r.earlyCareer?.tags))}
+        ${section('skills', 'SKILLS', skills)}
+        ${section('education', 'EDUCATION', r.education.map(e => `<p>${ResumeExport.educationLine(e)}</p>`).join(''))}
+        ${section('certifications', 'CERTIFICATIONS', list(certs))}
+        ${section('ai', 'AI PRACTICE', `<p>${r.extra.intro}</p>` + list(r.extra.bullets))}
+      `;
+    }
+
     function render(d) {
       const resume = document.getElementById('resume');
+      if (currentTheme === 'ats') {
+        resume.innerHTML = renderATS(ResumeExport.prepare(d));
+        return;
+      }
       resume.innerHTML = `
     ${renderHeader(d.meta)}
     ${renderSummary(d.summary)}
@@ -1356,7 +1456,7 @@
     <div id="header">
       <div id="header-left">
         <h1>${m.name}</h1>
-        <div class="title-tag">${m.title}</div>
+        <div class="title-tag">${m.alternateTitle || m.title}</div>
       </div>
       <div id="header-right">
         <div>${m.email}</div>
@@ -1587,9 +1687,7 @@
     }
 
     // -- PDF / TXT / XML export ------------------------------------------------
-    // All downloads are ATS-optimized and generated by resume-export.js:
-    // linear single-column layout, one role per company (subsections stay
-    // bullet lines), certifications as flat "Name - Issuer" lines.
+    // Downloads use the shared exporter regardless of the selected screen theme.
 
     function downloadPDF() {
       ResumeExport.downloadPDF(RESUME_DATA, { variant: 'executive' });
@@ -2029,7 +2127,7 @@
     };
 
     // -- Boot ----------------------------------------------------------------------
-    applyTheme(localStorage.getItem('resume-theme') || 'ledger');
+    applyTheme(localStorage.getItem('executive-resume-theme') || 'ats');
     loadResume();
   </script>
 </body>

@@ -8,21 +8,9 @@
  *
  * opts: { variant: 'executive' | 'builder' }
  *
- * Design rules (ATS / Workday importer safety):
- * - Experience descriptions contain achievements and a narrative promotion-
- *   progression bullet (phrased without parenthetical date ranges so ATS
- *   parsers cannot mistake it for a separate job entry). Editorial subsection
- *   labels (## headings) are omitted because they are visual, not content.
- * - The synthetic "Early Career" rollup is expanded into its real employers,
- *   titles, dates, and descriptions under a distinct early-career section.
- * - Exported titles and descriptions exclude characters rejected by Workday:
- *   square/curly brackets, angle brackets, and forward slashes.
- * - Certifications are flat "Name - Issuer" lines. Issuer names (e.g.
- *   Microsoft) never appear on their own line, so they cannot be mistaken
- *   for employers or job titles.
- * - Standard section headings (SUMMARY, EXPERIENCE, SKILLS, CERTIFICATIONS,
- *   EDUCATION), plain uppercase, no letterspacing, strict top-to-bottom
- *   reading order, grayscale only.
+ * PDF and browser print retain source punctuation and job subheadings.
+ * TXT and XML omit editorial subheadings and normalize Workday-sensitive
+ * characters. All formats expand early career into real employment records.
  */
 window.ResumeExport = (function () {
   'use strict';
@@ -43,10 +31,7 @@ window.ResumeExport = (function () {
   function expandEarlyCareer(jobs) {
     return jobs.flatMap(job => {
       if (job.company !== 'Early Career') {
-        return [Object.assign({}, job, {
-          careerStage: 'current',
-          bullets: achievementBullets(job.bullets)
-        })];
+        return [{ ...job, careerStage: 'current' }];
       }
 
       return job.bullets.map(line => {
@@ -95,11 +80,12 @@ window.ResumeExport = (function () {
     return Object.assign({}, r, {
       headline: safe(r.headline),
       summary: safe(r.summary),
+      earlyCareer: r.earlyCareer && { tags: r.earlyCareer.tags.map(safe) },
       jobs: r.jobs.map(job => Object.assign({}, job, {
         company: safe(job.company),
         title: stripTitleCommas(job.title),
         tags: (job.tags || []).map(safe),
-        bullets: job.bullets.map(safe)
+        bullets: achievementBullets(job.bullets).map(safe)
       })),
       skills: r.skills.map(group => ({
         category: safe(group.category),
@@ -126,6 +112,10 @@ window.ResumeExport = (function () {
   }
 
   function normalize(data, variant) {
+    return sanitizeAtsResume(prepare(data, variant));
+  }
+
+  function prepare(data, variant = 'executive') {
     const m = data.meta;
     const base = {
       name: m.name,
@@ -136,7 +126,7 @@ window.ResumeExport = (function () {
 
     if (variant === 'builder') {
       const b = data.builderResume;
-      return sanitizeAtsResume(Object.assign(base, {
+      return Object.assign(base, {
         variant,
         fileBase: 'Guillermo_Salas_Resume_Builder',
         headline: b.headline || m.title,
@@ -159,15 +149,16 @@ window.ResumeExport = (function () {
           ],
           note: b.executiveScaleNote || null
         } : null
-      }));
+      });
     }
 
-    return sanitizeAtsResume(Object.assign(base, {
+    return Object.assign(base, {
       variant: 'executive',
       fileBase: 'Guillermo_Salas_Resume',
       headline: m.title,
       summary: data.summary,
       jobs: expandEarlyCareer(data.experience),
+      earlyCareer: data.experience.find(job => job.company === 'Early Career'),
       skills: data.skills,
       // Executive certs are grouped by issuer (Microsoft, Oracle, ...).
       // Issuer names must be inlined per line, never on their own line.
@@ -175,11 +166,11 @@ window.ResumeExport = (function () {
         label: c.issuer, items: c.items, inlineIssuer: true
       })),
       extra: data.aiPractitioner ? {
-        title: data.aiPractitioner.title || 'AI Practice',
+        title: 'AI Practice',
         intro: data.aiPractitioner.intro || null,
         bullets: data.aiPractitioner.bullets || []
       } : null
-    }));
+    });
   }
 
   function educationLine(e) {
@@ -227,12 +218,13 @@ window.ResumeExport = (function () {
       } else if (i > 0) {
         out.push('');
       }
-      out.push(j.company + ' | ' + j.period);
-      out.push(j.title);
+      out.push(j.company, j.title, j.period);
       j.bullets.forEach(b => {
         out.push('  - ' + b);
       });
+      if (j.tags?.length) out.push('Technologies: ' + j.tags.join(', '));
     });
+    if (r.earlyCareer?.tags.length) out.push('Technologies: ' + r.earlyCareer.tags.join(', '));
 
     out.push(...sectionTXT('Skills'));
     r.skills.forEach(sg => {
@@ -430,7 +422,7 @@ window.ResumeExport = (function () {
 
   function buildPDF(r) {
     const { jsPDF } = window.jspdf;
-    const doc = new jsPDF({ unit: 'pt', format: 'letter' });
+    const doc = new jsPDF({ unit: 'pt', format: 'letter', putOnlyUsedFonts: true });
     doc.setProperties({
       title: r.name + ' - Resume',
       author: r.name,
@@ -438,12 +430,12 @@ window.ResumeExport = (function () {
     });
 
     const PW = 612, PH = 792;
-    const ML = 54, MR = 54, MT = 50, MB = 50;
+    const ML = 48, MR = 48, MT = 38, MB = 38;
     const BODY_W = PW - ML - MR;
     const BULLET_INDENT = 12;
 
     // Grayscale only - maximum parser and print compatibility.
-    const INK = '#111111', INKL = '#333333', INKM = '#555555', RULE = '#999999';
+    const INK = '#111111', INKL = '#333333', RULE = '#999999';
     const h2r = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
     const tc = h => doc.setTextColor(...h2r(h));
     const dc = h => doc.setDrawColor(...h2r(h));
@@ -464,149 +456,113 @@ window.ResumeExport = (function () {
       doc.internal.write('EMC');
     };
 
-    const writeWrapped = (text, width, opts) => {
-      const o = Object.assign({ font: 'helvetica', style: 'normal', size: 9.5, color: INKL, lineH: 13, x: ML }, opts || {});
-      doc.setFont(o.font, o.style); doc.setFontSize(o.size); tc(o.color);
-      const lines = doc.splitTextToSize(text, width);
-      need(lines.length * o.lineH);
-      withActualText(text, () => {
-        lines.forEach((l, i) => doc.text(l, o.x, y + o.size + i * o.lineH - 1));
-      });
-      y += lines.length * o.lineH;
-    };
-
-    const heading = (text) => {
-      need(34);
-      y += 10;
-      doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5); tc(INK);
-      doc.text(text.toUpperCase(), ML, y + 10);
-      y += 15;
-      dc(RULE); doc.setLineWidth(0.75);
-      doc.line(ML, y, PW - MR, y);
-      y += 7;
-    };
-
-    // -- Header
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(20); tc(INK);
-    doc.text(r.name, ML, y + 20);
-    y += 26;
-
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(10); tc(INKL);
-    const headlineLines = doc.splitTextToSize(r.headline, BODY_W);
-    headlineLines.forEach((l, i) => doc.text(l, ML, y + 9 + i * 12));
-    y += headlineLines.length * 12 + 2;
-
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(9); tc(INKM);
-    const contactLines = doc.splitTextToSize(r.contact.join('  |  '), BODY_W);
-    contactLines.forEach((l, i) => doc.text(l, ML, y + 9 + i * 12));
-    y += contactLines.length * 12 + 4;
-
-    dc(INK); doc.setLineWidth(1.2); doc.line(ML, y, PW - MR, y);
-    y += 6;
-
-    // -- Summary
-    heading('Summary');
-    writeWrapped(r.summary, BODY_W);
-    y += 4;
-
-    // -- Experience
-    heading('Experience');
-    let careerStage = 'current';
-    r.jobs.forEach((job, idx) => {
-      if (job.careerStage === 'early' && careerStage !== 'early') {
-        heading('Early Career');
-        careerStage = 'early';
-      } else if (idx > 0) {
-        y += 9;
-      }
-
-      // Line 1: company (bold, left) + period (right) on one baseline -
-      // the adjacency parsers key on. Company wraps if it is long.
-      doc.setFont('helvetica', 'bold'); doc.setFontSize(11); tc(INK);
-      const periodW = doc.getTextWidth(job.period);
-      const companyLines = doc.splitTextToSize(job.company, BODY_W - periodW - 16);
-      const titleLines = doc.splitTextToSize(job.title, BODY_W);
-      const firstBulletLines = job.bullets.length
-        ? doc.splitTextToSize(job.bullets[0], BODY_W - BULLET_INDENT)
-        : [];
-      const headerHeight = companyLines.length * 13 + 2 + titleLines.length * 12 + 3;
-      const firstBulletHeight = firstBulletLines.length * 13 + (firstBulletLines.length ? 1 : 0);
-      // Never orphan an employer/title block at the bottom of a page. At
-      // least the first achievement must remain attached to the job header.
-      need(headerHeight + firstBulletHeight);
-
-      withActualText(job.company + ' | ' + job.period + '\n' + job.title, () => {
-        companyLines.forEach((l, i) => doc.text(l, ML, y + 10 + i * 13));
-        doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); tc(INKM);
-        doc.text(job.period, PW - MR, y + 10, { align: 'right' });
-        y += companyLines.length * 13 + 2;
-
-        // Line 2: title
-        doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); tc(INKL);
-        titleLines.forEach((l, i) => doc.text(l, ML, y + 9 + i * 12));
-      });
-      y += titleLines.length * 12 + 3;
-
-      job.bullets.forEach(b => {
-        doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); tc(INKL);
-        const lines = doc.splitTextToSize(b, BODY_W - BULLET_INDENT);
-        need(lines.length * 13);
-        withActualText('- ' + b, () => {
-          tc(INKM); doc.text('-', ML, y + 9);
-          tc(INKL);
-          lines.forEach((ln, li) => doc.text(ln, ML + BULLET_INDENT, y + 9 + li * 13));
-        });
-        y += lines.length * 13 + 1;
-      });
-      y += 2;
-    });
-
-    // -- Skills
-    heading('Skills');
-    r.skills.forEach(sg => {
-      doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5); tc(INK);
-      const label = sg.category + ': ';
-      const labelW = doc.getTextWidth(label);
-      need(14);
-      doc.text(label, ML, y + 9);
-      doc.setFont('helvetica', 'normal'); tc(INKL);
-      const first = doc.splitTextToSize(sg.items.join(', '), BODY_W - labelW);
-      doc.text(first[0], ML + labelW, y + 9);
-      const restLines = first.slice(1);
-      restLines.forEach((ln, i) => doc.text(ln, ML, y + 9 + (i + 1) * 13));
-      y += (restLines.length + 1) * 13 + 2;
-    });
-    y += 2;
-
-    // -- Education
-    if (r.education.length) {
-      heading('Education');
-      r.education.forEach(e => {
-        writeWrapped(educationLine(e), BODY_W);
-        y += 2;
+    // Measure with the same font and width used for drawing. Keep headings
+    // with the following content and never split an achievement or skill list.
+    const blocks = [];
+    function paragraph(text, options = {}) {
+      const { size = 10, bold = false, bullet = false, before = 0, after = 2,
+        keepNext = false, rule = false, color = INKL } = options;
+      const style = bold ? 'bold' : 'normal';
+      const indent = bullet ? BULLET_INDENT : 0;
+      const lineH = size * 1.27;
+      doc.setFont('helvetica', style);
+      doc.setFontSize(size);
+      const lines = doc.splitTextToSize(text, BODY_W - indent);
+      const height = before + lines.length * lineH + after;
+      blocks.push({
+        height, keepNext,
+        draw() {
+          y += before;
+          doc.setFont('helvetica', style);
+          doc.setFontSize(size);
+          tc(color);
+          withActualText((bullet ? '- ' : '') + text, () => {
+            if (bullet) doc.text('-', ML, y + size);
+            lines.forEach((line, i) => doc.text(line, ML + indent, y + size + i * lineH));
+          });
+          y += lines.length * lineH;
+          if (rule) {
+            dc(RULE);
+            doc.setLineWidth(0.65);
+            doc.line(ML, y + 2, PW - MR, y + 2);
+          }
+          y += after;
+        }
       });
     }
 
-    // -- Certifications: flat "Name - Issuer" lines only.
-    heading('Certifications');
-    r.certGroups.forEach((g, gi) => {
-      if (!g.inlineIssuer && r.certGroups.length > 1) {
-        if (gi > 0) y += 4;
-        need(16);
-        doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5); tc(INK);
-        doc.text(g.label + ':', ML, y + 9);
-        y += 14;
-      }
-      g.items.forEach(item => {
-        doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); tc(INKL);
-        const lines = doc.splitTextToSize(certLine(g, item), BODY_W - BULLET_INDENT);
-        need(lines.length * 13);
-        tc(INKM); doc.text('-', ML, y + 9);
-        tc(INKL);
-        lines.forEach((ln, li) => doc.text(ln, ML + BULLET_INDENT, y + 9 + li * 13));
-        y += lines.length * 13 + 1;
+    function heading(text) {
+      paragraph(text.toUpperCase(), {
+        size: 11, bold: true, color: INK, before: 9, after: 7, rule: true, keepNext: true
       });
+    }
+
+    function technologies(tags) {
+      if (tags?.length) paragraph('Technologies: ' + tags.join(', '), { size: 9.5, before: 2 });
+    }
+
+    paragraph(r.name, { size: 20, bold: true, color: INK });
+    paragraph(r.headline, { size: 12, bold: true });
+    paragraph(r.contact.join(' | '), { size: 9 });
+
+    heading('Summary');
+    r.summary.split(/\n\n+/).forEach(p => paragraph(p, { after: 5 }));
+
+    heading('Experience');
+    r.jobs.forEach((job, index) => {
+      const firstEarly = job.careerStage === 'early' && r.jobs[index - 1]?.careerStage !== 'early';
+      const lastEarly = job.careerStage === 'early' && r.jobs[index + 1]?.careerStage !== 'early';
+      if (firstEarly) paragraph(r.earlyCareer.company, { bold: true, before: 8, keepNext: true });
+      paragraph(job.company, { size: 11, bold: true, color: INK, before: index && !firstEarly ? 9 : 0, keepNext: true });
+      paragraph(job.title, { bold: true, keepNext: true });
+      paragraph(job.period, { size: 9.5, after: 4, keepNext: true });
+      // Early-career tags describe the group as a whole, not each separate employer.
+      const tags = lastEarly ? r.earlyCareer.tags : job.tags;
+      job.bullets.forEach((text, i) => {
+        if (text.startsWith('##')) {
+          paragraph(text.slice(2).trim(), { bold: true, before: 3, keepNext: true });
+        } else {
+          paragraph(text, { bullet: true, keepNext: !!tags?.length && i === job.bullets.length - 1 });
+        }
+      });
+      technologies(tags);
     });
+
+    heading('Skills');
+    r.skills.forEach(group => {
+      paragraph(group.category, { bold: true, before: 4, keepNext: true });
+      paragraph(group.items.join(', '));
+    });
+
+    if (r.education.length) {
+      heading('Education');
+      r.education.forEach(e => paragraph(educationLine(e)));
+    }
+
+    heading('Certifications');
+    r.certGroups.forEach(group => {
+      if (!group.inlineIssuer) paragraph(group.label, { bold: true, keepNext: true });
+      group.items.forEach(item => paragraph(certLine(group, item), { bullet: true }));
+    });
+
+    if (r.extra) {
+      heading(r.extra.title);
+      if (r.extra.intro) paragraph(r.extra.intro, { after: 5 });
+      r.extra.bullets?.forEach(text => paragraph(text, { bullet: true }));
+      r.extra.blocks?.forEach(([label, text]) => {
+        paragraph(label, { bold: true, keepNext: true });
+        paragraph(text);
+      });
+      if (r.extra.note) paragraph(r.extra.note);
+    }
+
+    for (let i = 0; i < blocks.length;) {
+      let end = i;
+      let height = blocks[i].height;
+      while (blocks[end].keepNext && end + 1 < blocks.length) height += blocks[++end].height;
+      need(height);
+      while (i <= end) blocks[i++].draw();
+    }
 
     return doc;
   }
@@ -635,11 +591,11 @@ window.ResumeExport = (function () {
   }
 
   return {
+    prepare,
     educationLine,
     downloadPDF(data, opts) {
       if (!data) return;
-      const o = Object.assign({ variant: 'executive' }, opts);
-      const r = normalize(data, o.variant);
+      const r = prepare(data, opts?.variant);
       const btn = document.querySelector('#toolbar .btn-primary');
       withButton(btn, 'Generating...', () => {
         buildPDF(r).save(r.fileBase + '.pdf');
@@ -647,14 +603,12 @@ window.ResumeExport = (function () {
     },
     downloadTXT(data, opts) {
       if (!data) return;
-      const o = Object.assign({ variant: 'executive' }, opts);
-      const r = normalize(data, o.variant);
+      const r = normalize(data, opts?.variant);
       saveBlob(buildTXT(r), 'text/plain;charset=utf-8', r.fileBase + '.txt');
     },
     downloadXML(data, opts) {
       if (!data) return;
-      const o = Object.assign({ variant: 'executive' }, opts);
-      const r = normalize(data, o.variant);
+      const r = normalize(data, opts?.variant);
       saveBlob(buildXML(r), 'application/xml;charset=utf-8', r.fileBase + '.xml');
     },
     _test: { normalize, buildTXT, buildXML }

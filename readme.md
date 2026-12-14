@@ -56,40 +56,28 @@ time.
 
 ## Resume exports and templates
 
-Both resume pages (`resume.html` = executive variant, `resume-alt.html` =
-builder variant) share `resume-export.js` for downloads. All download formats
-are ATS-optimized for resume importers (Workday and similar):
+The executive resume uses the ATS theme by default. It shows the name,
+headline and contact line in the document body. Summary, Experience, Skills,
+Education, Certifications and AI Practice follow in one column. Other
+executive themes use the alternate headline. The builder resume defaults to
+Ledger. The pages save their theme preferences separately.
 
-- **PDF** - linear single-column layout, strict top-to-bottom reading order,
-  standard plain-caps section headings, and certifications as flat
-  `Name - Issuer` lines. ATS-only experience omits editorial subsection
-  labels and nested promotion timelines, both of which can look like extra
-  jobs to an importer. The synthetic `Early Career` rollup is expanded into
-  its five retained employer/title/date records under a distinct `EARLY
-  CAREER` section. Titles, descriptions, skills, and certification text
-  are normalized to exclude Workday-rejected characters (`[]{}<>/`).
-  Wrapped paragraphs carry semantic `ActualText` so compatible PDF readers
-  and importers receive one logical bullet instead of one line at a time.
-- **TXT** - the same structure as wrapped plain text with `SECTION` +
-  `=====` markers.
-- **XML** - HR-XML Resume (2.5 subset): one `EmployerOrg` per company with a
-  single `PositionHistory`, `LicensesAndCertifications`, `Qualifications`,
-  and non-standard sections preserved under `UserArea`.
-- **JSON** - the raw `resume-content.json` payload (not ATS-targeted).
+Both pages use `resume-export.js` for downloads. Education is always included
+when present in `resume-content.json`. Print uses the selected theme.
 
-Education is visible on both resume pages and is included in all exports
-when supplied in the data. Print uses the selected theme.
+* **PDF** uses Helvetica and preserves source punctuation, title commas,
+  technology names and role subheadings. Each employer, title and date range
+  has its own line. Early Career expands into five employment records with
+  one shared technology list. Each skill category has one paragraph.
+  PDF `ActualText` preserves each wrapped paragraph for text extraction.
+* **TXT** uses plain text with uppercase section labels and underlines.
+* **XML** uses HR-XML with one employment record per employer and additional
+  sections in `UserArea`.
+* **JSON** exports the original data.
 
-Templates: the theme selector controls real layouts, not just palettes.
-`Ledger` is a structural template (left date rail, `Title - Company`
-headlines, mono tech-tag line under each role) modeled on a modern engineer
-CV; it re-renders the page with theme-specific markup. Per-job `tags` arrays
-in `resume-content.json` feed the tag lines - keep them in sync in the
-embedded fallback data in both HTML files when editing content.
-
-`Ledger` is the default for new visitors on both pages, and is the first
-option in the theme selector. Existing visitors keep their previously chosen
-theme via `localStorage`.
+TXT and XML omit editorial job subheadings and retain the Workday character
+substitutions. Check the PDF locally with `pdftotext -layout` after changing
+content or pagination.
 
 ## Versioning
 
