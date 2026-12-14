@@ -77,9 +77,8 @@ are ATS-optimized for resume importers (Workday and similar):
   and non-standard sections preserved under `UserArea`.
 - **JSON** - the raw `resume-content.json` payload (not ATS-targeted).
 
-`includeEducation` (the owner-only education toggle) is honored by all three
-ATS formats. The Print button still produces the themed visual layout via the
-browser.
+Education is visible on both resume pages and is included in all exports
+when supplied in the data. Print uses the selected theme.
 
 Templates: the theme selector controls real layouts, not just palettes.
 `Ledger` is a structural template (left date rail, `Title - Company`
@@ -91,19 +90,6 @@ embedded fallback data in both HTML files when editing content.
 `Ledger` is the default for new visitors on both pages, and is the first
 option in the theme selector. Existing visitors keep their previously chosen
 theme via `localStorage`.
-
-## Resume owner controls
-
-The education section is intentionally excluded by default on resume pages. The visible education toggle is hidden from normal visitors to avoid drawing attention to it.
-
-To reveal the toggle for the current browser, visit either resume page with the owner flag once:
-
-```text
-/resume.html?owner=1
-/resume-alt.html?owner=1
-```
-
-The page stores `resume-owner-controls=1` in localStorage, then removes the query string from the address bar with `history.replaceState()`. This is only a discreet UI affordance, not access control; anyone inspecting static source can discover it. Use Worker-level auth or a protected route for anything that must be genuinely private.
 
 ## Versioning
 

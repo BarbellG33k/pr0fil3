@@ -14,7 +14,7 @@ const workdayForbidden = /[\[\]{}<>/]/;
 
 for (const variant of ["executive", "builder"]) {
   test(`${variant} ATS experience contains only real jobs and achievements`, () => {
-    const resume = normalize(data, variant, false);
+    const resume = normalize(data, variant);
     const jobText = resume.jobs.flatMap(job => job.bullets).join("\n");
 
     assert.equal(resume.jobs.some(job => job.company === "Early Career"), false);
@@ -55,10 +55,12 @@ for (const variant of ["executive", "builder"]) {
   });
 
   test(`${variant} ATS text and XML preserve job descriptions`, () => {
-    const resume = normalize(data, variant, false);
+    const resume = normalize(data, variant);
     const txt = buildTXT(resume);
     const xml = buildXML(resume);
 
+    assert.match(txt, /EDUCATION\n=+\n\nBS, Computer Engineering, UNE, Caracas, Venezuela, 1994/);
+    assert.ok(xml.includes("<EducationHistory>"));
     assert.equal((xml.match(/<EmployerOrg>/g) || []).length, resume.jobs.length);
     assert.equal((xml.match(/<Description>/g) || []).length, resume.jobs.length);
     assert.equal(txt.includes("Role Progression"), false);

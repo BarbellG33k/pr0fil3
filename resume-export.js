@@ -6,7 +6,7 @@
  *   downloadTXT(data, opts)  - plain-text resume with explicit section markers
  *   downloadXML(data, opts)  - HR-XML Resume (2.5 subset) document
  *
- * opts: { variant: 'executive' | 'builder', includeEducation: boolean }
+ * opts: { variant: 'executive' | 'builder' }
  *
  * Design rules (ATS / Workday importer safety):
  * - Experience descriptions contain achievements and a narrative promotion-
@@ -125,13 +125,13 @@ window.ResumeExport = (function () {
     });
   }
 
-  function normalize(data, variant, includeEducation) {
+  function normalize(data, variant) {
     const m = data.meta;
     const base = {
       name: m.name,
       contact: [m.email, m.phone, m.location, m.linkedin],
       linkedinUrl: m.linkedinUrl,
-      education: includeEducation && data.education ? data.education : []
+      education: data.education || []
     };
 
     if (variant === 'builder') {
@@ -180,6 +180,10 @@ window.ResumeExport = (function () {
         bullets: data.aiPractitioner.bullets || []
       } : null
     }));
+  }
+
+  function educationLine(e) {
+    return [e.degree, e.institution, e.location, e.year].join(', ');
   }
 
   function certLine(group, item) {
@@ -240,7 +244,7 @@ window.ResumeExport = (function () {
     if (r.education.length) {
       out.push(...sectionTXT('Education'));
       r.education.forEach(e => {
-        out.push(e.degree + ' - ' + e.institution + ', ' + e.location + ', ' + e.year);
+        out.push(educationLine(e));
       });
     }
 
@@ -574,11 +578,11 @@ window.ResumeExport = (function () {
     });
     y += 2;
 
-    // -- Education (only when owner enables it)
+    // -- Education
     if (r.education.length) {
       heading('Education');
       r.education.forEach(e => {
-        writeWrapped(e.degree + ' - ' + e.institution + ', ' + e.location + ', ' + e.year, BODY_W);
+        writeWrapped(educationLine(e), BODY_W);
         y += 2;
       });
     }
@@ -631,10 +635,11 @@ window.ResumeExport = (function () {
   }
 
   return {
+    educationLine,
     downloadPDF(data, opts) {
       if (!data) return;
-      const o = Object.assign({ variant: 'executive', includeEducation: false }, opts);
-      const r = normalize(data, o.variant, o.includeEducation);
+      const o = Object.assign({ variant: 'executive' }, opts);
+      const r = normalize(data, o.variant);
       const btn = document.querySelector('#toolbar .btn-primary');
       withButton(btn, 'Generating...', () => {
         buildPDF(r).save(r.fileBase + '.pdf');
@@ -642,14 +647,14 @@ window.ResumeExport = (function () {
     },
     downloadTXT(data, opts) {
       if (!data) return;
-      const o = Object.assign({ variant: 'executive', includeEducation: false }, opts);
-      const r = normalize(data, o.variant, o.includeEducation);
+      const o = Object.assign({ variant: 'executive' }, opts);
+      const r = normalize(data, o.variant);
       saveBlob(buildTXT(r), 'text/plain;charset=utf-8', r.fileBase + '.txt');
     },
     downloadXML(data, opts) {
       if (!data) return;
-      const o = Object.assign({ variant: 'executive', includeEducation: false }, opts);
-      const r = normalize(data, o.variant, o.includeEducation);
+      const o = Object.assign({ variant: 'executive' }, opts);
+      const r = normalize(data, o.variant);
       saveBlob(buildXML(r), 'application/xml;charset=utf-8', r.fileBase + '.xml');
     },
     _test: { normalize, buildTXT, buildXML }
