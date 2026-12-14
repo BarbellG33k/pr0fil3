@@ -15,7 +15,9 @@
  *     hooks with [data-pc="..."] attributes:
  *       data-pc="tagline" -> textContent of data.hero.tagline
  *       data-pc="bio"     -> textContent of data.summary
- *       data-pc="cards"   -> renders filtered case-study cards
+ *       data-pc="cards"   -> renders filtered case-study cards, grouped
+ *                            when data.caseStudyGroups is supplied
+ *       data-pc="outcomes" -> renders data.selectedOutcomes when present
  *
  *   Card filtering: each card declares which portfolio variants it
  *   appears on via a "variants" array; the loader filters by the
@@ -53,36 +55,141 @@ window.PortfolioContent = (function () {
     return url.replace(/\.html$/, '-' + variant + '.html');
   }
 
+  function isDashboard(variant) {
+    return variant === 'cipher' || variant === 'ember' || variant === 'apex';
+  }
+
+  const DASHBOARD_STYLES = {
+    heading: 'font-bold text-white',
+    muted: 'text-dashboard-muted',
+    border: 'border-dashboard-border',
+    accent: 'text-dashboard-accent',
+  };
+  const EDITORIAL_STYLES = {
+    heading: 'font-headline font-semibold text-primary-container',
+    muted: 'text-on-surface-variant',
+    border: 'border-outline-variant/50',
+    accent: 'text-secondary',
+  };
+
   // Per-variant card templates matching existing per-variant styling.
-  function renderCardHtml(c, variant) {
+  function renderCardHtml(c, variant, heading = 'h4') {
     const href = esc(caseStudyUrl(c.url, variant));
     if (variant === 'cipher' || variant === 'ember') {
       return `<a class="stat-card block hover:border-dashboard-accent/60 transition-colors" href="${href}">`
         + `<div class="text-[9px] font-mono text-dashboard-accent uppercase mb-2">${esc(c.category)}</div>`
-        + `<h4 class="text-base font-bold text-white mb-2">${esc(c.title)}</h4>`
+        + `<${heading} class="text-base font-bold text-white mb-2">${esc(c.title)}</${heading}>`
         + `<p class="text-xs text-dashboard-muted leading-relaxed">${esc(c.tagline)}</p>`
         + '</a>';
     }
     if (variant === 'apex') {
       return `<a class="stat-card block" href="${href}">`
         + `<div class="text-[9px] font-mono text-dashboard-accent uppercase mb-2">${esc(c.category)}</div>`
-        + `<h4 class="text-base font-bold text-white mb-2">${esc(c.title)}</h4>`
+        + `<${heading} class="text-base font-bold text-white mb-2">${esc(c.title)}</${heading}>`
         + `<p class="text-xs text-dashboard-muted leading-relaxed">${esc(c.tagline)}</p>`
         + '</a>';
     }
     if (variant === 'nova') {
       return `<a class="bg-white p-8 editorial-shadow border border-outline-variant/30 block hover:border-secondary/40 transition-colors" href="${href}">`
         + `<div class="text-[10px] font-label uppercase tracking-widest text-secondary mb-2">${esc(c.category)}</div>`
-        + `<h4 class="text-xl font-headline font-semibold text-primary-container mb-2">${esc(c.title)}</h4>`
+        + `<${heading} class="text-xl font-headline font-semibold text-primary-container mb-2">${esc(c.title)}</${heading}>`
         + `<p class="text-sm text-on-surface-variant leading-relaxed">${esc(c.tagline)}</p>`
         + '</a>';
     }
     // herald (default) - editorial card with rounded corners.
     return `<a class="bg-white p-6 rounded-xl editorial-shadow border border-outline-variant/30 block hover:border-secondary/40 transition-colors" href="${href}">`
       + `<div class="text-[10px] font-label uppercase tracking-widest text-secondary mb-2">${esc(c.category)}</div>`
-      + `<h4 class="text-lg font-headline font-medium text-primary-container mb-2">${esc(c.title)}</h4>`
+      + `<${heading} class="text-lg font-headline font-medium text-primary-container mb-2">${esc(c.title)}</${heading}>`
       + `<p class="text-sm text-on-surface-variant leading-relaxed">${esc(c.tagline)}</p>`
       + '</a>';
+  }
+
+  function groupCards(cards, groups) {
+    const destinations = new Map();
+    const sections = [];
+
+    function assignUrls(urls, entries) {
+      if (!Array.isArray(urls)) return;
+      for (const url of urls) {
+        if (!destinations.has(url)) destinations.set(url, entries);
+      }
+    }
+
+    for (const group of groups) {
+      if (!group || typeof group.title !== 'string' || !group.title.trim()) continue;
+      const section = { title: group.title, umbrella: group.umbrella, cards: [], members: [] };
+      sections.push(section);
+      // The first path owns the URL. Within that path, an umbrella entry wins.
+      assignUrls(group.umbrella?.members, section.members);
+      assignUrls(group.cards, section.cards);
+    }
+
+    const other = { title: 'More case studies', cards: [], members: [] };
+    const seen = new Set();
+    for (const card of cards) {
+      if (seen.has(card.url)) continue;
+      seen.add(card.url);
+      const entries = destinations.get(card.url) || other.cards;
+      entries.push(card);
+    }
+    sections.push(other);
+    return sections.filter((section) => section.cards.length || section.members.length);
+  }
+
+  function renderUmbrellaHtml(umbrella, members, variant, heading, styles) {
+    const links = members.map(function (card) {
+      return '<li>'
+        + `<a class="text-sm font-medium underline underline-offset-4 ${styles.accent}" href="${esc(caseStudyUrl(card.url, variant))}">${esc(card.title)}</a>`
+        + `<p class="text-sm leading-relaxed ${styles.muted}">${esc(card.tagline)}</p>`
+        + '</li>';
+    }).join('');
+    return `<div class="border-l-2 ${styles.border} pl-4 py-2">`
+      + `<${heading} class="text-lg ${styles.heading}">${esc(umbrella.title)}</${heading}>`
+      + `<p class="mt-1 text-sm leading-relaxed ${styles.muted}">${esc(umbrella.tagline)}</p>`
+      + `<ul class="mt-3 grid gap-3 sm:grid-cols-2" role="list">${links}</ul>`
+      + '</div>';
+  }
+
+  function renderGroupedCardsHtml(cards, groups, variant) {
+    const dashboard = isDashboard(variant);
+    const styles = dashboard ? DASHBOARD_STYLES : EDITORIAL_STYLES;
+    const heading = variant === 'nova' ? 'h4' : 'h3';
+    const subheading = variant === 'nova' ? 'h5' : 'h4';
+    const grid = variant === 'nova' ? 'md:grid-cols-3 gap-6'
+      : `md:grid-cols-2 lg:grid-cols-3 ${dashboard ? 'gap-4' : 'gap-6'}`;
+
+    return groupCards(cards, groups).map(function (section) {
+      const cardGrid = section.cards.length
+        ? `<div class="grid grid-cols-1 ${grid}">${section.cards.map((card) => renderCardHtml(card, variant, subheading)).join('')}</div>`
+        : '';
+      const umbrella = section.members.length
+        ? renderUmbrellaHtml(section.umbrella, section.members, variant, subheading, styles)
+        : '';
+      return '<section class="col-span-full space-y-4">'
+        + `<${heading} class="text-xl ${styles.heading}">${esc(section.title)}</${heading}>`
+        + cardGrid + umbrella + '</section>';
+    }).join('');
+  }
+
+  function renderOutcomesHtml(outcomes, variant) {
+    if (!Array.isArray(outcomes)) return '';
+    const items = outcomes.filter((item) => item && [item.value, item.label, item.timeframe]
+      .every((field) => typeof field === 'string' && field.trim()));
+    if (!items.length) return '';
+
+    const styles = isDashboard(variant) ? DASHBOARD_STYLES : EDITORIAL_STYLES;
+    const list = items.map(function (item) {
+      const context = item.context ? `<p class="mt-1 text-sm ${styles.muted}">${esc(item.context)}</p>` : '';
+      return '<li class="max-w-md">'
+        + `<p class="text-xl font-semibold ${styles.accent}">${esc(item.value)}</p>`
+        + `<p class="text-sm ${styles.heading}">${esc(item.label)}</p>`
+        + `<p class="mt-1 text-sm ${styles.muted}">${esc(item.timeframe)}</p>`
+        + context + '</li>';
+    }).join('');
+    return `<section class="border-y ${styles.border} py-4">`
+      + `<h2 class="mb-3 text-base ${styles.heading}">Selected outcomes</h2>`
+      + `<ul class="flex flex-wrap gap-x-10 gap-y-4" role="list">${list}</ul>`
+      + '</section>';
   }
 
   function hydrate() {
@@ -98,7 +205,15 @@ window.PortfolioContent = (function () {
       const cards = (data.caseStudyCards || []).filter(function (c) {
         return !c.variants || c.variants.indexOf(variant) !== -1 || variant === 'all';
       });
-      el.innerHTML = cards.map(function (c) { return renderCardHtml(c, variant); }).join('');
+      const groups = data.caseStudyGroups;
+      el.innerHTML = Array.isArray(groups) && groups.length
+        ? renderGroupedCardsHtml(cards, groups, variant)
+        : cards.map(function (c) { return renderCardHtml(c, variant); }).join('');
+    });
+    document.querySelectorAll('[data-pc="outcomes"]').forEach(function (el) {
+      const html = renderOutcomesHtml(data.selectedOutcomes, currentVariant(el));
+      el.innerHTML = html;
+      el.hidden = !html;
     });
   }
 
