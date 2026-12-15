@@ -19,6 +19,8 @@
             --night: #14231f;
             --mint: #c7ddd3;
             --white: #fffdf8;
+            --content-max: 1176px;
+            --gutter: 32px;
         }
 
         * {
@@ -62,10 +64,13 @@
             top: 16px;
         }
 
+        /* The page gutter lives in the width, not in padding, so a section's
+           own vertical padding shorthand (e.g. "padding: 64px 0") can never
+           erase the side margins. */
         .shell {
-            margin: 0 auto;
-            max-width: 1240px;
-            padding: 0 32px;
+            margin-left: auto;
+            margin-right: auto;
+            width: min(var(--content-max), calc(100% - 2 * var(--gutter)));
         }
 
         .site-header {
@@ -472,8 +477,8 @@
         }
 
         @media (max-width: 800px) {
-            .shell {
-                padding: 0 22px;
+            :root {
+                --gutter: 22px;
             }
 
             .hero,
@@ -514,6 +519,10 @@
         }
 
         @media (max-width: 480px) {
+            :root {
+                --gutter: 18px;
+            }
+
             .site-header {
                 align-items: flex-start;
                 gap: 16px;
