@@ -13,3 +13,4 @@ worker.js
 package.json
 package-lock.json
 .gitignore
+design/

@@ -25,3 +25,4 @@ node_modules/
 .serena/
 sources/
 .orchestration/
+design/ea-blueprint/out/
