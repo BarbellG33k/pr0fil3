@@ -121,7 +121,8 @@ window.ResumeExport = (function () {
       name: m.name,
       contact: [m.email, m.phone, m.location, m.linkedin],
       linkedinUrl: m.linkedinUrl,
-      education: data.education || []
+      education: data.education || [],
+      credentialSources: data.credentialSources || []
     };
 
     if (variant === 'builder') {
@@ -248,6 +249,7 @@ window.ResumeExport = (function () {
         out.push('  - ' + certLine(g, item));
       });
     });
+    (r.credentialSources || []).forEach(x => out.push('  ' + x.label + ': ' + x.url));
 
     if (r.extra) {
       out.push(...sectionTXT(r.extra.title));
@@ -544,6 +546,7 @@ window.ResumeExport = (function () {
       if (!group.inlineIssuer) paragraph(group.label, { bold: true, keepNext: true });
       group.items.forEach(item => paragraph(certLine(group, item), { bullet: true }));
     });
+    (r.credentialSources || []).forEach(x => paragraph(x.label + ': ' + x.url));
 
     if (r.extra) {
       heading(r.extra.title);
