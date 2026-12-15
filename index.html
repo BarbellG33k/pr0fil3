@@ -19,6 +19,8 @@
             --night: #14231f;
             --mint: #c7ddd3;
             --white: #fffdf8;
+            --content-max: 1176px;
+            --gutter: 32px;
         }
 
         * {
@@ -62,10 +64,13 @@
             top: 16px;
         }
 
+        /* The page gutter lives in the width, not in padding, so a section's
+           own vertical padding shorthand (e.g. "padding: 64px 0") can never
+           erase the side margins. */
         .shell {
-            margin: 0 auto;
-            max-width: 1240px;
-            padding: 0 32px;
+            margin-left: auto;
+            margin-right: auto;
+            width: min(var(--content-max), calc(100% - 2 * var(--gutter)));
         }
 
         .site-header {
@@ -472,8 +477,8 @@
         }
 
         @media (max-width: 800px) {
-            .shell {
-                padding: 0 22px;
+            :root {
+                --gutter: 22px;
             }
 
             .hero,
@@ -514,6 +519,10 @@
         }
 
         @media (max-width: 480px) {
+            :root {
+                --gutter: 18px;
+            }
+
             .site-header {
                 align-items: flex-start;
                 gap: 16px;
@@ -601,7 +610,7 @@
                 </div>
             </div>
             <a class="principle-figure" href="enterprise-architecture-field-guide.html#section-02" aria-label="Open the blueprint for scale in the field guide">
-                <img src="/assets/ea-blueprint-for-scale.jpg" width="1672" height="941" loading="lazy" alt="Blueprint for scale: seven enterprise outcomes resting on six architecture domains: business capabilities, business processes, data and information, applications and platforms, technology, and risk, security and governance.">
+                <img src="/assets/ea-blueprint-schematic.png" width="1600" height="900" loading="lazy" alt="Enterprise architecture blueprint for scale: seven enterprise outcomes (business continuity, integration at scale, cost control, security and resilience, digital transformation, regulatory compliance, customer experience) rest on six architecture domains (business capabilities, business processes, data and information, applications and platforms, technology, and risk, security and governance), contrasted with what happens without enterprise design.">
                 <span>Six domains, seven outcomes, one enterprise.</span>
             </a>
         </section>
