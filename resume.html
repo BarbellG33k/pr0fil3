@@ -589,6 +589,9 @@
       margin-bottom: 3px;
     }
 
+    .cert-source { margin-top: 8px; font-size: 0.85em; }
+    .cert-source a { color: inherit; text-decoration: underline; }
+
     .cert-items {
       list-style: none;
     }
@@ -1429,7 +1432,7 @@
         ${section('experience', 'EXPERIENCE', jobs + technologies(r.earlyCareer?.tags))}
         ${section('skills', 'SKILLS', skills)}
         ${section('education', 'EDUCATION', r.education.map(e => `<p>${ResumeExport.educationLine(e)}</p>`).join(''))}
-        ${section('certifications', 'CERTIFICATIONS', list(certs))}
+        ${section('certifications', 'CERTIFICATIONS', list(certs) + (r.credentialSources || []).map(x => `<p>${x.label}: ${x.url}</p>`).join(''))}
         ${section('ai', 'AI PRACTICE', `<p>${r.extra.intro}</p>` + list(r.extra.bullets))}
       `;
     }
@@ -1446,7 +1449,7 @@
     ${renderExperience(d.experience)}
     ${renderSkills(d.skills)}
     ${renderEducation(d.education)}
-    ${renderCertifications(d.certifications)}
+    ${renderCertifications(d.certifications, d.credentialSources)}
     ${renderAIPractitioner(d.aiPractitioner)}
   `;
     }
@@ -1620,7 +1623,7 @@
   `;
     }
 
-    function renderCertifications(certs) {
+    function renderCertifications(certs, sources) {
       const groups = certs.map(c => `
     <div class="cert-group">
       <div class="cert-issuer">${c.issuer}</div>
@@ -1638,6 +1641,7 @@
       </div>
       <div class="section-body">
         ${groups}
+        ${(sources || []).map(x => `<p class="cert-source"><a href="${x.url}" target="_blank" rel="noopener noreferrer">${x.label}</a></p>`).join('')}
       </div>
     </div>
   `;
@@ -2017,6 +2021,42 @@
           ]
         },
         {
+          "category": "Cloud & Data Credential Skills (Credly)",
+          "items": [
+            "Azure",
+            "Azure Active Directory",
+            "Azure Administrator",
+            "Azure Data Analyst",
+            "Azure Data Engineer",
+            "Azure Database Administrator",
+            "Azure App Service",
+            "Azure Cosmos DB",
+            "Azure Databricks",
+            "Azure Load Balancer",
+            "Azure SQL Database",
+            "Azure Storage",
+            "Azure Synapse Analytics",
+            "Azure Virtual Machines",
+            "IBM Cloud",
+            "Cloud-native",
+            "Multicloud",
+            "Cloud Networking",
+            "Cloud Security",
+            "Cloud Storage",
+            "Virtualization",
+            "Virtual Networks",
+            "Multi-Factor Authentication",
+            "Privileged Identity Management",
+            "Secure Identities",
+            "Data Analytics",
+            "Data Visualization",
+            "Power BI",
+            "PostgreSQL",
+            "MySQL",
+            "MariaDB"
+          ]
+        },
+        {
           "category": "Additional Technologies and Competencies",
           "items": [
             "Microsoft Azure",
@@ -2087,15 +2127,16 @@
         {
           "issuer": "Microsoft",
           "items": [
-            "Azure Administrator (AZ-104), 2022",
-            "Azure Data Fundamentals (DP-900)",
-            "Azure Fundamentals (AZ-900)"
+            "Azure Administrator (AZ-104), attained 2021, expired 2022",
+            "Azure Data Fundamentals (DP-900), 2022",
+            "Azure Fundamentals (AZ-900), 2021"
           ]
         },
         {
           "issuer": "IBM",
           "items": [
-            "Cloud-Native and Multicloud Applications"
+            "Cloud-Native and Multicloud Applications, 2022",
+            "IBM Cloud Essentials, 2022"
           ]
         },
         {
@@ -2113,6 +2154,13 @@
             "AWS Certified Solutions Architect - Associate (2021)"
           ],
           "note": "Legacy credential kept as career-history evidence, not a current active credential."
+        }
+      ],
+      "credentialSources": [
+        {
+          "label": "Verify on Credly",
+          "url": "https://www.credly.com/users/guillermo-salas/badges/credly",
+          "scope": "Microsoft Azure and IBM Cloud badges (Oracle, AWS and legacy Microsoft credentials are not issued through Credly)"
         }
       ],
       "aiPractitioner": {

@@ -21,6 +21,11 @@ for building engineering organizations in the age of agentic delivery.
 
 ## Repo guidance
 
+- Credly (`https://www.credly.com/users/guillermo-salas/badges/credly`) is the
+  source of record for badge-backed credentials (Microsoft Azure, IBM Cloud),
+  stored as `credentialSources` in `resume-content.json`. Oracle, AWS and legacy
+  Microsoft credentials are not on Credly. Re-check the profile (its
+  `badges.json` endpoint) when adding or renewing credentials.
 - Keep resume and portfolio content consistent across `resume-content.json`,
   `portfolio-content.json`, embedded fallback data in resume/portfolio HTML
   files, and static executive portfolio variants. `resume-content.json` owns
