@@ -2,6 +2,19 @@
 
 Static resume and portfolio site for Guillermo Salas, deployed via Cloudflare Workers and static assets.
 
+Guillermo also owns [Factor317](https://factor317.com/), his public application
+ideation and creation platform and bootstrapping holding identity. It is not a third
+party, but this site speaks in Guillermo's own voice and is not Factor317-branded
+(see `AGENTS.md`).
+
+## Field guides
+
+`enterprise-architecture-field-guide.html` ("Growth Without Architecture Is
+Expensive") is published as a founding-principle asset and linked from the
+landing page's "Founding principle" section. Its diagram lives in
+`assets/ea-blueprint-for-scale.jpg`. Section 00 frames the guide as the anchor
+for building engineering organizations in the age of agentic delivery.
+
 ## Repo guidance
 
 - Keep resume and portfolio content consistent across `resume-content.json`,

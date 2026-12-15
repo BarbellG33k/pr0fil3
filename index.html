@@ -257,6 +257,83 @@
             line-height: 1.55;
         }
 
+        .principle-section {
+            align-items: center;
+            border-top: 1px solid var(--ink);
+            display: grid;
+            gap: 48px;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+            padding: 64px 0 72px;
+        }
+
+        .principle-copy h2 {
+            font-size: clamp(34px, 4.2vw, 54px);
+            letter-spacing: -0.035em;
+            line-height: 1.02;
+            margin-bottom: 22px;
+        }
+
+        .principle-copy .lead {
+            font-family: 'Newsreader', serif;
+            font-size: clamp(20px, 2vw, 25px);
+            color: var(--ink);
+            line-height: 1.3;
+            margin-bottom: 16px;
+        }
+
+        .principle-copy p {
+            color: var(--muted);
+            font-size: 15px;
+            max-width: 640px;
+        }
+
+        .principle-points {
+            border-top: 1px solid var(--line);
+            list-style: none;
+            margin: 24px 0 28px;
+            max-width: 640px;
+            padding: 0;
+        }
+
+        .principle-points li {
+            border-bottom: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 14px;
+            padding: 11px 0;
+        }
+
+        .principle-points strong {
+            color: var(--ink);
+        }
+
+        .principle-figure {
+            background: var(--white);
+            border: 1px solid var(--line);
+            color: var(--muted);
+            display: block;
+            font-size: 12px;
+            padding: 10px;
+            text-decoration: none;
+            transition: transform 160ms ease, border-color 160ms ease;
+        }
+
+        .principle-figure:hover {
+            border-color: var(--accent-dark);
+            transform: translateY(-2px);
+        }
+
+        .principle-figure img {
+            display: block;
+            height: auto;
+            width: 100%;
+        }
+
+        .principle-figure span {
+            display: block;
+            letter-spacing: 0.04em;
+            padding: 10px 4px 2px;
+        }
+
         .paths-section {
             padding: 88px 0;
         }
@@ -407,6 +484,14 @@
 
             .hero {
                 gap: 36px;
+                padding-bottom: 48px;
+                padding-top: 48px;
+            }
+
+            .principle-section {
+                gap: 32px;
+                grid-template-columns: 1fr;
+                padding-bottom: 56px;
                 padding-top: 48px;
             }
 
@@ -497,6 +582,28 @@
                 <strong>Start with the work.</strong>
                 <p>Follow four portfolio paths, then open the case studies that match the leadership challenge you care about.</p>
             </aside>
+        </section>
+
+        <section class="principle-section shell" id="founding-principle" aria-labelledby="principle-title">
+            <div class="principle-copy">
+                <p class="eyebrow">Founding principle</p>
+                <h2 id="principle-title">Growth without architecture is expensive. Agentic delivery makes it expensive faster.</h2>
+                <p class="lead">I believe software organizations reach maturity, scale, security and consistency only on a deliberate architectural foundation. Agentic implementation does not change that. It raises the stakes.</p>
+                <p>When agents can generate a service in an afternoon, the constraint moves from implementation capacity to design integrity: boundaries, contracts, ownership and controls. Coherent architecture lets agents multiply good decisions. Without it, they multiply fragmentation at machine speed. This field guide is the anchor for how I build engineering organizations as we move toward hyper-productivity.</p>
+                <ul class="principle-points">
+                    <li><strong>Architecture is the context agents run on.</strong> Contracts, standards and decisions become guardrails, not shelfware.</li>
+                    <li><strong>Speed is earned through guardrails.</strong> Automated constraints replace approval queues.</li>
+                    <li><strong>People own decisions.</strong> Agents execute within explicit boundaries.</li>
+                </ul>
+                <div class="actions">
+                    <a class="button primary-cta" href="enterprise-architecture-field-guide.html">Read the field guide</a>
+                    <a class="button secondary-cta" href="enterprise-architecture-field-guide.html#section-00">Why it is my anchor</a>
+                </div>
+            </div>
+            <a class="principle-figure" href="enterprise-architecture-field-guide.html#section-02" aria-label="Open the blueprint for scale in the field guide">
+                <img src="/assets/ea-blueprint-for-scale.jpg" width="1672" height="941" loading="lazy" alt="Blueprint for scale: seven enterprise outcomes resting on six architecture domains: business capabilities, business processes, data and information, applications and platforms, technology, and risk, security and governance.">
+                <span>Six domains, seven outcomes, one enterprise.</span>
+            </a>
         </section>
 
         <section class="proof-strip" id="selected-outcomes" aria-labelledby="outcomes-title">
