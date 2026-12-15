@@ -1,6 +1,7 @@
 import { EmailMessage } from "cloudflare:email";
 
 import { HARD_BLOCKED_CLASSES, classifyAgent } from "./agent-classifier.mjs";
+import { declineSpeculation, isSpeculativeRequest } from "./speculation.mjs";
 
 const FROM_ADDRESS = "info@guillermosalas.dev";
 const TO_ADDRESS = "gsalast@gmail.com";
@@ -120,6 +121,16 @@ function impressionReferrer(request) {
 }
 
 async function handlePortfolio(request, env, { country, agentClass }) {
+  // Speed Brain (Speculation Rules) prefetches /portfolio when a visitor hovers
+  // the landing-page CTA. Serving it would log an impression and assign a
+  // variant for a view that may never happen - and if the visitor does click,
+  // the browser shows the prefetched copy and the real view never reaches the
+  // Worker. Declining the speculation keeps the A/B data exact: the browser
+  // falls back to a normal navigation on click, which is logged once, here.
+  if (isSpeculativeRequest(request.headers)) {
+    return declineSpeculation();
+  }
+
   let variant = parseVariantCookie(request);
   let isNew = false;
 

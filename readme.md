@@ -170,3 +170,14 @@ resolver script into it - `scripts/stamp-version.sh` already replaces the
 token across whichever files contain it, so no other change is required to
 pick up a newly added page.
 
+
+## Speculative prefetch and portfolio analytics
+
+Cloudflare Speed Brain (Speculation Rules) can prefetch `/portfolio` when a
+visitor hovers the landing-page CTA. The Worker declines those speculative
+requests (`Sec-Purpose: prefetch`, legacy `Purpose`/`X-Moz: prefetch`) with an
+empty `503` + `no-store`, before any impression is written or variant cookie
+is set. The browser then performs a normal navigation on click, which is
+logged exactly once. Simply skipping the log would under-count: a used
+prefetch never reaches the Worker again. Detection lives in `speculation.mjs`
+(tested in `scripts/speculation.test.mjs`). Other pages are still prefetched.
