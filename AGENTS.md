@@ -18,6 +18,13 @@ customer"). Specific team names and internal initiative/product codenames are in
 in the anonymization effort. The executive himself (Guillermo Salas) is the record's
 subject and may be named.
 
+Note — the owner's own company: **Factor317** (`factor317.com`) is Guillermo's
+company: his public application ideation and creation platform and his bootstrapping
+holding identity. It is not a third party, employer, or client, so a mention of it is
+not an anonymization leak. Even so, this portfolio and resume site is presented in
+Guillermo's own voice and is not Factor317-branded: do not add Factor317 credits,
+publisher lines, or branding to site content unless he asks for it.
+
 Goal: guarantee anonymity and protect IP, reputation, and internal culture dynamics.
 
 Practical pattern (used by `evidence-extraction-salas-2026-09-03/`):

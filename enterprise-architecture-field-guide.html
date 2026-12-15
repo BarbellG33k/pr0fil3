@@ -1,0 +1,629 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Growth Without Architecture Is Expensive | Guillermo Salas</title><meta name="description" content="A field guide by Guillermo Salas on enterprise architecture as the foundation for maturity, scale, security and consistency, and why it matters more in the age of agentic delivery."><link rel="icon" href="/favicon.svg" type="image/svg+xml"><style>
+:root{--paper:#f6f4ee;--ink:#242724;--muted:#646861;--accent:#a34e30;--line:#d8d6ce;--soft:#eae7df;--white:#fffefa;}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif;font-size:16px;line-height:1.63} a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px} a:hover{text-decoration:none} .masthead{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:22px 30px;font:600 12px/1.4 monospace;letter-spacing:.09em;text-transform:uppercase}.masthead b{font-size:16px;letter-spacing:-.04em}.masthead i{color:var(--accent);font-style:normal}.layout{max-width:1120px;margin:auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:52px;padding:42px 30px 80px}.sidebar{position:sticky;top:20px;align-self:start;max-height:90vh;overflow:auto}.sidebar p,.eyebrow{font:600 12px/1.5 monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--accent)} .sidebar ol{list-style:none;padding:0;margin:0}.sidebar li{border-top:1px solid var(--line);padding:8px 0;line-height:1.35;font-size:12px}.sidebar a{color:var(--ink);text-decoration:none}.sidebar a span{font-family:monospace;color:var(--accent);margin-right:7px}.sidebar a:hover{color:var(--accent)} .print{border:1px solid var(--line);background:transparent;padding:8px 12px;margin:18px 0;font:12px monospace;cursor:pointer;color:var(--ink)}main{min-width:0;max-width:780px}.cover{padding:0 0 35px;border-bottom:1px solid var(--line)}h1{font-size:clamp(36px,6vw,64px);line-height:1.04;letter-spacing:-.055em;margin:18px 0 23px;font-weight:750}h2{font-size:30px;line-height:1.18;letter-spacing:-.035em;margin:0 0 20px;color:var(--ink)}h3{font-size:18px;line-height:1.3;margin:24px 0 8px;letter-spacing:-.015em} p{margin:0 0 13px}strong{font-weight:700}blockquote{margin:25px 0;padding:16px 20px;border-left:3px solid var(--accent);background:var(--soft);font-weight:650;font-size:20px;line-height:1.4}blockquote p{margin:0}section{padding:35px 0;border-bottom:1px solid var(--line);scroll-margin-top:24px}ul,ol{padding-left:23px;margin:8px 0 15px}li{margin:4px 0}table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:15px 0 20px;table-layout:auto}th{text-align:left;background:var(--ink);color:var(--white);font-weight:600}th,td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:break-word}tr:nth-child(even) td{background:#eeece5}figure{margin:18px 0 20px;padding:8px;background:white;border:1px solid var(--line)}figure img{width:100%;height:auto;display:block}figcaption{font:11px/1.5 monospace;color:var(--muted);padding:9px 5px 2px}footer{font:12px monospace;color:var(--muted);margin:24px 0} .mobile-toc{display:none}.masthead a{color:inherit;text-decoration:none}.masthead a:hover{color:var(--accent)}.anchor{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--accent);padding:30px 32px;margin:35px 0 0}.anchor .eyebrow{margin:0 0 10px}.anchor h2{margin-bottom:16px}.anchor ol.principles{counter-reset:p;list-style:none;padding:0}.anchor ol.principles li{counter-increment:p;position:relative;padding:12px 0 12px 44px;border-top:1px solid var(--line);margin:0}.anchor ol.principles li::before{content:counter(p,decimal-leading-zero);position:absolute;left:0;top:13px;font:600 12px/1.5 monospace;color:var(--accent)}.related{font-size:14px}.related a{white-space:nowrap}.backlink{font:12px monospace}
+@media(max-width:780px){.anchor{padding:22px 18px}.masthead span{display:none}.layout{display:block;padding:25px 18px 50px}.sidebar{position:static;max-height:none;margin-bottom:24px}.sidebar ol{columns:2;column-gap:16px}.masthead{padding:16px 18px}.sidebar li{break-inside:avoid}h2{font-size:25px}table{font-size:12px}th,td{padding:7px 6px}}
+@page{size:A4;margin:17mm 17mm 17mm 17mm;@top-left{content:"ENGINEERING PERSPECTIVES / FIELD GUIDE";font:8pt monospace;color:#646861;}@top-right{content:"EA / 01";font:8pt monospace;color:#a34e30;}@bottom-left{content:"DESIGN FOR CHANGE";font:8pt monospace;color:#646861;}@bottom-right{content:counter(page) " / " counter(pages);font:8pt monospace;color:#646861;}}
+@media print{html,body{background:#fffefa;font-size:10pt;line-height:1.38;font-family:Inter,Arial,sans-serif}.masthead,.sidebar,footer{display:none}.layout{display:block;margin:0;padding:0;max-width:none}main{max-width:none}.cover{padding:13mm 0 0;border:0;break-after:page}.cover h1{font-size:40pt;margin:13mm 0 7mm;max-width:155mm}.cover p{font-size:12pt;line-height:1.5;max-width:155mm}.cover blockquote{font-size:17pt;margin:9mm 0;padding:5mm}.cover .eyebrow{font-size:9pt}section{padding:0;border:0;break-before:page;scroll-margin:0}h2{font-size:23pt;margin:0 0 4mm;color:#242724;break-after:avoid}h3{font-size:12pt;margin:4mm 0 1.7mm;break-after:avoid}p{margin:0 0 2.6mm;orphans:3;widows:3}ul,ol{margin:1mm 0 3mm;padding-left:5mm}li{margin:1mm 0;break-inside:avoid}table{font-size:9pt;line-height:1.33;margin:3mm 0 4mm}th,td{padding:1.7mm 2.2mm}thead{display:table-header-group}tr{break-inside:avoid}figure{padding:2mm;margin:3mm 0;break-inside:avoid}figure img{max-height:76mm;object-fit:contain}figcaption{font-size:8pt}blockquote{break-inside:avoid}a{color:#843e29;text-decoration:none}.toc-print{break-before:page;break-after:page}.toc-print ol{list-style:none;padding:0}.toc-print li{border-bottom:1px solid #d8d6ce;padding:2.8mm 0;font-size:11pt}.toc-print a span{font-family:monospace;color:#a34e30;margin-right:3mm}.toc-print a::after{content:leader('.') target-counter(attr(href), page);color:#646861}.toc-print a{display:block}.toc-print h2{margin-bottom:5mm}}
+@media screen{.toc-print{display:none}}
+</style></head><body><header class="masthead"><a href="/"><b>Guillermo Salas<i>.</i></b></a><span>Engineering perspectives / Field guide / EA 01</span></header><div class="layout"><aside class="sidebar"><p>Contents / preface + 18 sections</p><ol><li><a href="#section-00"><span>00</span> The anchor: architecture in the age of agentic delivery</a></li><li><a href="#section-01"><span>01</span> The economic case for architecture</a></li><li><a href="#section-02"><span>02</span> The blueprint for scale</a></li><li><a href="#section-03"><span>03</span> What enterprise architecture actually does</a></li><li><a href="#section-04"><span>04</span> Business capabilities: what the business does</a></li><li><a href="#section-05"><span>05</span> Business processes: how work gets done</a></li><li><a href="#section-06"><span>06</span> Data &amp; information: the enterprise view</a></li><li><a href="#section-07"><span>07</span> Applications &amp; platforms: the business enablers</a></li><li><a href="#section-08"><span>08</span> Technology: the foundation for scale</a></li><li><a href="#section-09"><span>09</span> Risk, security &amp; governance: trust by design</a></li><li><a href="#section-10"><span>10</span> How the domains reinforce each other</a></li><li><a href="#section-11"><span>11</span> The seven enterprise outcomes</a></li><li><a href="#section-12"><span>12</span> The anatomy of enterprise anti-patterns</a></li><li><a href="#section-13"><span>13</span> A worked example: scaling a healthcare SaaS enterprise</a></li><li><a href="#section-14"><span>14</span> Governance without bureaucracy</a></li><li><a href="#section-15"><span>15</span> From knowledge to execution: the first 90 days</a></li><li><a href="#section-16"><span>16</span> Measure architecture by outcomes</a></li><li><a href="#section-17"><span>17</span> The leadership diagnostic</a></li><li><a href="#section-18"><span>18</span> References and further study</a></li></ol><button class="print" onclick="window.print()">Print / save PDF</button></aside><main><article class="cover"><div class="eyebrow">Field guide / Enterprise architecture</div><h1>Growth Without Architecture Is Expensive</h1>
+<p><strong>Enterprise architecture: the blueprint for scale</strong></p>
+<p>A field guide for executives, product leaders, engineering leaders, architects, and operational owners.</p>
+<p><em>Guillermo Salas / Engineering perspectives / December 2026 / v1.0</em></p>
+<blockquote>
+<p>Design for change before complexity becomes the constraint.</p>
+</blockquote>
+<p>Architecture is not an exercise in predicting the future. It is the discipline of making the enterprise capable of changing its future without having to rebuild itself every time.</p>
+<p>This guide turns a one-page blueprint into a practical body of knowledge. Its six domains and seven enterprise outcomes are the organizing framework; the operating practices, examples, diagnostic questions, and metrics are proposed guidance, not claims that every organization must adopt a particular framework or technology.</p>
+</article><div class="toc-print"><h2>Contents</h2><ol><li><a href="#section-00"><span>00</span> The anchor: architecture in the age of agentic delivery</a></li><li><a href="#section-01"><span>01</span> The economic case for architecture</a></li><li><a href="#section-02"><span>02</span> The blueprint for scale</a></li><li><a href="#section-03"><span>03</span> What enterprise architecture actually does</a></li><li><a href="#section-04"><span>04</span> Business capabilities: what the business does</a></li><li><a href="#section-05"><span>05</span> Business processes: how work gets done</a></li><li><a href="#section-06"><span>06</span> Data &amp; information: the enterprise view</a></li><li><a href="#section-07"><span>07</span> Applications &amp; platforms: the business enablers</a></li><li><a href="#section-08"><span>08</span> Technology: the foundation for scale</a></li><li><a href="#section-09"><span>09</span> Risk, security &amp; governance: trust by design</a></li><li><a href="#section-10"><span>10</span> How the domains reinforce each other</a></li><li><a href="#section-11"><span>11</span> The seven enterprise outcomes</a></li><li><a href="#section-12"><span>12</span> The anatomy of enterprise anti-patterns</a></li><li><a href="#section-13"><span>13</span> A worked example: scaling a healthcare SaaS enterprise</a></li><li><a href="#section-14"><span>14</span> Governance without bureaucracy</a></li><li><a href="#section-15"><span>15</span> From knowledge to execution: the first 90 days</a></li><li><a href="#section-16"><span>16</span> Measure architecture by outcomes</a></li><li><a href="#section-17"><span>17</span> The leadership diagnostic</a></li><li><a href="#section-18"><span>18</span> References and further study</a></li></ol></div><section id="section-00" class="anchor" aria-labelledby="anchor-title"><div class="eyebrow">00 / Preface / A founding principle</div>
+<h2 id="anchor-title">The anchor: architecture in the age of agentic delivery</h2>
+<p>I treat this guide as the foundation I believe software organizations should be built on. Maturity, scale, security and consistency do not come from heroic teams or from the newest tooling. They come from an enterprise that knows what it must be able to do, who owns each part, how the parts connect, and which controls keep the whole trustworthy. The six domains and seven outcomes that follow are how I reason about that foundation.</p>
+<p>That conviction matters more now, not less. Agentic implementation is moving the cost of producing software toward zero. A service, an integration or a data pipeline that once took a team a quarter can be generated in an afternoon. The constraint on delivery moves from implementation capacity to design integrity: boundaries, contracts, ownership, semantics and controls. Agents produce whatever the system around them allows. When the architecture is coherent, they multiply good decisions. When it is not, they multiply fragmentation at machine speed.</p>
+<blockquote><p>Hyper-productivity without architecture is accelerated entropy.</p></blockquote>
+<h3>What agentic delivery amplifies in each domain</h3>
+<table><thead><tr><th>Domain</th><th>Without architecture, agents amplify</th><th>With architecture, agents inherit</th></tr></thead><tbody>
+<tr><td>Business capabilities</td><td>Duplicate capabilities built faster than anyone can notice them</td><td>A capability map that tells people and agents what already exists and who owns it</td></tr>
+<tr><td>Business processes</td><td>Automated dysfunction: unowned handoffs and exceptions, now running continuously</td><td>End-to-end ownership and exception paths designed before anything is automated</td></tr>
+<tr><td>Data &amp; information</td><td>Confident action on ambiguous or unauthorized data</td><td>Authoritative sources, semantic contracts and classification that define what an agent may read and trust</td></tr>
+<tr><td>Applications &amp; platforms</td><td>A distributed monolith generated in weeks instead of years</td><td>Stable contracts and paved paths that agents follow by default</td></tr>
+<tr><td>Technology</td><td>A new snowflake environment per prompt</td><td>Supported templates, required telemetry and tested recovery as the default target</td></tr>
+<tr><td>Risk, security &amp; governance</td><td>New non-human actors with broad access, unclear accountability and a large blast radius</td><td>Least-privilege agent identities, explicit decision rights, and control evidence captured in the pipeline</td></tr>
+</tbody></table>
+<h3>The principles I hold</h3>
+<ol class="principles">
+<li><strong>Architecture is the context agents run on.</strong> Capability maps, glossaries, contracts, standards and ADRs stop being shelf documentation. They become the operating context and the guardrails that keep generated work coherent.</li>
+<li><strong>Speed is earned through guardrails, not approvals.</strong> Automated, enforceable constraints let teams and agents move quickly inside agreed boundaries. Review boards that inspect every change cannot keep pace with agentic throughput, and should not try.</li>
+<li><strong>People own decisions; agents execute within boundaries.</strong> Accountability for outcomes, risk acceptance and material trade-offs stays with named humans. The developer directs, the AI executes, the developer validates.</li>
+<li><strong>Security and governance are designed in, from the first prompt.</strong> Every agent is an actor with an identity, permissions and a blast radius. Treat it with the same rigor as any privileged service.</li>
+<li><strong>Measure outcomes, not output.</strong> Generated lines, pull requests and tickets closed are activity indicators. Lead time for strategic change, reliability, unit cost and retired complexity are the evidence that matters.</li>
+<li><strong>Retire as deliberately as you create.</strong> Agents lower the cost of creation, not the cost of ownership. Every new component carries a lifecycle, and the portfolio has to fund its retirement too.</li>
+</ol>
+<p>This is the discipline I believe engineering has to be rebuilt on as it moves toward agentic delivery: standards that are known and repeated, boundaries that are explicit, and decisions written down with an owner. The rest of this guide is the body of knowledge behind it.</p>
+<p class="related">Related case studies: <a href="/case-study-agentic-architecture-discipline.html">Agentic Architecture Discipline</a> &middot; <a href="/case-study-ai-development-framework.html">AI Development Framework</a> &middot; <a href="/case-study-architecture-delivery-enablement.html">Architecture as Delivery Enablement</a> &middot; <a href="/case-study-security-rails-ai-security-posture.html">Security Rails &amp; AI Security Posture</a></p>
+</section>
+<section id="section-01"><h2>01 / The economic case for architecture</h2>
+<p>Every business has an architecture, whether it has deliberately designed one or not. The absence of an architecture practice does not eliminate architectural decisions. It distributes those decisions across projects, teams, vendors, and urgent requests, often without a mechanism to reconcile their consequences.</p>
+<p>Growth increases the number of customers, transactions, products, markets, people, dependencies, and obligations. A decision that is entirely reasonable for one product or department can impose recurring costs on the rest of the business. When repeated, those decisions form a system that is increasingly difficult to understand and expensive to change.</p>
+<h3>How complexity becomes a recurring cost</h3>
+<ul>
+<li><strong>Duplication:</strong> Different teams purchase or build equivalent capabilities. Each instance requires funding, maintenance, security, support, integration, and eventual retirement.</li>
+<li><strong>Coupling:</strong> A change to one component requires changes elsewhere because the boundaries, contracts, or responsibilities are unclear. Delivery becomes a coordination problem rather than a local engineering problem.</li>
+<li><strong>Inconsistent information:</strong> Multiple interpretations of customers, transactions, and operational events create reconciliation work, conflicting reports, and poor decisions.</li>
+<li><strong>Accumulated risk:</strong> Unowned services, unsupported platforms, and inconsistent controls create exposures that become visible during outages, audits, or acquisitions.</li>
+<li><strong>Reduced optionality:</strong> An enterprise unable to isolate change cannot readily adopt a new channel, enter a new market, replace a supplier, or integrate an acquisition.</li>
+</ul>
+<p>Consider eight systems that need to communicate. A fully connected network has up to 28 undirected system pairs (8 × 7 ÷ 2); sixteen systems have up to 120. This is a theoretical illustration of relationship growth, not a prediction of actual interfaces. A shared integration mechanism or stable domain contracts can reduce bespoke connections, but cannot remove the underlying business semantics or the need for reliable ownership.</p>
+<h3>Architecture is an investment, not a guarantee</h3>
+<p>There is a real cost to coordination, standardization, migration, and platform ownership. An architecture decision is justified when it reduces expected lifecycle cost or risk, increases valuable options, or improves outcomes enough to outweigh that cost. The objective is not the minimum number of technologies or maximum reuse. It is the right balance of autonomy, interoperability, resilience, and economics.</p>
+<p><strong>The executive implication:</strong> A portfolio that funds features but not their shared foundations is financing short-term output at the expense of future capacity.</p>
+</section><section id="section-02"><h2>02 / The blueprint for scale</h2>
+<p>The original model puts enterprise outcomes above a foundation of six architectural domains. This is the correct direction of inquiry: start with what the enterprise must achieve, then determine what must be true about its design.</p>
+<figure><img alt="Whiteboard diagram of seven outcomes, six architecture domains, and comparison with and without enterprise design" src="/assets/ea-blueprint-for-scale.jpg" width="1672" height="941" loading="lazy"><figcaption>Conceptual model · seven outcomes, six domains, one enterprise.</figcaption></figure>
+
+<h3>The seven outcomes</h3>
+<p>Business Continuity · Integration at Scale · Cost Control · Security &amp; Resilience · Digital Transformation · Regulatory Compliance · Customer Experience.</p>
+<h3>The six mutually reinforcing domains</h3>
+<table>
+<thead>
+<tr>
+  <th>Domain</th>
+  <th>Governing question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Business Capabilities</td>
+  <td>What must the business be able to do?</td>
+</tr>
+<tr>
+  <td>Business Processes</td>
+  <td>How does the work get done?</td>
+</tr>
+<tr>
+  <td>Data &amp; Information</td>
+  <td>What must the enterprise know and trust?</td>
+</tr>
+<tr>
+  <td>Applications &amp; Platforms</td>
+  <td>Which systems enable the work?</td>
+</tr>
+<tr>
+  <td>Technology</td>
+  <td>What foundations make those systems viable at scale?</td>
+</tr>
+<tr>
+  <td>Risk, Security &amp; Governance</td>
+  <td>How do we maintain trust, control and compliance?</td>
+</tr>
+</tbody>
+</table>
+<p>Without enterprise design, fragmented platforms, duplicated investment, operational exposure, and stalled transformation are common symptoms. With coherent design, the enterprise can pursue aligned capabilities, connected information and systems, controlled cost and risk, and change at enterprise scale. These are intended outcomes, not automatic consequences of creating an architecture function.</p>
+<p>The six-domain structure is a pragmatic decomposition. TOGAF commonly identifies business, data, application and technology architecture; this guide separates capabilities from processes and treats risk, security and governance as an explicit cross-cutting concern. [1][2]</p>
+</section><section id="section-03"><h2>03 / What enterprise architecture actually does</h2>
+<p>Enterprise architecture (EA) is an ongoing management and design capability that connects strategic intent, the operating model, investment decisions, business execution, and technology evolution. It defines the boundaries and relationships that allow local decisions to produce coherent enterprise results.</p>
+<p>MIT CISR emphasizes the integration and standardization requirements of a firm's operating model. [1] That distinction matters: a group of autonomous businesses may need consistent financial reporting and security controls without needing identical sales processes or application stacks. A highly integrated business may need common customer identity, shared transaction semantics, and standard fulfillment interfaces.</p>
+<h3>The operating model comes first</h3>
+<table>
+<thead>
+<tr>
+  <th></th>
+  <th>Low process standardization</th>
+  <th>High process standardization</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Low integration</td>
+  <td>Diversification: independent business units</td>
+  <td>Replication: repeatable operations in largely independent units</td>
+</tr>
+<tr>
+  <td>High integration</td>
+  <td>Coordination: shared information across distinct operations</td>
+  <td>Unification: integrated, standardized operations</td>
+</tr>
+</tbody>
+</table>
+<p>These operating-model categories are adapted from MIT CISR. [1][3] A real enterprise can apply different models to different capabilities. Decide where the economics and customer promise require sameness, and where differentiated execution creates value.</p>
+<h3>Distinguish the levels of architecture</h3>
+<ul>
+<li><strong>Enterprise architecture:</strong> Enterprise-wide direction, cross-domain coherence, investment dependencies, constraints, and target states.</li>
+<li><strong>Domain architecture:</strong> Coherent design within a business or technical domain, including ownership and external contracts.</li>
+<li><strong>Solution architecture:</strong> The design of a specific initiative within applicable enterprise and domain constraints.</li>
+<li><strong>Software architecture:</strong> Internal system structures, runtime behavior, quality attributes, and implementation trade-offs.</li>
+</ul>
+<p>These are complementary perspectives, not competing titles. An enterprise architect should understand the consequences of a technology choice without dictating every class, database index, or deployment configuration. A software architect should have local design autonomy without silently imposing enterprise-wide dependencies.</p>
+<h3>The recurring decision loop</h3>
+<p>Strategy and operating model → capability gaps → investment priorities → target architecture and transition states → product and engineering execution → operational evidence → revised strategy and architecture.</p>
+<p>A roadmap is a hypothesis about how to create value. Production outcomes are the feedback that validates or invalidates it. A static blueprint that is disconnected from funding and delivery is documentation, not an effective operating discipline.</p>
+</section><section id="section-04"><h2>04 / Business capabilities: what the business does</h2>
+<p>A capability describes an ability the enterprise needs, independent of the current organization chart, process implementation, or software product. Examples include customer identity management, claims adjudication, pricing, payment processing, and workforce scheduling.</p>
+<p>A capability is not a department, an application, a project, or a sequence of tasks. Those are ways of organizing, enabling, or improving the capability. The distinction enables conversations about investment that are stable even when organizational structures and technologies change.</p>
+<h3>Why it matters</h3>
+<p>A capability map gives leaders a common vocabulary for deciding what must improve, what should be shared, and what should remain differentiated. It exposes gaps and duplication that a project list or application inventory cannot reveal on its own.</p>
+<p>An enterprise can assess capabilities by strategic importance, current performance, maturity, risk, and investment needs. A weak but strategically critical capability deserves different treatment from a mature commodity capability. This does not mean every strategically important capability must be built in-house.</p>
+<h3>How it connects</h3>
+<p>Capabilities realize strategic objectives; value streams reveal how they contribute to customer outcomes; processes operationalize them; information informs them; applications and technology enable them; governance defines their obligations and owners.</p>
+<p>For example, patient eligibility verification may require accurate payer information, a timely verification process, connectivity to external payer services, a reliable integration platform, and privacy controls. Improving the capability is not synonymous with buying a new application.</p>
+<h3>Minimum useful artifacts</h3>
+<ul>
+<li>A capability map with stable names, descriptions, business owners, and scope boundaries.</li>
+<li>A heat map of importance, performance gaps, and material risk, supported by evidence rather than arbitrary scores.</li>
+<li>A mapping of priority capabilities to value streams, investment initiatives, and enabling applications.</li>
+</ul>
+<h3>Failure patterns and diagnostic questions</h3>
+<p><strong>Org-chart architecture:</strong> Capabilities mirror department names, obscuring shared needs. Reframe the map around enduring business abilities. <strong>Product-as-capability:</strong> The organization treats a vendor's feature set as its business model. Define the business need independently, then evaluate the solution. <strong>Everything is strategic:</strong> Every capability receives the highest priority. Rank investment by outcome and opportunity cost.</p>
+<p>Ask: Which capabilities differentiate us? Which are shared? Which are being funded twice? What metric demonstrates that the capability has actually improved?</p>
+</section><section id="section-05"><h2>05 / Business processes: how work gets done</h2>
+<p>A business process describes the activities, decisions, handoffs, information, exceptions, and controls that produce a result. A value stream takes a broader view of the stages that deliver value to a stakeholder. Capabilities describe what the organization can do; processes describe how it does it.</p>
+<h3>Why it matters</h3>
+<p>Processes expose the enterprise's actual operating model. A system can perform exactly as designed while the customer experiences a broken journey because responsibility changes across departments, information is re-entered, or exceptions have no owner.</p>
+<p>Process architecture makes these handoffs visible. It allows leaders to distinguish a legitimate local variation from accidental inconsistency, eliminate unnecessary steps before automating them, and place controls where they are effective rather than where they are easiest to implement.</p>
+<h3>How it connects</h3>
+<p>A process realizes one or more capabilities, reads and produces information, invokes applications and services, relies on technology availability, and is constrained by policy. Process changes therefore often require coordinated changes across all six domains.</p>
+<p>An order-to-cash value stream, for example, spans order capture, fulfillment, invoicing, payment, and dispute resolution. Optimizing order entry in isolation may increase downstream exceptions. A value-stream perspective measures the result across the boundary rather than rewarding local throughput alone.</p>
+<h3>Minimum useful artifacts</h3>
+<ul>
+<li>A prioritized value-stream map with stages, stakeholders, outcomes, and participating capabilities.</li>
+<li>Current and target process views for material bottlenecks, including exception paths, decision points, ownership, and controls.</li>
+<li>Performance baselines for lead time, waiting time, first-pass yield, manual intervention, and customer outcomes.</li>
+</ul>
+<h3>Failure patterns and diagnostic questions</h3>
+<p><strong>Automating dysfunction:</strong> A workflow engine accelerates a wasteful process. Simplify decisions and handoffs before automation. <strong>Local optimization:</strong> One team's metric improves while downstream rework grows. Measure end-to-end outcomes. <strong>Happy-path design:</strong> Exceptions are left to spreadsheets and email. Design exception ownership and recovery explicitly. <strong>Process by application:</strong> System screens define the work instead of the customer outcome.</p>
+<p>Ask: Who owns the end-to-end result? Where does work wait? Which variations reflect real requirements? What happens when the standard path fails?</p>
+</section><section id="section-06"><h2>06 / Data &amp; information: the enterprise view</h2>
+<p>Information architecture concerns the meaning, ownership, quality, lifecycle, movement, and permitted use of enterprise information. Data architecture establishes the structures, models, contracts, and technical patterns that support it. Together they allow different parts of a business to agree on what happened and act on it appropriately.</p>
+<h3>Why it matters</h3>
+<p>A shared database does not guarantee shared meaning. Two systems can use the same customer identifier while disagreeing about whether an account is active, whether a balance is final, or what counts as a completed transaction. Those differences become expensive when business processes, reporting, automation, and AI depend on them.</p>
+<p>Coherent information architecture establishes common semantics where needed, assigns authoritative sources for specific facts, and makes data quality and lineage visible. Authority can be distributed by domain and attribute; it does not require one enterprise database or one universal canonical schema.</p>
+<h3>How it connects</h3>
+<p>Capabilities define information needs; processes create and consume business facts; applications implement capture and exchange; technology supports storage, transport and processing; governance defines access, retention, quality accountability, and permitted use. Analytics and AI depend on all of these relationships.</p>
+<p>A customer profile, for example, might combine identity information mastered in one domain with subscription status from another and preferences from a third. Each domain owns its authoritative facts, and published contracts define how consumers interpret updates, freshness, and corrections.</p>
+<h3>Minimum useful artifacts</h3>
+<ul>
+<li>A business glossary and conceptual information model for high-value entities and events.</li>
+<li>Ownership and authoritative-source mappings, with data classification, access expectations, and retention rules.</li>
+<li>Data/API/event contracts, lineage for critical flows, quality thresholds, and remediation ownership.</li>
+</ul>
+<h3>Failure patterns and diagnostic questions</h3>
+<p><strong>Multiple truths:</strong> Reports disagree because definitions and source authority are unclear. Assign owners and semantic contracts. <strong>Data lake as strategy:</strong> Storage grows without trusted, useful data products. Fund specific consumption outcomes. <strong>Shared database coupling:</strong> Teams bypass contracts through direct schema access. Encapsulate ownership and migrate consumers deliberately. <strong>AI on ungoverned data:</strong> Models amplify bad definitions, missing lineage, or excessive access.</p>
+<p>Ask: Which source is authoritative for each critical fact? What does freshness mean? Who corrects inaccurate data? Can we explain where a decision's input came from?</p>
+</section><section id="section-07"><h2>07 / Applications &amp; platforms: the business enablers</h2>
+<p>Application architecture defines the systems that enable business capabilities and their functional responsibilities, interfaces, dependencies, and lifecycle. Platform architecture provides reusable services and paved paths that help multiple teams deliver and operate their products reliably.</p>
+<h3>Why it matters</h3>
+<p>An application portfolio that grows by project often accumulates overlapping functions, unsupported products, tangled integrations, and inconsistent user experiences. A platform can reduce repeated work, but only if it meets genuine consumer needs and has sustainable ownership.</p>
+<p>The goal is neither one application for everything nor a separate service for every business concept. It is a portfolio of appropriately bounded solutions whose interactions are intentional. Modularity is a property of boundaries and dependencies, not the count of deployable components.</p>
+<h3>How it connects</h3>
+<p>Map applications to capabilities, process steps, data ownership, external contracts, runtime foundations, and control obligations. This enables impact analysis, investment rationalization, product integration, and planned retirement.</p>
+<p>A shared identity platform, for example, can support consistent access controls across products while letting each product own its authorization rules and user experience where appropriate. The platform team must offer reliable interfaces, support, onboarding, versioning, and a clear service commitment.</p>
+<h3>Minimum useful artifacts</h3>
+<ul>
+<li>An application portfolio with owner, capability coverage, cost, lifecycle status, dependencies, and criticality.</li>
+<li>Domain boundaries, integration contracts, dependency maps, and system context diagrams.</li>
+<li>Platform service catalog, consumer onboarding paths, reliability objectives, and adoption/retirement plans.</li>
+</ul>
+<h3>Failure patterns and diagnostic questions</h3>
+<p><strong>Buy/build by project:</strong> Teams solve overlapping needs independently. Check capability coverage and existing services before procurement. <strong>Distributed monolith:</strong> Many services require coordinated releases. Rework boundaries and contracts rather than adding infrastructure. <strong>Platform by mandate:</strong> A central team forces adoption without providing a better experience. Treat platforms as products and measure consumer outcomes. <strong>Zombie applications:</strong> Replacements launch but legacy systems never retire. Fund migration, cutover, and decommissioning together.</p>
+<p>Ask: What business outcome does this system enable? What does it own? Can it change independently? Who operates it? What will be retired if we introduce a replacement?</p>
+</section><section id="section-08"><h2>08 / Technology: the foundation for scale</h2>
+<p>Technology architecture defines the compute, networks, storage, runtime environments, delivery systems, observability, identity infrastructure, and operational patterns on which applications depend. It translates business and application requirements into viable technical foundations.</p>
+<h3>Why it matters</h3>
+<p>Technology decisions affect the economics and reliability of every application built on them. Inconsistent deployment, monitoring, and recovery mechanisms increase operational burden. Unsupported runtimes and fragile environments make ordinary change risky. Conversely, standardization beyond actual needs can create unnecessary constraints and concentrated failure modes.</p>
+<p>Useful technology architecture is driven by explicit quality attributes: availability, latency, recoverability, scalability, security, maintainability, portability, and cost. These attributes have trade-offs. More redundancy costs money; stronger consistency can constrain availability or latency in some distributed scenarios; portability can add complexity when no credible exit requirement exists.</p>
+<h3>How it connects</h3>
+<p>The business determines acceptable interruptions and response times; processes establish peak demand and critical paths; data requires appropriate consistency and durability; applications supply workload profiles; risk and governance establish control obligations. Technology architecture converts those needs into service objectives, infrastructure design, automation, and tested recovery mechanisms.</p>
+<p>For a critical transaction service, define recovery time objective (RTO), recovery point objective (RPO), service-level objectives (SLOs), workload assumptions, dependency behavior, and cost constraints before selecting a runtime or cloud topology.</p>
+<h3>Minimum useful artifacts</h3>
+<ul>
+<li>Technology standards and reference architectures with supported versions, rationale, and lifecycle policy.</li>
+<li>Service inventory and dependency maps, quality-attribute requirements, capacity assumptions, and cost allocation.</li>
+<li>Automated delivery and infrastructure patterns, telemetry requirements, incident ownership, and tested continuity plans.</li>
+</ul>
+<h3>Failure patterns and diagnostic questions</h3>
+<p><strong>Technology-first strategy:</strong> A cloud, container, or AI initiative is announced before the business problem is defined. Begin with outcomes and constraints. <strong>Snowflake environments:</strong> Every team invents its own deployment path. Provide supported templates and exception routes. <strong>Observability as an afterthought:</strong> Operators cannot diagnose failures. Define telemetry and ownership before launch. <strong>Resilience by assertion:</strong> Backups exist but restoration is never exercised. Test recovery against business objectives.</p>
+<p>Ask: What failure must the enterprise tolerate? Which technology choices genuinely require uniformity? Can we explain unit cost and operational load? Can we restore critical services within agreed objectives?</p>
+</section><section id="section-09"><h2>09 / Risk, security &amp; governance: trust by design</h2>
+<p>Risk architecture connects uncertainty and exposure to business objectives. Security architecture defines protective boundaries and mechanisms. Governance establishes who may make which decisions, under what constraints, and how accountability is exercised. These concerns are cross-cutting rather than the final layer of a technology stack.</p>
+<h3>Why it matters</h3>
+<p>Security controls implemented separately by every team can leave gaps between systems. Compliance evidence assembled only before audits creates recurring manual work. Decision-making without clear authority leads to either uncontrolled divergence or committees that delay routine delivery.</p>
+<p>NIST CSF 2.0 provides a useful cybersecurity outcome framework with six functions: Govern, Identify, Protect, Detect, Respond, and Recover. [4] Governance integrates risk considerations with enterprise direction; cybersecurity is one part of broader enterprise risk management.</p>
+<h3>How it connects</h3>
+<p>Business capabilities establish criticality and owners. Processes identify control points and evidence. Information architecture defines sensitive data and permitted uses. Applications implement authorization and trust boundaries. Technology provides identity, encryption, logging, isolation, vulnerability management, and recovery capabilities. Governance connects these mechanisms to accountable decision-makers.</p>
+<p>For a sensitive workflow, specify who may access which information, why, under what conditions, how access is logged, how exceptions are approved, and how controls are tested. The existence of a security tool does not demonstrate that the workflow is secure or compliant.</p>
+<h3>Minimum useful artifacts</h3>
+<ul>
+<li>Risk and control mappings tied to business capabilities, critical assets, obligations, and named owners.</li>
+<li>Threat models, identity and trust boundaries, data classification, evidence requirements, and recovery expectations.</li>
+<li>Decision-rights model, architecture principles, documented exceptions with expiration, and control verification mechanisms.</li>
+</ul>
+<h3>Failure patterns and diagnostic questions</h3>
+<p><strong>Security at the end:</strong> Controls are discovered during release approval. Build them into design and delivery. <strong>Compliance theater:</strong> Evidence is produced without confirming control effectiveness. Test controls and trace evidence to obligations. <strong>Permanent exceptions:</strong> Temporary deviations become invisible standards. Assign risk owners and review dates. <strong>Governance as veto:</strong> A board approves everything but owns no outcomes. Delegate decisions within guardrails and reserve escalation for material enterprise impacts.</p>
+<p>Ask: Who accepts residual risk? What evidence demonstrates control effectiveness? How quickly can we revoke access, detect misuse, and recover? Which decisions actually require enterprise approval?</p>
+</section><section id="section-10"><h2>10 / How the domains reinforce each other</h2>
+<p>The domains are not independent workstreams that can be optimized in isolation. Their interfaces are often where enterprise value is either created or lost.</p>
+<table>
+<thead>
+<tr>
+  <th>Relationship</th>
+  <th>What the connection provides</th>
+  <th>Failure when disconnected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Capabilities ↔ processes</td>
+  <td>Outcome intent and execution design</td>
+  <td>Efficient work that does not improve the right ability</td>
+</tr>
+<tr>
+  <td>Processes ↔ information</td>
+  <td>Trusted inputs, decisions, events and outputs</td>
+  <td>Manual reconciliation and unreliable automation</td>
+</tr>
+<tr>
+  <td>Capabilities ↔ applications</td>
+  <td>Coverage, investment rationale, accountability</td>
+  <td>Duplicate systems or unmet business needs</td>
+</tr>
+<tr>
+  <td>Information ↔ applications</td>
+  <td>Ownership, semantic contracts, controlled exchange</td>
+  <td>Shared-schema coupling and inconsistent facts</td>
+</tr>
+<tr>
+  <td>Applications ↔ technology</td>
+  <td>Runtime and quality-attribute fit</td>
+  <td>Fragile workloads and costly operations</td>
+</tr>
+<tr>
+  <td>Governance ↔ all domains</td>
+  <td>Decision rights, constraints, risk and assurance</td>
+  <td>Unowned exceptions, compliance gaps, slow decisions</td>
+</tr>
+</tbody>
+</table>
+<p>Dependencies run in both directions. A strategic objective informs capabilities and processes; the feasibility of a runtime, data constraint, or control requirement can reshape the target process. Architecture enables these feedback loops rather than enforcing a one-way design waterfall.</p>
+<h3>A practical traceability chain</h3>
+<p><strong>Objective:</strong> Reduce the time from completed service to accurate billing.</p>
+<p><strong>Capability:</strong> Revenue capture and billing accuracy.</p>
+<p><strong>Process:</strong> Validate service details, assemble a bill, submit, manage exceptions, reconcile payment.</p>
+<p><strong>Information:</strong> Service event, customer identity, charge rules, payer or account details, submission status and remittance.</p>
+<p><strong>Applications:</strong> Service delivery system, billing engine, integration services and exception workbench.</p>
+<p><strong>Technology:</strong> Reliable messaging, delivery automation, monitoring, durable storage and tested recovery.</p>
+<p><strong>Risk and governance:</strong> Data access restrictions, audit evidence, accountable exception handling, applicable regulatory obligations and explicit ownership.</p>
+<p><strong>Evidence:</strong> Time to submission, first-pass acceptance, exception backlog, reconciliation discrepancies, operational incidents and unit cost.</p>
+<p>If a new initiative cannot be connected to an outcome, capability, and owner, challenge why it is being funded. If a change to a critical capability cannot be traced to its dependencies and controls, the enterprise lacks sufficient knowledge to govern that change safely.</p>
+</section><section id="section-11"><h2>11 / The seven enterprise outcomes</h2>
+<p>The top row of the diagram describes the reasons to invest in architecture. Each outcome requires coordinated contributions from several domains. The following are examples of mechanisms and evidence, not guaranteed results or universal targets.</p>
+<table>
+<thead>
+<tr>
+  <th>Outcome</th>
+  <th>Architectural mechanism</th>
+  <th>Evidence to monitor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Business Continuity</td>
+  <td>Critical capability mapping, dependency isolation, recovery design, rehearsed processes</td>
+  <td>Recovery exercise pass rate, RTO/RPO attainment, disruption duration</td>
+</tr>
+<tr>
+  <td>Integration at Scale</td>
+  <td>Domain ownership, stable contracts, compatible semantics, reusable integration paths</td>
+  <td>Integration lead time, breaking changes, contract failures</td>
+</tr>
+<tr>
+  <td>Cost Control</td>
+  <td>Capability-aligned portfolio, reusable foundations, lifecycle management, unit economics</td>
+  <td>Cost per transaction, redundant spend, actual retired costs</td>
+</tr>
+<tr>
+  <td>Security &amp; Resilience</td>
+  <td>Trust boundaries, threat modeling, least privilege, monitoring, recovery and risk ownership</td>
+  <td>Material control gaps, incident impact, remediation age</td>
+</tr>
+<tr>
+  <td>Digital Transformation</td>
+  <td>Capability-led roadmaps, modular boundaries, trusted information, incremental migration</td>
+  <td>Lead time for strategic change, adoption, legacy retirement</td>
+</tr>
+<tr>
+  <td>Regulatory Compliance</td>
+  <td>Obligation-to-control traceability, evidence capture, data lifecycle and accountable owners</td>
+  <td>Control test results, evidence effort, unresolved findings</td>
+</tr>
+<tr>
+  <td>Customer Experience</td>
+  <td>Value-stream ownership, coherent customer information, consistent handoffs and reliability</td>
+  <td>Journey completion, time to resolution, customer effort and satisfaction</td>
+</tr>
+</tbody>
+</table>
+<h3>Why these outcomes are interconnected</h3>
+<p>Continuity preserves the ability to serve customers. Trusted information supports integration, compliance, and digital channels. Modular platforms make change less disruptive. Consistent security controls reduce both exposure and the cost of demonstrating assurance. Cost control creates capacity to fund strategic change.</p>
+<p>These are reinforcing relationships, but they can also conflict. A shared platform can lower cost while increasing the blast radius of failure. A faster onboarding flow can increase risk if identity checks are removed. A standardized process can improve reliability but reduce fit for a differentiated market. Architecture makes these tensions explicit and assigns decisions to the appropriate owners.</p>
+<p><strong>The test:</strong> Does the design improve the enterprise's ability to deliver its business promise, or merely make the technology landscape appear more orderly?</p>
+</section><section id="section-12"><h2>12 / The anatomy of enterprise anti-patterns</h2>
+<p>An anti-pattern is a recurring response to a problem that appears useful locally but creates predictable adverse consequences in context. The presence of a pattern is a reason to investigate, not proof that every instance is wrong.</p>
+<table>
+<thead>
+<tr>
+  <th>Anti-pattern</th>
+  <th>Why it emerges / observable signal</th>
+  <th>Corrective action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Project-funded architecture</td>
+  <td>Deadlines reward launch; shared dependencies and retirement remain unfunded.</td>
+  <td>Fund capability outcomes, enabling work and lifecycle obligations together.</td>
+</tr>
+<tr>
+  <td>Fragmented platforms</td>
+  <td>Local procurement solves urgent needs; overlapping licenses and identity systems accumulate.</td>
+  <td>Map capability coverage; consolidate only where justified; establish ownership.</td>
+</tr>
+<tr>
+  <td>Integration spaghetti</td>
+  <td>Direct connections are fast initially; dependency changes require widespread coordination.</td>
+  <td>Establish domain contracts, versioning, dependency visibility and fit-for-purpose integration.</td>
+</tr>
+<tr>
+  <td>Data ownership vacuum</td>
+  <td>Everyone consumes data but no one is accountable for meaning or correction.</td>
+  <td>Assign authoritative domain owners and measurable data quality expectations.</td>
+</tr>
+<tr>
+  <td>Big-bang modernization</td>
+  <td>A target stack is mistaken for business transformation; benefits arrive only at the end.</td>
+  <td>Sequence transitions by business value; use coexistence and incremental cutover.</td>
+</tr>
+<tr>
+  <td>Architecture ivory tower</td>
+  <td>Architects are measured by standards and diagrams, not adoption or outcomes.</td>
+  <td>Embed architecture in product planning, delivery and operations.</td>
+</tr>
+<tr>
+  <td>Governance by committee</td>
+  <td>Approval replaces accountability; small decisions wait for centralized review.</td>
+  <td>Delegate low-risk decisions; escalate material impacts and unresolved trade-offs.</td>
+</tr>
+<tr>
+  <td>One-size-fits-all standards</td>
+  <td>Uniformity is equated with coherence; teams work around unsuitable rules.</td>
+  <td>Standardize where enterprise economics justify it; support time-bound exceptions.</td>
+</tr>
+<tr>
+  <td>Local KPI optimization</td>
+  <td>Departments maximize utilization or output while the customer journey deteriorates.</td>
+  <td>Measure end-to-end value, handoff quality and shared business outcomes.</td>
+</tr>
+<tr>
+  <td>Heroic operations</td>
+  <td>A few experts rescue fragile services; knowledge and recovery depend on individuals.</td>
+  <td>Invest in service ownership, runbooks, telemetry and tested operational readiness.</td>
+</tr>
+<tr>
+  <td>Technology debt without economics</td>
+  <td>Backlogs label every old component as debt without prioritizing actual impact.</td>
+  <td>Quantify recurring burden, exposure and blocked options; prioritize remediation by value.</td>
+</tr>
+<tr>
+  <td>AI-first without architecture</td>
+  <td>Pilots proliferate on uncontrolled data and redundant model infrastructure.</td>
+  <td>Map use cases to capabilities, evaluate data rights, model risk, economics and integration.</td>
+</tr>
+</tbody>
+</table>
+<p>The common root is not usually incompetence. It is an operating system that rewards local delivery while leaving the costs of enterprise coordination unassigned. Correct the incentives and decision rights, not merely the diagrams.</p>
+</section><section id="section-13"><h2>13 / A worked example: scaling a healthcare SaaS enterprise</h2>
+<p>Consider a hypothetical provider-facing software company with scheduling, clinical documentation, revenue cycle, and patient engagement products. It acquires a billing product and wants to introduce AI-assisted documentation while improving customer experience. The example is illustrative, not a description of any actual organization.</p>
+<h3>Without a coordinated architecture</h3>
+<p>Each product has its own patient identifier, role model, integration approach, and infrastructure conventions. The acquired product introduces another data model and customer configuration process. Billing exceptions require manual cross-system investigation. An AI pilot copies clinical information into a separate environment without a consistent policy for access, retention, or evaluation. A unified portal promises a single experience but reproduces inconsistent underlying workflows.</p>
+<p>Every team has delivered useful local functionality. Yet the enterprise now pays for duplicated services, reconciliations, integration support, audit evidence, and coordination across releases.</p>
+<h3>An architecture-led response</h3>
+<ol>
+<li><strong>Capabilities:</strong> Map the patient journey and revenue cycle, identify shared capabilities such as identity, eligibility and notification, and determine where products genuinely differentiate.</li>
+<li><strong>Processes:</strong> Define end-to-end clinical-to-billing handoffs, exception ownership, and onboarding flow. Preserve legitimate customer-specific variations.</li>
+<li><strong>Information:</strong> Agree on patient identity linking, encounter and billing event semantics, ownership of clinical and financial facts, provenance and sensitive data classification.</li>
+<li><strong>Applications:</strong> Use stable contracts across products; introduce shared services selectively; migrate legacy integrations in increments; define ownership and retirement criteria.</li>
+<li><strong>Technology:</strong> Provide supported delivery, telemetry, identity infrastructure, message reliability, recovery testing, and cost allocation appropriate to workload criticality.</li>
+<li><strong>Risk, security and governance:</strong> Assess applicable privacy and security obligations, vendor arrangements, AI data use, human oversight, control evidence, and residual risk. Validate requirements with qualified compliance owners.</li>
+</ol>
+<h3>Sequence change rather than demand a rewrite</h3>
+<p>Start with one high-friction clinical-to-billing flow. Establish a measurable baseline; publish an encounter-completed contract; migrate a small set of consumers; test reconciliation, authorization, and recovery; compare outcomes; then expand. Maintain existing workflows until transition criteria are met. Retire redundant interfaces only after consumers have moved and rollback requirements are satisfied.</p>
+<p>Possible evidence includes billing submission time, first-pass acceptance, onboarding effort, production incidents, AI correction rate, cost per encounter, and realized legacy retirement. No specific improvement is assumed without measurement.</p>
+<p>The lesson is not that every product must converge on the same stack. It is that product autonomy works only when the shared business obligations are explicit and dependable.</p>
+</section><section id="section-14"><h2>14 / Governance without bureaucracy</h2>
+<p>Architecture governance should make good decisions easier, not make all decisions centralized. A federated model combines enterprise guardrails with domain accountability and team autonomy.</p>
+<h3>Decision rights</h3>
+<table>
+<thead>
+<tr>
+  <th>Decision</th>
+  <th>Accountable role (illustrative)</th>
+  <th>Escalate when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Business capability priorities</td>
+  <td>Business/product executive</td>
+  <td>Cross-business funding or operating-model conflict</td>
+</tr>
+<tr>
+  <td>Enterprise standards and shared contracts</td>
+  <td>Delegated architecture authority</td>
+  <td>Material cost, risk, or enterprise-wide trade-off</td>
+</tr>
+<tr>
+  <td>Domain boundaries and data authority</td>
+  <td>Domain owner</td>
+  <td>Ownership conflict or shared semantics change</td>
+</tr>
+<tr>
+  <td>Local solution and implementation</td>
+  <td>Engineering/product team</td>
+  <td>Guardrail deviation, material cross-domain impact</td>
+</tr>
+<tr>
+  <td>Risk acceptance</td>
+  <td>Authorized business/risk owner</td>
+  <td>Outside delegated tolerance or legal/control conflict</td>
+</tr>
+<tr>
+  <td>Platform service commitment</td>
+  <td>Platform product owner</td>
+  <td>Unfunded critical demand or reliability trade-off</td>
+</tr>
+</tbody>
+</table>
+<p>The titles will vary. The non-negotiable property is that decisions have identifiable owners, explicit boundaries, and a route for resolving conflicts. Architecture forums should advise and resolve cross-domain issues, not replace product or risk accountability.</p>
+<h3>Practical principles</h3>
+<ul>
+<li>Business outcomes precede technology selection. Prefer the simplest solution that meets explicit requirements.</li>
+<li>Standardize interfaces, controls and semantics where necessary; preserve autonomy inside agreed boundaries.</li>
+<li>Reuse when the lifecycle economics are favorable. Do not force shared dependencies merely to maximize reuse.</li>
+<li>Design for operability, recovery, privacy and security from the beginning.</li>
+<li>Make material decisions, assumptions, trade-offs and exceptions visible. Prefer automated guardrails and evidence over repetitive approvals.</li>
+<li>Evolve through reversible steps where possible. Treat architectural debt as an economic decision with an owner and review date.</li>
+</ul>
+<h3>An architecture decision record (ADR)</h3>
+<p>Record context, decision, owner, alternatives, consequences, affected capabilities and contracts, risk/control implications, validation metrics, review trigger and date. A short ADR for a consequential decision is more valuable than a long document nobody uses. A temporary exception should additionally record compensating controls, expiration and the person authorized to accept its residual risk.</p>
+<p>Review significant changes during discovery, before commitments become expensive to reverse. Use delivery and operational evidence to verify the outcome after implementation. Architecture is an ongoing relationship with execution, not a gate at the end.</p>
+</section><section id="section-15"><h2>15 / From knowledge to execution: the first 90 days</h2>
+<p>The following is a suggested starting sequence for an organization without a mature EA practice. Scope it to a real business problem; do not attempt a comprehensive enterprise inventory before delivering value.</p>
+<h3>Days 1–30 / Establish the problem and baseline</h3>
+<p>Agree on an executive sponsor and two or three strategic outcomes. Identify critical capabilities and one priority value stream. Map the minimum necessary processes, data, applications, technology dependencies and controls. Identify owners and quantify known friction using available operational and financial data. Record material unknowns rather than treating estimates as facts.</p>
+<p><strong>Exit evidence:</strong> A shared problem statement, capability/value-stream view, dependency map, baseline metrics, accountable owners, and a short list of risks and opportunities.</p>
+<h3>Days 31–60 / Design the minimum viable target</h3>
+<p>Define the operating-model requirements for the selected scope. Agree on a handful of principles and decision rights. Specify target boundaries, information ownership and contracts, quality attributes, controls and transition options. Compare alternatives against business value, risk, lifecycle cost, and reversibility. Choose one incremental change with a measurable outcome.</p>
+<p><strong>Exit evidence:</strong> A target-state view, transition plan, funded backlog, key ADRs, explicit acceptance criteria, and an owner for each material dependency.</p>
+<h3>Days 61–90 / Deliver, measure and revise</h3>
+<p>Implement the selected change with the delivery team. Capture telemetry, test controls and recovery where relevant, and compare results with the baseline. Review adoption and unintended consequences. Validate or revise the architecture hypothesis. Publish reusable patterns only after proving their usefulness. Plan the next increment and fund legacy retirement where appropriate.</p>
+<p><strong>Exit evidence:</strong> A working change in the intended environment, measured outcomes or a credible measurement plan, documented learning, and the next prioritized decision.</p>
+<h3>Sustain the discipline</h3>
+<p>Embed capability and architecture review into portfolio planning; discuss dependencies during product discovery; maintain ADRs and contracts in delivery workflows; review service health and incidents with operational owners; inspect enterprise risks and investment results regularly. The right cadence depends on decision frequency and risk, not on the need to fill a meeting calendar.</p>
+</section><section id="section-16"><h2>16 / Measure architecture by outcomes</h2>
+<p>Architecture is not successful because the repository is full, the technology catalog is complete, or a review board has approved more solutions. Those are activity indicators. The discipline must contribute to outcomes the enterprise values.</p>
+<table>
+<thead>
+<tr>
+  <th>Dimension</th>
+  <th>Measure and definition</th>
+  <th>Measurement caution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Change</td>
+  <td>Median and 90th-percentile lead time from committed work to production</td>
+  <td>Separate work types and avoid comparing unrelated teams.</td>
+</tr>
+<tr>
+  <td>Integration</td>
+  <td>Median elapsed time to onboard a new consumer to an existing contract</td>
+  <td>Include partner wait time and distinguish contract types.</td>
+</tr>
+<tr>
+  <td>Reliability</td>
+  <td>User-impacting incident minutes; actual recovery vs RTO/RPO</td>
+  <td>Define scope and severity consistently; test restoration.</td>
+</tr>
+<tr>
+  <td>Cost</td>
+  <td>Fully allocated run cost per business transaction; actual retired spend</td>
+  <td>Normalize volume and include platform/migration costs.</td>
+</tr>
+<tr>
+  <td>Information</td>
+  <td>Critical data rule pass rate and reconciliation exceptions</td>
+  <td>Define rules, coverage and accountable data owners.</td>
+</tr>
+<tr>
+  <td>Risk</td>
+  <td>Material findings past due; tested control effectiveness</td>
+  <td>Findings count alone can reward under-reporting.</td>
+</tr>
+<tr>
+  <td>Experience</td>
+  <td>Journey completion, elapsed time, exception/rework rate</td>
+  <td>Include downstream impacts and segment by customer context.</td>
+</tr>
+<tr>
+  <td>Governance</td>
+  <td>Decision turnaround and overdue material exceptions</td>
+  <td>Fast approval is not proof of a good decision.</td>
+</tr>
+</tbody>
+</table>
+<p>Each measure needs a baseline, owner, definition, source, target or expected direction, and review cadence. Pair lagging outcomes with leading indicators such as contract adoption or recovery-test coverage. Avoid claiming causation when other changes occurred simultaneously.</p>
+<h3>An illustrative investment decision</h3>
+<p>Three teams independently maintain overlapping services at $120,000 each per year. A shared alternative is estimated to cost $190,000 annually, with a one-time $220,000 migration. Assume $20,000 of annual residual local cost. Potential steady-state savings are $360,000 − $210,000 = $150,000 per year. Simple payback is approximately 1.47 years after full savings begin, excluding discounting, transition delay, and incremental risk costs.</p>
+<p>If only two legacy services are retired, retained spend changes the business case substantially. If a shared outage impacts all three teams, resilience investment may be required. Validate demand, service levels, migration sequencing, full costs, and retirement feasibility before approving consolidation. These figures are illustrative assumptions, not empirical estimates.</p>
+</section><section id="section-17"><h2>17 / The leadership diagnostic</h2>
+<p>Use the questions below as a facilitated discussion with business, product, engineering, security, finance, and operations leaders. Evaluate one meaningful capability or value stream before scaling the assessment.</p>
+<table>
+<thead>
+<tr>
+  <th>Dimension</th>
+  <th>Diagnostic question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Strategic alignment</td>
+  <td>Can we identify the capability and measurable outcome behind each major investment?</td>
+</tr>
+<tr>
+  <td>Operating model</td>
+  <td>Do we explicitly know where integration and standardization matter and where autonomy creates value?</td>
+</tr>
+<tr>
+  <td>Process</td>
+  <td>Is someone accountable for the end-to-end outcome, including exceptions?</td>
+</tr>
+<tr>
+  <td>Information</td>
+  <td>Do we agree on the meaning and authoritative sources of the critical facts?</td>
+</tr>
+<tr>
+  <td>Applications</td>
+  <td>Can we identify ownership, duplication, critical dependencies and retirement plans?</td>
+</tr>
+<tr>
+  <td>Technology</td>
+  <td>Are quality attributes explicit, and have we tested critical failure and recovery scenarios?</td>
+</tr>
+<tr>
+  <td>Risk</td>
+  <td>Are controls connected to actual obligations, owners and evidence?</td>
+</tr>
+<tr>
+  <td>Delivery</td>
+  <td>Can teams make routine decisions without unnecessary approval while surfacing enterprise-impacting choices?</td>
+</tr>
+<tr>
+  <td>Economics</td>
+  <td>Do we know the ongoing cost of complexity and the expected return on remediation?</td>
+</tr>
+<tr>
+  <td>Adaptability</td>
+  <td>Can we introduce a new product, integrate an acquisition, or replace a supplier without disproportionate disruption?</td>
+</tr>
+</tbody>
+</table>
+<p>For each answer, record <strong>unknown</strong>, <strong>known but unmanaged</strong>, <strong>managed</strong>, or <strong>verified with evidence</strong>. This is a lightweight discussion rubric, not a certified maturity model. Assign one owner and next action to each critical gap. Prioritize by business exposure and expected value; do not average scores into a misleading enterprise-wide grade.</p>
+<h3>Final perspective</h3>
+<p>Growth is not the problem. Growth exposes the design decisions that were previously affordable to ignore. Enterprise architecture helps the business recognize those decisions early, reconcile them across domains, and invest in foundations that support repeated change.</p>
+<p>The objective is not a perfectly organized enterprise. It is an enterprise that knows what it is trying to achieve, understands how its parts fit together, and can change those parts deliberately without losing the integrity of the whole.</p>
+<p><strong>Design for change before complexity becomes the constraint.</strong></p>
+</section><section id="section-18"><h2>18 / References and further study</h2>
+<p>The blueprint diagram in section 02 provides the organizing model. The narrative is a synthesis of that model and established architecture concepts. The examples, decision model, diagnostic rubric, roadmap, and metrics are proposed practices, not verbatim requirements from the references.</p>
+<p>[1] MIT Sloan Center for Information Systems Research. <a href="https://cisr.mit.edu/content/classic-topics-enterprise-architecture">Classic Topics: Enterprise Architecture</a>. Operating-model orientation and the relationship between process and IT capabilities.</p>
+<p>[2] The Open Group. <a href="https://help.opengroup.org/hc/en-us/articles/32726995273362-Understanding-the-TOGAF-Standard">Understanding the TOGAF Standard</a> and <a href="https://help.opengroup.org/hc/en-us/articles/32115987894930-How-the-ArchiMate-Language-and-the-TOGAF-Standard-Complement-Each-Other">How ArchiMate and TOGAF complement each other</a>. Enterprise architecture methods, domains, modeling and governance.</p>
+<p>[3] Jeanne W. Ross, Peter Weill and David C. Robertson. <a href="https://cisr.mit.edu/publication/enterprise-architecture-as-strategy">Enterprise Architecture as Strategy: Creating a Foundation for Business Execution</a>. Harvard Business School Press, 2006. See also MIT CISR's <a href="https://cisr.mit.edu/publication/2005_12_3C_OperatingModels">Forget Strategy: Focus IT on Your Operating Model</a>.</p>
+<p>[4] National Institute of Standards and Technology. <a href="https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final">The NIST Cybersecurity Framework (CSF) 2.0</a>, 2024. Cybersecurity outcomes and governance. See also <a href="https://www.nist.gov/publications/nist-cybersecurity-framework-20-enterprise-risk-management-quick-start-guide">NIST CSF 2.0: Enterprise Risk Management Quick-Start Guide</a>.</p>
+</section><footer>Guillermo Salas / Engineering perspectives / v1.0 / December 2026 &middot; <a class="backlink" href="/">Home</a> &middot; <a class="backlink" href="/portfolio">Executive portfolio</a></footer></main></div></body></html>
