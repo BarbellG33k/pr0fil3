@@ -8,6 +8,10 @@ const TO_ADDRESS = "gsalast@gmail.com";
 const VARIANTS = ["herald", "cipher", "ember"];
 const COOKIE_NAME = "pv";
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 30; // 30 days
+const RECENT_RANGES = new Map([
+  ["1h", { hours: 1, bucketMinutes: 5 }],
+  ["24h", { hours: 24, bucketMinutes: 60 }],
+]);
 
 // Traffic from these origins is rejected with 403 before routing - portfolio
 // audience is US/EU/LatAm, and these origins produce only bot/spam volume.
@@ -76,7 +80,7 @@ function routeGatedRequest(request, env, url, visitor) {
   }
 
   if (url.pathname === "/api/analytics") {
-    return handleAnalytics(env);
+    return handleAnalytics(env, url.searchParams.get("range"));
   }
 
   return env.ASSETS.fetch(request);
@@ -103,6 +107,18 @@ function pickVariant() {
   return VARIANTS[Math.floor(Math.random() * VARIANTS.length)];
 }
 
+function impressionReferrer(request) {
+  try {
+    const referrer = new URL(request.headers.get("Referer"));
+    if (!["https:", "http:"].includes(referrer.protocol)) return "(no referrer)";
+    const site = new URL(request.url).hostname.replace(/^www\./, "");
+    const host = referrer.hostname.replace(/^www\./, "");
+    return host === site ? "(on-site)" : host;
+  } catch {
+    return "(no referrer)";
+  }
+}
+
 async function handlePortfolio(request, env, { country, agentClass }) {
   let variant = parseVariantCookie(request);
   let isNew = false;
@@ -113,10 +129,10 @@ async function handlePortfolio(request, env, { country, agentClass }) {
   }
 
   // Log impression to Analytics Engine. blob3 = country aligns positionally
-  // with the contact event's country blob; blob4 carries the agent class.
+  // with the contact event's country blob. Store only the referrer hostname.
   if (env.ANALYTICS) {
     env.ANALYTICS.writeDataPoint({
-      blobs: ["impression", variant, country, agentClass],
+      blobs: ["impression", variant, country, agentClass, impressionReferrer(request)],
       indexes: [variant],
     });
   }
@@ -139,13 +155,56 @@ async function handlePortfolio(request, env, { country, agentClass }) {
   return newResponse;
 }
 
-async function handleAnalytics(env) {
+async function queryRecentAnalytics(query, { hours, bucketMinutes }) {
+  const end = Math.floor(Date.now() / 1000);
+  const start = end - hours * 3600;
+  const bucketSeconds = bucketMinutes * 60;
+  const scope = `FROM portfolio WHERE blob1 = 'impression'
+    AND timestamp >= toDateTime(${start}) AND timestamp < toDateTime(${end})`;
+  const [timeline, countries, agents, referrers] = await Promise.all([
+    query(`SELECT toUnixTimestamp(toStartOfInterval(timestamp, INTERVAL '${bucketMinutes}' MINUTE)) AS bucket,
+      blob2 AS variant, sum(_sample_interval) AS count ${scope} GROUP BY bucket, variant ORDER BY bucket, variant`),
+    query(`SELECT blob3 AS label, sum(_sample_interval) AS count ${scope} GROUP BY label ORDER BY count DESC, label`),
+    query(`SELECT blob4 AS label, sum(_sample_interval) AS count ${scope} GROUP BY label ORDER BY count DESC, label`),
+    query(`SELECT blob5 AS label, sum(_sample_interval) AS count ${scope} GROUP BY label ORDER BY count DESC, label LIMIT 10`),
+  ]);
+
+  const buckets = new Map();
+  for (let bucket = Math.floor(start / bucketSeconds) * bucketSeconds; bucket < end; bucket += bucketSeconds) {
+    buckets.set(bucket, { start: bucket, herald: 0, cipher: 0, ember: 0 });
+  }
+  for (const row of timeline) {
+    const bucket = buckets.get(Number(row.bucket));
+    if (bucket && VARIANTS.includes(row.variant)) bucket[row.variant] = Number(row.count);
+  }
+
+  const breakdown = (rows, emptyLabel) => rows.map(({ label, count }) => ({
+    label: label || emptyLabel,
+    count: Number(count),
+  }));
+  return {
+    start,
+    end,
+    bucketMinutes,
+    buckets: [...buckets.values()],
+    countries: breakdown(countries, "??"),
+    agents: breakdown(agents, "empty"),
+    referrers: breakdown(referrers, "(unrecorded)"),
+  };
+}
+
+function analyticsResponse(data, status = 200) {
+  return Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
+}
+
+async function handleAnalytics(env, range) {
+  if (range !== null && !RECENT_RANGES.has(range)) {
+    return analyticsResponse({ error: "Unsupported analytics range" }, 400);
+  }
+
   try {
     if (!env.CF_API_TOKEN || !env.CF_ACCOUNT_ID) {
-      return new Response(
-        JSON.stringify({ error: "Missing CF_API_TOKEN or CF_ACCOUNT_ID environment variables" }),
-        { status: 500, headers: { "Content-Type": "application/json" } }
-      );
+      return analyticsResponse({ error: "Missing CF_API_TOKEN or CF_ACCOUNT_ID environment variables" }, 500);
     }
 
     const endpoint = `https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/analytics_engine/sql`;
@@ -153,79 +212,53 @@ async function handleAnalytics(env) {
       Authorization: `Bearer ${env.CF_API_TOKEN}`,
       "Content-Type": "text/plain",
     };
+    const query = async (body) => {
+      const response = await fetch(endpoint, { method: "POST", headers, body });
+      if (!response.ok) throw new Error(`Analytics Engine returned ${response.status}`);
+      const { data } = await response.json();
+      if (!Array.isArray(data)) throw new Error("Analytics Engine returned no data array");
+      return data;
+    };
+
+    if (range !== null) {
+      return analyticsResponse(await queryRecentAnalytics(query, RECENT_RANGES.get(range)));
+    }
 
     const [
-      impressionsRes,
-      contactsRes,
-      dailyRes,
-      byCountryRes,
-      topIspsRes,
-      impressionsByCountryRes,
-      impressionsByAgentRes,
+      impressionRows,
+      contactRows,
+      dailyRows,
+      contactsByCountryRows,
+      topIspRows,
+      impressionsByCountryRows,
+      impressionsByAgentRows,
     ] = await Promise.all([
-      fetch(endpoint, {
-        method: "POST",
-        headers,
-        body: `SELECT blob2 as variant, count() as count FROM portfolio WHERE blob1 = 'impression' GROUP BY variant ORDER BY variant`,
-      }),
-      fetch(endpoint, {
-        method: "POST",
-        headers,
-        body: `SELECT blob2 as variant, count() as count FROM portfolio WHERE blob1 = 'contact' GROUP BY variant ORDER BY variant`,
-      }),
-      fetch(endpoint, {
-        method: "POST",
-        headers,
-        // 95 days covers the full 3-month Analytics Engine retention window,
-        // feeding the monthly grid and the per-portfolio drill-down modal.
-        body: `SELECT toDate(timestamp) as date, blob2 as variant, count() as count FROM portfolio WHERE blob1 = 'impression' AND timestamp > NOW() - INTERVAL '95' DAY GROUP BY date, variant ORDER BY date, variant`,
-      }),
-      fetch(endpoint, {
-        method: "POST",
-        headers,
-        body: `SELECT blob3 as country, count() as count FROM portfolio WHERE blob1 = 'contact' GROUP BY country ORDER BY count DESC`,
-      }),
-      fetch(endpoint, {
-        method: "POST",
-        headers,
-        body: `SELECT blob4 as asn, blob5 as isp, count() as count FROM portfolio WHERE blob1 = 'contact' GROUP BY asn, isp ORDER BY count DESC LIMIT 10`,
-      }),
-      fetch(endpoint, {
-        method: "POST",
-        headers,
-        body: `SELECT blob3 as country, count() as count FROM portfolio WHERE blob1 = 'impression' GROUP BY country ORDER BY count DESC`,
-      }),
-      fetch(endpoint, {
-        method: "POST",
-        headers,
-        body: `SELECT blob4 as agent_class, count() as count FROM portfolio WHERE blob1 = 'impression' GROUP BY agent_class ORDER BY count DESC`,
-      }),
+      query(`SELECT blob2 as variant, count() as count FROM portfolio WHERE blob1 = 'impression' GROUP BY variant ORDER BY variant`),
+      query(`SELECT blob2 as variant, count() as count FROM portfolio WHERE blob1 = 'contact' GROUP BY variant ORDER BY variant`),
+      // Cover the full retention window for the monthly grid and drill-down.
+      query(`SELECT toDate(timestamp) as date, blob2 as variant, count() as count FROM portfolio WHERE blob1 = 'impression' AND timestamp > NOW() - INTERVAL '95' DAY GROUP BY date, variant ORDER BY date, variant`),
+      query(`SELECT blob3 as country, count() as count FROM portfolio WHERE blob1 = 'contact' GROUP BY country ORDER BY count DESC`),
+      query(`SELECT blob4 as asn, blob5 as isp, count() as count FROM portfolio WHERE blob1 = 'contact' GROUP BY asn, isp ORDER BY count DESC LIMIT 10`),
+      query(`SELECT blob3 as country, count() as count FROM portfolio WHERE blob1 = 'impression' GROUP BY country ORDER BY count DESC`),
+      query(`SELECT blob4 as agent_class, count() as count FROM portfolio WHERE blob1 = 'impression' GROUP BY agent_class ORDER BY count DESC`),
     ]);
 
-    const impressionsData = await impressionsRes.json();
-    const contactsData = await contactsRes.json();
-    const dailyData = await dailyRes.json();
-    const byCountryData = await byCountryRes.json();
-    const topIspsData = await topIspsRes.json();
-    const impressionsByCountryData = await impressionsByCountryRes.json();
-    const impressionsByAgentData = await impressionsByAgentRes.json();
-
     const impressions = { herald: 0, cipher: 0, ember: 0 };
-    for (const row of impressionsData.data || []) {
+    for (const row of impressionRows) {
       if (row.variant in impressions) {
         impressions[row.variant] = Number(row.count);
       }
     }
 
     const contacts = { herald: 0, cipher: 0, ember: 0 };
-    for (const row of contactsData.data || []) {
+    for (const row of contactRows) {
       const variant = row.variant.replace("portfolio-", "");
       if (variant in contacts) {
         contacts[variant] = Number(row.count);
       }
     }
 
-    const daily = (dailyData.data || []).map((row) => ({
+    const daily = dailyRows.map((row) => ({
       date: row.date,
       variant: row.variant,
       impressions: Number(row.count),
@@ -233,11 +266,11 @@ async function handleAnalytics(env) {
     }));
 
     const contactsByCountry = {};
-    for (const row of byCountryData.data || []) {
+    for (const row of contactsByCountryRows) {
       if (row.country) contactsByCountry[row.country] = Number(row.count);
     }
 
-    const topIsps = (topIspsData.data || []).map((row) => ({
+    const topIsps = topIspRows.map((row) => ({
       asn: row.asn,
       isp: row.isp,
       count: Number(row.count),
@@ -246,13 +279,13 @@ async function handleAnalytics(env) {
     // Impression rows written before the traffic-quality deploy have empty
     // blob3/blob4; surface them as "??" / "empty" rather than dropping them.
     const impressionsByCountry = {};
-    for (const row of impressionsByCountryData.data || []) {
+    for (const row of impressionsByCountryRows) {
       const country = row.country || "??";
       impressionsByCountry[country] = (impressionsByCountry[country] || 0) + Number(row.count);
     }
 
     const impressionsByAgent = {};
-    for (const row of impressionsByAgentData.data || []) {
+    for (const row of impressionsByAgentRows) {
       const agentClass = row.agent_class || "empty";
       impressionsByAgent[agentClass] = (impressionsByAgent[agentClass] || 0) + Number(row.count);
     }
@@ -269,18 +302,10 @@ async function handleAnalytics(env) {
       blockedCountries: BLOCKED_COUNTRIES,
     };
 
-    return new Response(JSON.stringify(result), {
-      headers: {
-        "Content-Type": "application/json",
-        "Cache-Control": "no-cache",
-      },
-    });
+    return analyticsResponse(result);
   } catch (err) {
     console.error("Analytics error:", err);
-    return new Response(JSON.stringify({ error: "Failed to fetch analytics" }), {
-      status: 500,
-      headers: { "Content-Type": "application/json" },
-    });
+    return analyticsResponse({ error: "Failed to fetch analytics" }, 502);
   }
 }
 
