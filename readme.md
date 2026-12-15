@@ -11,8 +11,12 @@ party, but this site speaks in Guillermo's own voice and is not Factor317-brande
 
 `enterprise-architecture-field-guide.html` ("Growth Without Architecture Is
 Expensive") is published as a founding-principle asset and linked from the
-landing page's "Founding principle" section. Its diagram lives in
-`assets/ea-blueprint-for-scale.jpg`. Section 00 frames the guide as the anchor
+landing page's "Founding principle" section. The diagram is generated from
+`design/ea-blueprint/build.py` (one content model, three stylesheets) and
+exported to `assets/ea-blueprint-{schematic,editorial,dashboard}.png`. The site
+uses the **schematic** version; the editorial (landing palette) and dashboard
+(cipher/ember palette) versions are kept as alternates. To change wording or
+styling, edit `build.py` and re-run `design/ea-blueprint/render.sh`. Section 00 frames the guide as the anchor
 for building engineering organizations in the age of agentic delivery.
 
 ## Repo guidance
