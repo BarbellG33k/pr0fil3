@@ -1293,9 +1293,11 @@
             y += 18;
 
             // PROFILE
-            lbl('Profile');
             doc.setFont('helvetica', 'italic'); doc.setFontSize(9); tc(INKL);
-            doc.splitTextToSize(d.summary, BODY_W).forEach(line => {
+            const profileLines = doc.splitTextToSize(d.summary, BODY_W);
+            need(profileLines.length * 13 + 14);
+            lbl('Profile');
+            profileLines.forEach(line => {
               doc.text(line, BODY_X, y + 9); y += 13;
             });
             y += 14;
@@ -1339,7 +1341,7 @@
                 }
                 doc.setFont('helvetica', 'normal'); doc.setFontSize(9); tc(INKL);
                 const lines = doc.splitTextToSize(b, BODY_W - 14);
-                need(lines.length * 13 + 3);
+                need(lines.length * 13 + 12);
                 tc(RULE); doc.text('-', BODY_X, y + 9);
                 tc(INKL);
                 lines.forEach((l, li) => { doc.text(l, BODY_X + 14, y + 9 + li * 13); });

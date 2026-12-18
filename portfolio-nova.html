@@ -1527,9 +1527,11 @@ ${tagsHTML}
         y += 18;
 
         // PROFILE
-        lbl('Profile');
         doc.setFont('helvetica', 'italic'); doc.setFontSize(9); tc(INKL);
-        doc.splitTextToSize((b && b.summary) || d.summary, BODY_W).forEach(line => {
+        const profileLines = doc.splitTextToSize((b && b.summary) || d.summary, BODY_W);
+        need(profileLines.length * 13 + 14);
+        lbl('Profile');
+        profileLines.forEach(line => {
           doc.text(line, BODY_X, y + 9); y += 13;
         });
         y += 14;
@@ -1573,7 +1575,7 @@ ${tagsHTML}
             }
             doc.setFont('helvetica', 'normal'); doc.setFontSize(9); tc(INKL);
             const lines = doc.splitTextToSize(b, BODY_W - 14);
-            need(lines.length * 13 + 3);
+            need(lines.length * 13 + 12);
             tc(RULE); doc.text('-', BODY_X, y + 9);
             tc(INKL);
             lines.forEach((l, li) => { doc.text(l, BODY_X + 14, y + 9 + li * 13); });
@@ -1673,22 +1675,32 @@ ${tagsHTML}
             const rest = hasLabel ? b.slice(colon + 1).trim() : b;
             doc.setFont('helvetica', 'normal'); doc.setFontSize(9); tc(INKL);
             const lines = doc.splitTextToSize((hasLabel ? rest : b), BODY_W - 14);
-            need(lines.length * 13 + 3);
-            tc(RULE); doc.text('-', BODY_X, y + 9);
             if (hasLabel) {
               doc.setFont('helvetica', 'bold'); tc(INK);
-              doc.text(label, BODY_X + 14, y + 9);
-              const lw = doc.getTextWidth(label) + 3;
+              const labelLines = doc.splitTextToSize(label, BODY_W - 14);
+              const lw = doc.getTextWidth(labelLines[0]) + 3;
               doc.setFont('helvetica', 'normal'); tc(INKL);
               const firstLineRest = doc.splitTextToSize(rest, BODY_W - 14 - lw);
+              const bodyLineCount = Math.max(lines.length, firstLineRest.length, labelLines.length);
+              need(bodyLineCount * 13 + 12);
+              tc(RULE); doc.text('-', BODY_X, y + 9);
+              doc.text(labelLines[0], BODY_X + 14, y + 9);
               doc.text(firstLineRest[0], BODY_X + 14 + lw, y + 9);
+              if (labelLines.length > 1) {
+                labelLines.slice(1).forEach((l, li) => {
+                  doc.text(l, BODY_X + 14, y + 9 + (li + 1) * 13);
+                });
+              }
               if (firstLineRest.length > 1) {
                 firstLineRest.slice(1).forEach((l, li) => {
                   doc.text(l, BODY_X + 14, y + 9 + (li + 1) * 13);
                 });
               }
-              y += firstLineRest.length * 13 + 3;
+              y += bodyLineCount * 13 + 3;
             } else {
+              need(lines.length * 13 + 12);
+              tc(RULE); doc.text('-', BODY_X, y + 9);
+              tc(INKL); doc.setFont('helvetica', 'normal'); doc.setFontSize(9);
               lines.forEach((l, li) => { doc.text(l, BODY_X + 14, y + 9 + li * 13); });
               y += lines.length * 13 + 3;
             }
